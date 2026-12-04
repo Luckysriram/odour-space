@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smell predictor</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --point: #c9c9c9; --warning: #fbb315; --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --point: #3d3d3d;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --point: #3d3d3d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh; padding: 24px 16px 48px; }
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 22px; margin: 0; } h2 { font-size: 15px; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin: 4px 0 0; line-height: 1.5; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+form { display: flex; gap: 8px; flex-wrap: wrap; }
+input[type=text] { flex: 1 1 320px; font: 14px ui-monospace, Menlo, monospace; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+button.primary { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.examples { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.examples span { color: var(--text-secondary); font-size: 13px; margin-right: 2px; }
+.examples button { font-size: 13px; padding: 4px 10px; }
+.notice { font-size: 13px; color: var(--text-secondary); margin-top: 10px; display: none; }
+.notice.show { display: block; } .notice b { color: var(--text-primary); }
+.grid2 { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.mol img { width: 100%; max-width: 260px; aspect-ratio: 1; display: block; }
+.mol code { font-size: 12px; word-break: break-all; color: var(--text-secondary); }
+.known { font-size: 13px; margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
+.known b { color: var(--text-primary); font-weight: 600; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 120px 1fr 52px; align-items: center; gap: 10px; font-size: 13px; }
+.bar .track { height: 14px; position: relative; border-left: 1px solid var(--axis); }
+.bar .fill { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.bar .known-mark { color: var(--text-secondary); }
+.legend-note { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.neigh { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.neigh .n { border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.4; cursor: pointer; background: none; text-align: left; color: inherit; }
+.neigh .n:hover { border-color: var(--series-1); }
+.neigh img { width: 100%; aspect-ratio: 1; display: block; }
+.neigh .sim { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.maphead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.mapwrap { position: relative; }
+canvas { width: 100%; height: 520px; display: block; border-radius: 8px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; max-width: 260px; box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; line-height: 1.4; }
+.tip code { font-size: 11px; word-break: break-all; }
+.empty { color: var(--text-secondary); font-size: 13px; }
+.error { color: var(--critical); font-size: 13px; margin-top: 8px; }
+footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <header>
+    <h1>Smell predictor</h1>
+    <p class="sub">Type a molecule as SMILES and get probabilities for 138 odour descriptors, the most similar-smelling known molecules, and its place on an odour map. <span id="model"></span></p>
+  </header>
+
+  <section class="card" aria-label="Input">
+    <form id="f">
+      <label class="sr-only" for="smiles">SMILES</label>
+      <input id="smiles" type="text" value="COc1cc(C=O)ccc1O" autocomplete="off" spellcheck="false" placeholder="e.g. COc1cc(C=O)ccc1O">
+      <button class="primary" type="submit">Predict</button>
+    </form>
+    <div class="examples" id="examples"><span>Try:</span></div>
+    <div class="notice" id="stereo"><b>Stereo is ignored.</b> The model was trained without stereochemistry, so mirror-image molecules such as (R)-carvone (spearmint) and (S)-carvone (caraway) get the same prediction.</div>
+    <div class="error" id="err" role="alert"></div>
+  </section>
+
+  <section class="card grid2" aria-label="Prediction">
+    <div class="mol"><img id="depict" alt="2D structure of the molecule"><code id="canon"></code><div class="known" id="known"></div></div>
+    <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="bars" id="bars"><p class="empty">Loading…</p></div>
+      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels.</p></div>
+  </section>
+
+  <section class="card" aria-label="Nearest neighbours">
+    <h2>Smells most like <span class="sub">(nearest known molecules in the model's learned odour space; click one to predict it)</span></h2>
+    <div class="neigh" id="neigh"></div>
+  </section>
+
+  <section class="card" aria-label="Odour map">
+    <div class="maphead">
+      <h2 style="margin:0">Odour map <span class="sub">(4,919 molecules, UMAP of the learned embedding)</span></h2>
+      <div><label for="fam" class="sub">Highlight descriptor </label><select id="fam"></select></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="mapwrap"><canvas id="map" role="img" aria-label="Scatter map of molecules in odour space"></canvas><div class="tip" id="tip"></div></div>
+    <p class="legend-note" id="mapnote"></p>
+  </section>
+
+  <footer id="foot">Model: Chemprop D-MPNN + RDKit 2D descriptors, trained on the GoodScents/Leffingwell set (OpenPOM curation). Predictions are a research demo, not a safety or regulatory assessment.</footer>
+</main>
+</div>
+<script>
+const EXAMPLES = [["vanillin","COc1cc(C=O)ccc1O"],["ethyl butyrate","CCCC(=O)OCC"],["muscone","CC1CCCCCCCCCCCCC(=O)C1"],
+  ["propanethiol","CCCS"],["cis-3-hexenol","CC/C=C\\CCO"],["limonene","C=C(C)C1CC=C(C)CC1"],["(R)-carvone","CC1=CC[C@@H](CC1=O)C(C)=C"],["geosmin","CC1CCCC2(C)CCCC(O)(C12)C"]];
+const $ = id => document.getElementById(id);
+const isDark = () => css("color-scheme") === "dark";
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+let MAP = null, current = null, highlight = "musk", hoverIdx = -1;
+
+for (const [name, smi] of EXAMPLES) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+  b.onclick = () => { $("smiles").value = smi; run(smi); }; $("examples").appendChild(b);
+}
+$("f").onsubmit = e => { e.preventDefault(); run($("smiles").value.trim()); };
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail; } catch (_) {} throw new Error(d); }
+  return r.json();
+}
+
+async function run(smi) {
+  $("err").textContent = "";
+  $("stereo").classList.toggle("show", /[@\/\\]/.test(smi));
+  try {
+    const [p, n] = await Promise.all([
+      api("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({smiles: smi, top_k: 10})}),
+      api("/neighbours?" + new URLSearchParams({smiles: smi, k: 8}))]);
+    current = {p, n}; render(); drawMap();
+  } catch (e) { $("err").textContent = "Couldn't predict: " + e.message; }
+}
+
+function render() {
+  const {p, n} = current;
+  $("depict").src = "/depict?" + new URLSearchParams({smiles: p.smiles, size: 260, dark: isDark()});
+  $("canon").textContent = p.smiles;
+  $("known").innerHTML = p.in_dataset ? `<b>In the training data.</b> Known labels: ${p.known_labels.join(", ")}`
+                                      : "Not in the training data: this is a genuine prediction.";
+  $("top-k").textContent = "(top 10 of 138)";
+  const known = new Set(p.known_labels || []);
+  $("bars").innerHTML = p.labels.map(l => `<div class="bar"><span>${l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
+    <div class="track"><div class="fill" style="width:${(l.probability * 100).toFixed(1)}%"></div></div>
+    <span class="val">${(l.probability * 100).toFixed(0)}%</span></div>`).join("");
+  $("neigh").innerHTML = n.neighbours.map(x => `<button class="n" type="button" data-s="${x.smiles}">
+    <img loading="lazy" alt="" src="/depict?${new URLSearchParams({smiles: x.smiles, size: 170, dark: isDark()})}">
+    <div class="sim">similarity ${x.similarity.toFixed(2)}</div><div>${x.labels.slice(0, 6).join(", ")}</div></button>`).join("");
+  for (const b of document.querySelectorAll(".neigh .n")) b.onclick = () => { $("smiles").value = b.dataset.s; run(b.dataset.s); };
+}
+
+// ---- odour map (canvas) ----
+const cv = $("map"), ctx = cv.getContext("2d");
+let view = null;
+function fit() {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const xs = MAP.points.map(p => p[0]), ys = MAP.points.map(p => p[1]), pad = 16;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = Math.min((r.width - 2 * pad) / (x1 - x0), (r.height - 2 * pad) / (y1 - y0));
+  view = {w: r.width, h: r.height, sx: x => pad + (x - x0) * s + (r.width - 2 * pad - (x1 - x0) * s) / 2,
+          sy: y => pad + (y1 - y) * s + (r.height - 2 * pad - (y1 - y0) * s) / 2};
+}
+function dot(x, y, r, fill, ring) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+  if (ring) { ctx.lineWidth = 2; ctx.strokeStyle = ring; ctx.stroke(); }
+  ctx.fillStyle = fill; ctx.fill();
+}
+function drawMap() {
+  if (!MAP) return; fit();
+  const surf = css("--surface-1"); ctx.fillStyle = surf; ctx.fillRect(0, 0, view.w, view.h);
+  const hl = new Set(MAP.labels[highlight] || []);
+  MAP.points.forEach((p, i) => { if (!hl.has(i)) dot(view.sx(p[0]), view.sy(p[1]), 2, css("--point")); });
+  for (const i of hl) { const p = MAP.points[i]; dot(view.sx(p[0]), view.sy(p[1]), 2.6, css("--series-1")); }
+  const o = css("--series-2");
+  if (current && current.n.xy) {
+    for (const x of current.n.neighbours) if (x.xy) dot(view.sx(x.xy[0]), view.sy(x.xy[1]), 4, o, surf);
+    const [qx, qy] = [view.sx(current.n.xy[0]), view.sy(current.n.xy[1])];
+    ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 2 * Math.PI); ctx.lineWidth = 2.5; ctx.strokeStyle = o; ctx.stroke();
+    ctx.font = "600 12px system-ui, sans-serif"; ctx.fillStyle = css("--text-primary");
+    const label = current.n.xy_is_estimate ? "your molecule (estimated position)" : "your molecule";
+    const tw = ctx.measureText(label).width, lx = qx + 14 + tw > view.w ? qx - 14 - tw : qx + 14;
+    ctx.lineWidth = 4; ctx.strokeStyle = surf; ctx.strokeText(label, lx, qy + 4); ctx.fillText(label, lx, qy + 4);
+  }
+  if (hoverIdx >= 0) { const p = MAP.points[hoverIdx]; dot(view.sx(p[0]), view.sy(p[1]), 5, css("--text-primary"), surf); }
+  $("legend").innerHTML = `<span><i style="background:${css("--series-1")}"></i>${highlight} (${hl.size})</span>
+    <span><i style="background:${css("--point")}"></i>other molecules</span>
+    <span><i style="background:${o}"></i>your molecule and its 8 nearest neighbours</span>`;
+}
+cv.addEventListener("mousemove", e => {
+  if (!MAP) return; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = -1, bd = 100;
+  MAP.points.forEach((p, i) => { const d = (view.sx(p[0]) - mx) ** 2 + (view.sy(p[1]) - my) ** 2; if (d < bd) { bd = d; best = i; } });
+  const tip = $("tip");
+  if (best !== hoverIdx) { hoverIdx = best; drawMap(); }
+  if (best < 0) { tip.style.display = "none"; return; }
+  const labs = Object.entries(MAP.labels).filter(([, ix]) => ix.includes(best)).map(([l]) => l);
+  tip.innerHTML = `<code>${MAP.smiles[best]}</code><div>${labs.join(", ")}</div><div class="sub">click to predict</div>`;
+  tip.style.display = "block";
+  tip.style.left = Math.min(mx + 14, r.width - 270) + "px"; tip.style.top = Math.min(my + 14, r.height - 90) + "px";
+});
+cv.addEventListener("mouseleave", () => { hoverIdx = -1; $("tip").style.display = "none"; drawMap(); });
+cv.addEventListener("click", () => { if (hoverIdx >= 0) { const s = MAP.smiles[hoverIdx]; $("smiles").value = s; run(s); } });
+window.addEventListener("resize", drawMap);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (current) render(); drawMap(); });
+
+(async () => {
+  try {
+    const h = await api("/health");
+    $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
+    if (h.map) {
+      MAP = await api("/map");
+      const opts = Object.keys(MAP.labels).sort();
+      $("fam").innerHTML = opts.map(l => `<option ${l === highlight ? "selected" : ""}>${l}</option>`).join("");
+      $("fam").onchange = e => { highlight = e.target.value; drawMap(); };
+      $("mapnote").textContent = "Hover a point to see the molecule and its labels; click to predict it. 80% of these molecules trained the model, so clusters look tighter than they would for new molecules.";
+    } else { document.querySelector('[aria-label="Odour map"]').style.display = "none"; }
+  } catch (e) { $("err").textContent = "API not reachable: " + e.message; }
+  run($("smiles").value);
+})();
+</script>
+</body>
+</html>

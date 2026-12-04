@@ -1,0 +1,11 @@
+{
+  "model": "rf",
+  "split": "random",
+  "seed": 2,
+  "macro_roc_auc": 0.8511845570246472,
+  "macro_pr_auc": 0.317587045335847,
+  "labels_scored": 137,
+  "n_train": 3935,
+  "n_test": 492,
+  "train_s": 13.8
+}

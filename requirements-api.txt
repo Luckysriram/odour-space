@@ -1,0 +1,9 @@
+# API image. Install torch from the CPU index first (see Dockerfile), then this file.
+rdkit>=2025.3
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+fastapi>=0.115
+uvicorn>=0.30
+chemprop==2.3.1   # the shipped models were trained with 2.3.1

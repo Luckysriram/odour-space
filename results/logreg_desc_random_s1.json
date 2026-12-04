@@ -1,0 +1,11 @@
+{
+  "model": "logreg_desc",
+  "split": "random",
+  "seed": 1,
+  "macro_roc_auc": 0.8686671903418707,
+  "macro_pr_auc": 0.34938828418109,
+  "labels_scored": 137,
+  "n_train": 3935,
+  "n_test": 492,
+  "train_s": 28.0
+}

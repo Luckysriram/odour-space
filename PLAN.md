@@ -1,0 +1,120 @@
+# Smell Predictor: setup status and work plan
+
+## 1. Environment (done, 2026-12-03)
+
+| Item | State |
+|---|---|
+| Python | 3.12 venv at `.venv/` (matches CI and Dockerfile) |
+| Core deps (`requirements.txt`) | installed: rdkit 2026.09.2, pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, umap-learn, fastapi 0.165, pytest |
+| Phase 3 deps | torch 2.15.0 **CPU build** + chemprop 2.3.1 + lightning 2.6.6 |
+| Dataset | `data/curated_GS_LF_merged_4983.csv` downloaded (4,983 rows × 140 cols) |
+| Hardware | 4 CPU cores, 15 GB RAM, no GPU. That's enough for every phase except OpenPOM/DGL |
+| Docker | CLI is present; image not built yet |
+
+Activate with `source .venv/bin/activate`. Phases 1–5 are done except hosting (see section 4). The API image builds and runs.
+
+## 2. What's already in the repo
+
+| Phase | File | Status |
+|---|---|---|
+| 1 EDA | `src/eda.py` | works; `data/label_freq.csv` already present |
+| 1 Clean + splits | `src/splits.py` | written: largest fragment, dedupe (OR labels), snake_case, 3 seeds × {random, scaffold} |
+| 2 Baseline | `src/baseline.py` | LogReg + RF on Morgan counts, but **uses its own splits on raw data** (see issue A) |
+| 3 GNN | `src/gnn.sh`, `src/score_preds.py` | Chemprop script; three-file `--data-path` confirmed valid in chemprop 2.3 |
+| 3 own MPNN | — | **missing** (and `torch_geometric` isn't in requirements) |
+| 4a Results table | — | **missing** aggregator script; outputs are inconsistent (issue B) |
+| 4b Chirality | `src/chirality.py`, `data/enantiomer_pairs.csv` | only carvone filled in; CIP check is broken for multi-centre molecules (issue D) |
+| 4c Odour map | `src/embed.py` | works with fingerprints; GNN mode needs `results/embeddings.npz` |
+| 5 API | `api/app.py`, `api/train_and_save.py`, `tests/`, `Dockerfile`, CI | baseline API + 5 tests; **no demo web page** |
+
+## 3. Issues found while reading (fix before producing numbers)
+
+- **A. FIXED 2026-12-03.** `baseline.py` now reads `data/splits/` and writes `results/{prior,logreg,rf}_<split>_s<seed>.json` (score_preds schema). The old split leaked 11–13 test molecules (random) or 4–5 (scaffold) into train. Random s0 after the fix: logreg 0.852 / 0.317, rf 0.841 / 0.322 (492 test molecules, 136 labels scored). Also added `pytest.ini` (`pythonpath = .`): plain `pytest -q`, as used in CI, couldn't import `api`.
+- **A (original note). Baseline and GNN aren't evaluated on the same molecules.** `baseline.py` loads the *raw* CSV and splits it itself, so the 64 salt duplicates can land in both train and test. Its 499-molecule test set isn't the `data/splits/*_test.csv` that Chemprop uses (about 492 molecules after dedupe). The README's 0.855 / 0.748 numbers come from this path. Fix: make `baseline.py` read `data/splits/{kind}_s{seed}_*.csv`, then regenerate the numbers. `results/logreg_clean_random_s0.json` (0.852) suggests someone already tried this once.
+- **B. No single results format.** `baseline.py` prints JSON to stdout, while `score_preds.py` writes `results/<model>_<split>_s<seed>.json` with different keys. Fix: every run writes the `score_preds.py` schema, and a new `src/results_table.py` builds the mean ± sd table.
+- **C. The scaffold split is skewed.** 2,236 of 4,983 molecules (45%) are acyclic and share the empty scaffold `""`. That group is the largest, so it always goes to train. The scaffold test set therefore contains **only ring-containing molecules**. That's why the split "barely changes with seed", and it's part of why the 0.11 AUC drop happens. Decide whether to keep it and document it, or to group acyclic molecules differently, e.g. by a generic skeleton or by functional group. Report this whichever way you go.
+- **D. `chirality.py` CIP comparison.** `cip()` joins the labels in atom order without locants (menthol → `SRR`). Configs like `1R2S5R` or `4R4aS6R` can never match, so they'll always print MISMATCH. Compare letter sequences with locants removed, or map locants to atom indices.
+- **E. `embed.py` query lookup** uses exact string match against canonical SMILES. Canonicalise the `QUERIES` first, or some molecules will report "not in dataset".
+- **F. Minor:** the docx says Python 3.11, while CI and Docker use 3.12 (fine either way). `requirements.txt` comments out chemprop, so CI never tests phase 3 (fine). The plan's "/health returns version" isn't implemented.
+
+## 4. Work plan (ordered, with gates)
+
+**Phase 1: data (½–1 day). DONE 2026-12-03.** Outputs: `src/explore.py` → `results/molecules_sample.png`, `results/label_cooccurrence.png`.
+1. ✅ `python src/eda.py`: confirm the numbers match the plan's table.
+2. ✅ `python src/splits.py`: "140 multi-fragment, 64 merged → 4,919".
+3. ✅ 20 random molecules drawn next to their labels, plus a label co-occurrence heatmap. Surprises: odorless is a label (6 molecules contradict it), synonym pairs such as lily/muguet, flavour words mixed in.
+4. ✅ Issue C decided: scaffold split kept as-is (acyclic molecules stay in train), documented in the README.
+
+**Phase 2: baseline (1–2 days). DONE 2026-12-03.**
+5. ✅ Fix A and B. Run LogReg and RF × {random, scaffold} × seeds 0–2 into `results/`.
+6. ✅ `src/results_table.py`.
+7. ✅ Ablations (`results/ablation_val.md`, validation) and per-label AUC (`results/per_label_logreg.csv`).
+8. ✅ README headline updated.
+
+Findings: RDKit descriptors are the one clear gain (val ROC +0.018 random / +0.012 scaffold, PR +0.055 / +0.019). Radius 2 ≈ 3 > 1. Counts ≥ bits. C=0.3 is slightly better than 0.1. The MLP overfits on scaffold.
+Scaffold val (0.795) is much easier than scaffold test (0.741) because val gets mid-sized scaffold groups. Scaffold test also lacks 12 labels entirely, and mostly-acyclic labels (sour, apple, cheesy…) have only 1–4 positives there.
+Decided 2026-12-03: `logreg_desc` (Morgan r2 counts + RDKit descriptors, C=0.1) is the baseline. Test: **0.871 ± 0.006 random / 0.772 ± 0.002 scaffold** (PR 0.360 / 0.177). The phase 3 gate is to beat these on both splits.
+
+**Phase 3: GNN (planned 1–1½ weeks). DONE 2026-12-04. Gate passed on ROC.**
+9. ✅ `src/gnn.sh` (now takes `EPOCHS`/`ENSEMBLE`/`NAME`/`FEATURIZER` and passes seeds) smoke test, then default Chemprop × 6. Test: 0.848 / 0.761 ROC, which **fails** the gate (still improving at epoch 60).
+10. ✅ `src/sweep_chemprop.py`, validation only (seed 0; `results/sweep_chemprop_val*.csv`). The best graph-only config is d5/h600/p0.2 (0.857 / 0.773). Adding `rdkit_2d` features lifts it to **0.866 / 0.805** at 60 epochs; 120 epochs adds ≤0.002. logreg_desc val is 0.861 / 0.807.
+11. ✅ `src/mpnn.py` own GINEConv MPNN (chirality tag, `pos_weight` BCE, early stopping, 5-model ensemble; `torch_geometric` in requirements). Test, untuned: **0.875 / 0.319** random, **0.765 / 0.164** scaffold. This **fails** the gate (scaffold −0.007 ROC, random PR −0.04). Its validation overstates scaffold (0.80 val vs 0.765 test).
+12. ✅ **Gate:** tuned Chemprop (`chemprop_tuned`: rdkit_2d, d5, h600, p0.2, 60 epochs, 5-model ensemble, via `src/chemprop_members.sh`, which trains one model at a time and resumes after container restarts). Test, 3 seeds:
+   - Random: **0.876 ± 0.007 / 0.357**. That's +0.005 ROC on every seed vs logreg_desc. PR is a tie (−0.003; per seed −0.008, +0.002, −0.005).
+   - Scaffold: **0.790 ± 0.002 / 0.184**. That's +0.017 to +0.021 ROC and +0.003 to +0.009 PR on every seed.
+   - Check: the scaffold runs were repeated on a Colab T4 GPU (same config and seeds; `colab/`, scores in `results/archive/chemprop_tuned_gpu_*`) and agree within 0.002 ROC per seed.
+
+Takeaways: descriptors are what close the gap. The graph alone doesn't beat descriptor-augmented logreg on scaffold. Random PR is not improved. CPU cost: about 9 min per Chemprop model here vs about 3 min on a T4.
+
+**Phase 4: analysis (planned 1 week). DONE 2026-12-04.**
+13. ✅ Final results table (`results/results_table.md`) plus per-label deltas, `src/per_label_compare.py` → `results/per_label_chemprop_tuned_vs_logreg_desc.{csv,png}`. `baseline.py` now also saves test predictions; the scores are unchanged.
+   - Chemprop beats logreg_desc on ROC on 86/138 labels (random, sign test p=0.005) and 76/125 (scaffold, p=0.02). The gain isn't tied to label frequency (Spearman ≈ 0).
+   - Largest scaffold swings (soapy +0.28, orange −0.21, cabbage −0.20, …) come from labels with only 1–4 scaffold test positives, so they're noise. On the 50 scaffold labels with ≥10 test positives, Chemprop is better on 32, mean +0.018.
+   - Real effects with many positives: **musk +0.14** (50 scaffold test positives, mostly macrocycles) and **odorless −0.11** (30 positives).
+14. ✅ Chirality.
+   - Fix D: `src/chirality.py` now checks CIP per locant via atom-map numbers.
+   - `data/enantiomer_pairs.csv` has 14 pairs from Leffingwell's *Chirality & Odour Perception* pages (13 that smell different, plus camphor as a same-odour control). Each SMILES is built from locants + config; all pass the mirror-image check. Seven isomers in six pairs match the stereo SMILES that Pyrfume Leffingwell gives for the same named compound (both citronellols, l-menthol, (+)-α-terpineol, (R)-α-phellandrene, (R)-1-octen-3-ol, (−)-cis-rose oxide). This is an independent check of the locant assignment.
+   - All 14 are in our training data as one non-stereo molecule, so our models give each pair a single prediction.
+   - The Pyrfume "camphore" entry is a geometrically impossible bridged stereoisomer (RDKit can't embed it): an external-data error.
+   - Experiment (`src/stereo_experiment.py`, `results/stereo_experiment.md`): Chemprop on Pyrfume Leffingwell (3,522 molecules, 677 with stereo), 5-fold CV grouped by non-stereo SMILES, isomeric vs flat input.
+     - Overall macro ROC: **0.829 isomeric vs 0.830 flat**, no gain.
+     - On the 50 stereoisomer pairs with different labels (44 E/Z, 4 enantiomers, 2 diastereomers), the isomeric model picks the right assignment 26 times and the wrong one 24 times (p=0.89). The median margin is 0.04 nats.
+     - **Negative result:** with this data, the model doesn't use stereo. It has too few stereo pairs to learn from, and GS-LF (the main set) has no stereo at all.
+   - `data/external/` (Pyrfume download, license restrictions) is gitignored.
+15. ✅ Embeddings: `chemprop fingerprint --ffn-block-index 1` (first FFN layer, 300-d, tuned model random_s0 member 0) → `results/embeddings_ffn1_0.npz`. Index 0 gives 817-d (600 graph + 217 descriptors) and is also saved.
+   - Fix E: queries are canonicalised; all 7 are found.
+   - `src/embed.py` neighbour test: random_s0 test molecules vs their 10 nearest train molecules, so the GNN never saw these labels.
+     - GNN space: label Jaccard 0.216, kNN ROC 0.784.
+     - Count fingerprint: 0.191 / 0.766.
+     - Tanimoto: 0.187 / 0.760.
+     - So the learned space groups by smell somewhat better.
+   - Musk check (17 test musks): GNN 56% musk neighbours vs 52% fingerprint and 44% Tanimoto. Almost none of those musk neighbours come from the other structural class (macrocycle vs other; 1–4%). The GNN space doesn't bridge structurally different musks.
+   - The UMAPs (`results/umap_{gnn,fingerprint}.png`) show tighter odour clusters for the GNN, but 80% of those molecules were its training set, so the picture overstates it. The neighbour test is the fair comparison.
+   - Example in `results/neighbours.md`: Tanimoto's top neighbour for muscone is 3-methylcyclohexanone (minty); the GNN and count fingerprints return macrocyclic musks.
+
+**Phase 5: ship (planned 1 week). Done 2026-12-04, except hosting (waiting on your decision).**
+16. ✅ Chemprop-backed API, same endpoints (`api/chemprop_predictor.py`, `api/app.py` v0.2.0).
+   - The served model is the tuned random_s0 ensemble (the one in the results table: test 0.872 / 0.356). `api/build_chemprop_assets.py` copies it to `api/models/chemprop/` and writes `api/chemprop_assets.npz` (embeddings plus UMAP), about 24 MB, committed.
+   - In-process predictions match `chemprop predict` to 1.5e-7.
+   - Input cleaning matches training (LargestFragmentChooser, stereo dropped).
+   - New endpoints: `/map`, `/depict`. `/predict` now reports known labels for molecules in the dataset; `/neighbours` uses the learned embedding and gives map positions.
+   - `/health` returns version, model and metrics (issue F).
+   - `MODEL_KIND=logreg` keeps the baseline; it's also the automatic fallback if Chemprop is missing.
+17. ✅ Demo page `api/static/index.html`, served at `/`.
+   - Contents: SMILES box, 8 example molecules, top-10 bars with known-label ticks, 8 neighbour cards (click to predict), canvas UMAP of 4,919 molecules with a descriptor selector and hover tooltips.
+   - Shows a stereo-ignored notice when the input has stereo marks.
+   - Light and dark mode; map colours validated for colour-blind safety.
+   - Checked in a headless browser, no console errors.
+18. Ship.
+   - ✅ Tests: 13 API tests, run in CI for both backends (Chemprop, then `MODEL_KIND=logreg`). CI installs CPU torch plus chemprop 2.3.1.
+   - ✅ Dockerfile: CPU torch, healthcheck, `.dockerignore`. Image built and run here: about 524 MB compressed, `/health` healthy, `/predict` and the demo page work. Building in this sandbox needed its proxy certificate passed in separately; the repo Dockerfile is unchanged.
+   - ✅ README: demo GIF `docs/demo.gif`, run instructions, endpoint table. ✅ Blog draft `docs/blog_draft.md`.
+   - ⏳ Hosting: not done; needs your choice (a free container platform or your home server). The image needs about 1 GB RAM.
+   - Not yet committed: the project is not a git repo yet.
+
+**Stretch:** atom attributions, ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
+
+## 5. Decisions needed from you
+- ~~Scaffold-split handling (issue C)~~: kept as-is. ~~README numbers~~: replaced with the fixed-split results.
+- Where to host the demo (a free container platform or your home server).
+- Whether this should become a git repo with a GitHub remote. Recommended: the container is temporary and has restarted several times.

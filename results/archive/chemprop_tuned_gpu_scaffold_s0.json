@@ -1,0 +1,8 @@
+{
+  "model": "chemprop_tuned_gpu",
+  "split": "scaffold",
+  "seed": 0,
+  "macro_roc_auc": 0.7930963612370028,
+  "macro_pr_auc": 0.1868640717803454,
+  "labels_scored": 125
+}

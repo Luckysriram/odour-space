@@ -1,0 +1,62 @@
+from fastapi.testclient import TestClient
+from api.app import app, predictor
+
+client = TestClient(app)
+CHEMPROP = predictor.name.startswith("chemprop")
+
+def top(smiles, k=5):
+    return [x["label"] for x in client.post("/predict", json={"smiles": smiles, "top_k": k}).json()["labels"]]
+
+def test_health():
+    r = client.get("/health").json()
+    assert r["status"] == "ok" and r["labels"] == 138 and r["version"] and r["model"] == predictor.name
+
+def test_invalid_smiles_is_422():
+    assert client.post("/predict", json={"smiles": "not-a-molecule"}).status_code == 422
+    assert client.get("/neighbours", params={"smiles": ""}).status_code == 422
+
+def test_onion_thiol_smells_sulfurous():
+    assert {"sulfurous", "onion", "garlic", "alliaceous"} & set(top("CCCS"))  # propanethiol
+
+def test_ester_smells_fruity():
+    assert "fruity" in top("CCCC(=O)OCC")  # ethyl butyrate
+
+def test_musk_smells_musky():
+    assert "musk" in top("CC1CCCCCCCCCCCCC(=O)C1", 3)  # muscone
+
+def test_neighbours_shape():
+    r = client.get("/neighbours", params={"smiles": "COc1cc(C=O)ccc1O", "k": 3}).json()
+    assert len(r["neighbours"]) == 3 and all(n["smiles"] != r["smiles"] for n in r["neighbours"])
+
+def test_salt_is_stripped_like_training():
+    r = client.post("/predict", json={"smiles": "CCCC(=O)[O-].[Na+]"}).json()
+    assert r["smiles"] == "CCCC(=O)[O-]"
+
+def test_enantiomers_get_identical_predictions():  # documented stereo blind spot
+    a = client.post("/predict", json={"smiles": "CC1=CC[C@@H](CC1=O)C(C)=C", "top_k": 138}).json()
+    b = client.post("/predict", json={"smiles": "CC1=CC[C@H](CC1=O)C(C)=C", "top_k": 138}).json()
+    assert a == b and a["in_dataset"] and "@" not in a["smiles"]
+
+def test_known_molecule_reports_labels():
+    r = client.post("/predict", json={"smiles": "COc1cc(C=O)ccc1O"}).json()  # vanillin
+    assert r["in_dataset"] and "vanilla" in r["known_labels"]
+
+def test_depict_svg():
+    r = client.get("/depict", params={"smiles": "CCO", "dark": True})
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg+xml") and "<svg" in r.text
+
+def test_demo_page():
+    r = client.get("/")
+    assert r.status_code == 200 and "Smell predictor" in r.text
+
+def test_map_matches_model():
+    r = client.get("/map")
+    if not CHEMPROP:
+        assert r.status_code == 404; return
+    m = r.json()
+    assert len(m["points"]) == len(m["smiles"]) == 4919 and len(m["labels"]) == 138
+
+def test_neighbour_positions_for_new_molecule():
+    if not CHEMPROP: return
+    r = client.get("/neighbours", params={"smiles": "CCCCCCCCCCCCCCCCCCCCO", "k": 4}).json()  # not in the data
+    assert r["xy"] is not None and r["xy_is_estimate"]

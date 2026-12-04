@@ -1,0 +1,11 @@
+{
+  "model": "rf",
+  "split": "scaffold",
+  "seed": 1,
+  "macro_roc_auc": 0.7094410150982273,
+  "macro_pr_auc": 0.16440307507603943,
+  "labels_scored": 126,
+  "n_train": 3935,
+  "n_test": 492,
+  "train_s": 13.8
+}

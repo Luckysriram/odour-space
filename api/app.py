@@ -1,0 +1,108 @@
+"""Smell predictor API + demo page.  Run: uvicorn api.app:app --reload  ->  http://127.0.0.1:8000 (demo), /docs (API)
+Model: the tuned Chemprop ensemble (api/models/chemprop + api/chemprop_assets.npz, built by api/build_chemprop_assets.py).
+Falls back to the logistic-regression baseline (api/model.joblib, api/train_and_save.py) when Chemprop or its files
+are missing, or when MODEL_KIND=logreg. Endpoints and response shapes are the same for both."""
+import os, sys
+from pathlib import Path
+import joblib, numpy as np
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, Response
+from pydantic import BaseModel, Field
+from rdkit import Chem, RDLogger
+from rdkit.Chem.Draw import rdMolDraw2D
+from rdkit.Chem.MolStandardize import rdMolStandardize
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
+from baseline import featurize
+RDLogger.DisableLog("rdApp.*")
+VERSION = "0.2.0"
+
+class LogregPredictor:
+    """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
+    def __init__(self, path):
+        b = joblib.load(path)
+        self.name, self.model, self.labels = b["name"], b["model"], b["labels"]
+        self.smiles, self.true, self.space = b["smiles"], b["true"].astype(bool), b["space"]
+        self.unit = self.space / np.linalg.norm(self.space, axis=1, keepdims=True)
+        self.index = {s: i for i, s in enumerate(self.smiles)}
+        self.metrics, self.xy = "random split, 3 seeds: ROC-AUC 0.853 (baseline)", None
+    def predict(self, smiles):
+        return self.model.predict_proba(featurize([smiles]))[0]
+    def neighbours(self, smiles, k):
+        q = self.predict(smiles); q = q / np.linalg.norm(q); sim = self.unit @ q
+        order = [i for i in np.argsort(-sim) if self.smiles[i] != smiles][:k]
+        return [(self.smiles[i], float(sim[i]), [l for l, y in zip(self.labels, self.true[i]) if y], None) for i in order]
+    def place(self, smiles, k=10):
+        return None, smiles in self.index
+
+def load_predictor():
+    kind = os.environ.get("MODEL_KIND", "auto")
+    cdir, assets = HERE / "models/chemprop", HERE / "chemprop_assets.npz"
+    if kind in ("auto", "chemprop"):
+        try:
+            from api.chemprop_predictor import ChempropPredictor
+            return ChempropPredictor(cdir, assets)
+        except (ImportError, FileNotFoundError) as e:
+            if kind == "chemprop": raise
+            print(f"Chemprop model unavailable ({e}); falling back to logistic regression", file=sys.stderr)
+    return LogregPredictor(os.environ.get("MODEL_PATH", str(HERE / "model.joblib")))
+
+predictor = load_predictor()
+app = FastAPI(title="Smell predictor", version=VERSION)
+
+class PredictIn(BaseModel):
+    smiles: str = Field(..., examples=["COc1cc(C=O)ccc1O"])
+    top_k: int = Field(8, ge=1, le=138)
+
+def canonical(smiles):
+    mol = Chem.MolFromSmiles(smiles) if smiles and len(smiles) < 500 else None
+    if mol is None or mol.GetNumAtoms() == 0:
+        raise HTTPException(status_code=422, detail="Invalid SMILES")
+    mol = rdMolStandardize.LargestFragmentChooser().choose(mol)  # same cleaning as src/splits.py; stereo is dropped below
+    if mol.GetNumHeavyAtoms() > 100:
+        raise HTTPException(status_code=422, detail="Molecule too large (max 100 heavy atoms)")
+    return Chem.MolToSmiles(mol, isomericSmiles=False)
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "version": VERSION, "model": predictor.name, "labels": len(predictor.labels),
+            "metrics": predictor.metrics, "map": predictor.xy is not None}
+
+@app.post("/predict")
+def predict(body: PredictIn):
+    smi = canonical(body.smiles)
+    p = predictor.predict(smi)
+    top = np.argsort(-p)[: body.top_k]
+    i = predictor.index.get(smi)
+    return {"smiles": smi, "model": predictor.name,
+            "labels": [{"label": predictor.labels[j], "probability": round(float(p[j]), 4)} for j in top],
+            "in_dataset": i is not None,
+            "known_labels": [l for l, y in zip(predictor.labels, predictor.true[i]) if y] if i is not None else None}
+
+@app.get("/neighbours")
+def neighbours(smiles: str, k: int = Query(5, ge=1, le=50)):
+    smi = canonical(smiles)
+    xy, in_data = predictor.place(smi)
+    return {"smiles": smi, "xy": xy, "xy_is_estimate": xy is not None and not in_data,
+            "neighbours": [{"smiles": s, "similarity": round(v, 4), "labels": l, "xy": p}
+                           for s, v, l, p in predictor.neighbours(smi, k)]}
+
+@app.get("/map")
+def odour_map():
+    """2D map (UMAP of the learned embedding) of all 4,919 training molecules, plus which points carry each label."""
+    if predictor.xy is None: raise HTTPException(status_code=404, detail="no map for this model")
+    return {"points": [[round(float(x), 3), round(float(y), 3)] for x, y in predictor.xy], "smiles": predictor.smiles,
+            "labels": {l: np.flatnonzero(predictor.true[:, j]).tolist() for j, l in enumerate(predictor.labels)}}
+
+@app.get("/depict")
+def depict(smiles: str, size: int = Query(240, ge=80, le=600), dark: bool = False):
+    smi = canonical(smiles)
+    d = rdMolDraw2D.MolDraw2DSVG(size, size)
+    if dark: rdMolDraw2D.SetDarkMode(d.drawOptions())
+    d.drawOptions().clearBackground = False
+    d.DrawMolecule(Chem.MolFromSmiles(smi)); d.FinishDrawing()
+    return Response(d.GetDrawingText(), media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+@app.get("/", include_in_schema=False)
+def demo():
+    return FileResponse(HERE / "static/index.html")

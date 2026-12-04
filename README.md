@@ -1,0 +1,79 @@
+# Smell predictor
+
+Predict what a molecule smells like from its structure: SMILES in, probabilities for 138 odour descriptors out.
+
+![Demo: predicting odour descriptors, nearest-smelling molecules and the odour map](docs/demo.gif)
+
+## Run the demo
+```bash
+docker build -t smell-api . && docker run -p 8000:8000 smell-api
+# open http://localhost:8000 (demo page) or http://localhost:8000/docs (API)
+```
+Without Docker: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-api.txt`, then `uvicorn api.app:app`.
+The image is CPU-only (about 520 MB compressed). The model files ship in the repo (`api/models/chemprop/`, `api/chemprop_assets.npz`, about 24 MB), so nothing is trained at build time.
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
+| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; for molecules in the training data, also their known labels |
+| `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
+| `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |
+| `GET /depict?smiles=&dark=` | SVG drawing of the molecule |
+| `GET /health` | status, version, model name, test metrics |
+
+The served model is the tuned Chemprop ensemble from the results table (random split, seed 0: test ROC-AUC 0.872, PR-AUC 0.356), trained on 80% of the data. `api/build_chemprop_assets.py` packages it and checks that the API's predictions match `chemprop predict` (max difference 1.5e-7). Input goes through the same cleaning as training (largest fragment, stereo removed). Set `MODEL_KIND=logreg` to serve the logistic-regression baseline instead (`python api/train_and_save.py` first); the endpoints are identical.
+
+## Results
+Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt stripping and deduplication:
+
+| Model | Random split | Scaffold split |
+|---|---|---|
+| Logistic regression, Morgan counts | 0.853 ± 0.002 / 0.310 | 0.741 ± 0.002 / 0.145 |
+| Logistic regression, Morgan counts + RDKit descriptors | 0.871 ± 0.006 / 0.360 | 0.772 ± 0.002 / 0.177 |
+| **Chemprop D-MPNN + RDKit descriptors** (depth 5, hidden 600, dropout 0.2, 5-model ensemble) | **0.876 ± 0.007** / 0.357 | **0.790 ± 0.002 / 0.184** |
+
+Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (+0.005 random, +0.019 scaffold). PR-AUC ties on the random split. Without the descriptors, Chemprop (0.848 / 0.761) and a hand-written GINE MPNN (0.875 / 0.765) don't beat the baseline on scaffold.
+
+Stereo is a blind spot: the training data has no stereo, so enantiomers such as (R)-carvone (spearmint) and (S)-carvone (caraway) get identical predictions. Training Chemprop on stereo-specific Leffingwell SMILES didn't help either (0.829 vs 0.830 ROC; right on 26 of 50 stereoisomer pairs). Details: `PLAN.md`, phase 4.
+
+Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
+
+## Quick start
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+curl -L -o data/curated_GS_LF_merged_4983.csv \
+  https://raw.githubusercontent.com/ARY2260/openpom/main/openpom/data/curated_datasets/curated_GS_LF_merged_4983.csv
+python src/eda.py                                  # phase 1: dataset report
+python src/splits.py                               # clean salts, dedupe, write 18 split files
+python src/explore.py                              # 20 molecules drawn + label co-occurrence
+python src/baseline.py --split random --seed 0     # phase 2: fingerprint baselines
+python src/baseline.py --split scaffold --seed 0
+python src/results_table.py                        # results/*.json -> results/results_table.md
+python src/ablate.py                               # feature/model ablations, validation set only
+python src/per_label.py                            # per-label test AUC, best/worst labels
+pip install chemprop && bash src/gnn.sh random 0   # phase 3: Chemprop GNN (defaults)
+FEATURIZER=rdkit_2d bash src/chemprop_members.sh scaffold 0 --depth 5 --message-hidden-dim 600 --dropout 0.2  # tuned, resumable
+python src/sweep_chemprop.py                       # validation-only hyperparameter grid
+python src/mpnn.py --split scaffold --seed 0       # own PyG MPNN
+python src/per_label_compare.py                    # phase 4a: per-label Chemprop vs logreg_desc (needs saved preds)
+python src/chirality.py                            # phase 4b: 14 enantiomer pairs, CIP checks per locant
+python src/stereo_pairs.py && python src/stereo_experiment.py   # phase 4b: stereo vs flat Chemprop on Pyrfume Leffingwell (download to data/external/leffingwell)
+chemprop fingerprint --test-path data/clean.csv --smiles-columns smiles --model-paths runs/chemprop_tuned_random_s0/m0/model_0/best.pt \
+  --ffn-block-index 1 --molecule-featurizers rdkit_2d -o results/embeddings_ffn1.npz
+python src/embed.py                                # phase 4c: UMAP maps, neighbour test, musk check
+python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
+uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs
+pytest -q
+```
+
+## Layout
+- `src/eda.py` dataset report · `src/splits.py` cleaning + splits · `src/baseline.py` fingerprint models
+- `src/gnn.sh` Chemprop train/predict · `src/chemprop_members.sh` resumable per-model ensemble · `src/sweep_chemprop.py` tuning · `src/mpnn.py` own MPNN · `src/score_preds.py` same metrics for any predictions file
+- `src/per_label_compare.py` per-label deltas · `src/chirality.py` + `data/enantiomer_pairs.csv` enantiomer pairs · `src/stereo_pairs.py`, `src/stereo_experiment.py` stereo test
+- `src/embed.py` UMAP map and nearest neighbours
+- `api/app.py` FastAPI service · `api/chemprop_predictor.py` Chemprop inference · `api/static/index.html` demo page · `tests/` API tests (run for both model backends in CI)
+
+## Data
+Curated GoodScents + Leffingwell merge from OpenPOM (4,983 molecules, 138 labels).
+Stereochemistry is stripped in this file, so enantiomers are indistinguishable by construction.

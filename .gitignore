@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+runs/
+results/*.npz
+api/model.joblib
+# api/models/chemprop/*.pt and api/chemprop_assets.npz ARE committed (the shipped model, ~24 MB)
+colab/smell_colab.zip
+data/splits/
+data/clean.csv
+logs/
+data/external/
+data/curated_GS_LF_merged_4983.csv
+*.pyc
+results/*_individual.csv
+colab/gpu_results/results/*_individual.csv
+# derived from the license-restricted Pyrfume Leffingwell download; regenerate with src/stereo_pairs.py
+data/stereo_pairs_leffingwell.csv

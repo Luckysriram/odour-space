@@ -1,0 +1,8 @@
+{
+  "model": "logreg_clean",
+  "split": "random",
+  "seed": 0,
+  "macro_roc_auc": 0.8523115556662462,
+  "macro_pr_auc": 0.3170498067985191,
+  "labels_scored": 136
+}

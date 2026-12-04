@@ -1,0 +1,17 @@
+{
+  "model": "mpnn",
+  "split": "random",
+  "seed": 2,
+  "val_macro_roc_auc": 0.8800453016419997,
+  "val_macro_pr_auc": 0.30701938454982947,
+  "ensemble": 5,
+  "hidden": 256,
+  "layers": 4,
+  "dropout": 0.1,
+  "train_s": 1387,
+  "macro_roc_auc": 0.8820391077241758,
+  "macro_pr_auc": 0.32779297651520606,
+  "labels_scored": 137,
+  "n_train": 3935,
+  "n_test": 492
+}

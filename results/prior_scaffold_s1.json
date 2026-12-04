@@ -1,0 +1,10 @@
+{
+  "model": "prior",
+  "split": "scaffold",
+  "seed": 1,
+  "macro_roc_auc": 0.5,
+  "macro_pr_auc": 0.031100787198348172,
+  "labels_scored": 126,
+  "n_train": 3935,
+  "n_test": 492
+}

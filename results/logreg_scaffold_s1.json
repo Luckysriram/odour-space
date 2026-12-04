@@ -1,0 +1,11 @@
+{
+  "model": "logreg",
+  "split": "scaffold",
+  "seed": 1,
+  "macro_roc_auc": 0.7396321745781482,
+  "macro_pr_auc": 0.14473174678602568,
+  "labels_scored": 126,
+  "n_train": 3935,
+  "n_test": 492,
+  "train_s": 4.0
+}

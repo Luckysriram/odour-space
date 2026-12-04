@@ -1,0 +1,8 @@
+{
+  "model": "chemprop",
+  "split": "random",
+  "seed": 2,
+  "macro_roc_auc": 0.8524333270685369,
+  "macro_pr_auc": 0.25037195033952653,
+  "labels_scored": 137
+}

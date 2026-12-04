@@ -1,0 +1,29 @@
+name,config,mapped_smiles,odour,source
+carvone,4R,CC1=CC[CH:4](CC1=O)C(C)=C,"sweet spearmint, fresh herbal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+carvone,4S,CC1=CC[CH:4](CC1=O)C(C)=C,"caraway, fresh herbal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+linalool,3R,C=C[C:3](C)(O)CCC=C(C)C,"floral, woody lavender note",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm
+linalool,3S,C=C[C:3](C)(O)CCC=C(C)C,"sweet, floral; petitgrain and lavender",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm
+citronellol,3S,CC(C)=CCC[CH:3](C)CCO,"floral, rose-like, reminiscent of geranium oil",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm
+citronellol,3R,CC(C)=CCC[CH:3](C)CCO,"citronella oil-like; slightly oily rosy-leafy with irritating top note",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm
+1-octen-3-ol,3R,C=C[CH:3](O)CCCCC,"fruity, genuine mushroom-like",http://www.leffingwell.com/chirality/acyclics.htm
+1-octen-3-ol,3S,C=C[CH:3](O)CCCCC,"moldy, grassy, artificial; herbaceous, green, musty",http://www.leffingwell.com/chirality/acyclics.htm
+2-methylbutanoic acid,2S,CC[CH:2](C)C(=O)O,"fruity, sweet",http://www.leffingwell.com/chirality/acyclics.htm
+2-methylbutanoic acid,2R,CC[CH:2](C)C(=O)O,"cheesy, sweaty",http://www.leffingwell.com/chirality/acyclics.htm
+ethyl 2-methylbutanoate,2S,CC[CH:2](C)C(=O)OCC,"fresh fruity, apple-like",http://www.leffingwell.com/chirality/acyclics.htm
+ethyl 2-methylbutanoate,2R,CC[CH:2](C)C(=O)OCC,"fruity, caprylic; medicinal-phenolic then fruity-sweet",http://www.leffingwell.com/chirality/acyclics.htm
+alpha-ionone,6R,CC1=CCCC(C)(C)[CH:6]1/C=C/C(C)=O,"violet-like, fruity, raspberry-like, flowery",http://www.leffingwell.com/chirality/ionone_irone.htm
+alpha-ionone,6S,CC1=CCCC(C)(C)[CH:6]1/C=C/C(C)=O,"woody, cedarwood-like, raspberry and beta-ionone-like",http://www.leffingwell.com/chirality/ionone_irone.htm
+alpha-terpineol,4S,CC1=CC[CH:4](CC1)C(C)(C)O,"coniferous, tarry, cold-pipe-like",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+alpha-terpineol,4R,CC1=CC[CH:4](CC1)C(C)(C)O,"heavy floral, lilac-like",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+alpha-phellandrene,4R,CC1=CC[CH:4](C(C)C)C=C1,"terpene-like, medicinal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+alpha-phellandrene,4S,CC1=CC[CH:4](C(C)C)C=C1,"characteristic dill note",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+nerol oxide,2S,CC(C)=C[CH:2]1CC(C)=CCO1,"green, spicy, geranium",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+nerol oxide,2R,CC(C)=C[CH:2]1CC(C)=CCO1,"green, floral, less complex than (S)",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+muscone,3R,C[CH:3]1CCCCCCCCCCCCC(=O)C1,"rich, powerful, musky",http://www.leffingwell.com/chirality/musk.htm
+muscone,3S,C[CH:3]1CCCCCCCCCCCCC(=O)C1,"poor, weakly musky",http://www.leffingwell.com/chirality/musk.htm
+menthol,"1R,3R,4S",C[CH:1]1CC[CH:4](C(C)C)[CH:3](O)C1,"cooling, fresh, sweet, minty",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+menthol,"1S,3S,4R",C[CH:1]1CC[CH:4](C(C)C)[CH:3](O)C1,"fresh, some cooling, sweet-minty with musty, bitter, phenolic, herbaceous notes",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+cis-rose oxide,"2S,4R",CC(C)=C[CH:2]1C[CH:4](C)CCO1,"floral green, clean sharp light rose-green note, diffusive",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+cis-rose oxide,"2R,4S",CC(C)=C[CH:2]1C[CH:4](C)CCO1,"herbal, green floral, hay green, earthy, heavy",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm
+camphor,"1R,4R",C[C:1]12CC[CH:4](CC1=O)C2(C)C,camphoraceous (control: same odour),http://www.leffingwell.com/chirality/bicyclic_terpenoid.htm
+camphor,"1S,4S",C[C:1]12CC[CH:4](CC1=O)C2(C)C,camphoraceous (control: same odour),http://www.leffingwell.com/chirality/bicyclic_terpenoid.htm

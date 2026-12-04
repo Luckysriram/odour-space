@@ -1,0 +1,9 @@
+.venv
+.git
+runs
+logs
+results
+data
+colab
+**/__pycache__
+api/model.joblib

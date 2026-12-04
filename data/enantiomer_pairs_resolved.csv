@@ -1,0 +1,29 @@
+name,config,odour,source,smiles,flat_smiles
+carvone,4R,"sweet spearmint, fresh herbal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,C=C(C)[C@@H]1CC=C(C)C(=O)C1,C=C(C)C1CC=C(C)C(=O)C1
+carvone,4S,"caraway, fresh herbal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,C=C(C)[C@H]1CC=C(C)C(=O)C1,C=C(C)C1CC=C(C)C(=O)C1
+linalool,3R,"floral, woody lavender note",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm,C=C[C@](C)(O)CCC=C(C)C,C=CC(C)(O)CCC=C(C)C
+linalool,3S,"sweet, floral; petitgrain and lavender",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm,C=C[C@@](C)(O)CCC=C(C)C,C=CC(C)(O)CCC=C(C)C
+citronellol,3S,"floral, rose-like, reminiscent of geranium oil",http://www.leffingwell.com/chirality/acyclic_terpenoid.htm,CC(C)=CCC[C@H](C)CCO,CC(C)=CCCC(C)CCO
+citronellol,3R,citronella oil-like; slightly oily rosy-leafy with irritating top note,http://www.leffingwell.com/chirality/acyclic_terpenoid.htm,CC(C)=CCC[C@@H](C)CCO,CC(C)=CCCC(C)CCO
+1-octen-3-ol,3R,"fruity, genuine mushroom-like",http://www.leffingwell.com/chirality/acyclics.htm,C=C[C@H](O)CCCCC,C=CC(O)CCCCC
+1-octen-3-ol,3S,"moldy, grassy, artificial; herbaceous, green, musty",http://www.leffingwell.com/chirality/acyclics.htm,C=C[C@@H](O)CCCCC,C=CC(O)CCCCC
+2-methylbutanoic acid,2S,"fruity, sweet",http://www.leffingwell.com/chirality/acyclics.htm,CC[C@H](C)C(=O)O,CCC(C)C(=O)O
+2-methylbutanoic acid,2R,"cheesy, sweaty",http://www.leffingwell.com/chirality/acyclics.htm,CC[C@@H](C)C(=O)O,CCC(C)C(=O)O
+ethyl 2-methylbutanoate,2S,"fresh fruity, apple-like",http://www.leffingwell.com/chirality/acyclics.htm,CCOC(=O)[C@@H](C)CC,CCOC(=O)C(C)CC
+ethyl 2-methylbutanoate,2R,"fruity, caprylic; medicinal-phenolic then fruity-sweet",http://www.leffingwell.com/chirality/acyclics.htm,CCOC(=O)[C@H](C)CC,CCOC(=O)C(C)CC
+alpha-ionone,6R,"violet-like, fruity, raspberry-like, flowery",http://www.leffingwell.com/chirality/ionone_irone.htm,CC(=O)/C=C/[C@H]1C(C)=CCCC1(C)C,CC(=O)C=CC1C(C)=CCCC1(C)C
+alpha-ionone,6S,"woody, cedarwood-like, raspberry and beta-ionone-like",http://www.leffingwell.com/chirality/ionone_irone.htm,CC(=O)/C=C/[C@@H]1C(C)=CCCC1(C)C,CC(=O)C=CC1C(C)=CCCC1(C)C
+alpha-terpineol,4S,"coniferous, tarry, cold-pipe-like",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC1=CC[C@@H](C(C)(C)O)CC1,CC1=CCC(C(C)(C)O)CC1
+alpha-terpineol,4R,"heavy floral, lilac-like",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC1=CC[C@H](C(C)(C)O)CC1,CC1=CCC(C(C)(C)O)CC1
+alpha-phellandrene,4R,"terpene-like, medicinal",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC1=CC[C@H](C(C)C)C=C1,CC1=CCC(C(C)C)C=C1
+alpha-phellandrene,4S,characteristic dill note,http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC1=CC[C@@H](C(C)C)C=C1,CC1=CCC(C(C)C)C=C1
+nerol oxide,2S,"green, spicy, geranium",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)=C[C@@H]1CC(C)=CCO1,CC(C)=CC1CC(C)=CCO1
+nerol oxide,2R,"green, floral, less complex than (S)",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)=C[C@H]1CC(C)=CCO1,CC(C)=CC1CC(C)=CCO1
+muscone,3R,"rich, powerful, musky",http://www.leffingwell.com/chirality/musk.htm,C[C@@H]1CCCCCCCCCCCCC(=O)C1,CC1CCCCCCCCCCCCC(=O)C1
+muscone,3S,"poor, weakly musky",http://www.leffingwell.com/chirality/musk.htm,C[C@H]1CCCCCCCCCCCCC(=O)C1,CC1CCCCCCCCCCCCC(=O)C1
+menthol,"1R,3R,4S","cooling, fresh, sweet, minty",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O,CC1CCC(C(C)C)C(O)C1
+menthol,"1S,3S,4R","fresh, some cooling, sweet-minty with musty, bitter, phenolic, herbaceous notes",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)[C@H]1CC[C@H](C)C[C@@H]1O,CC1CCC(C(C)C)C(O)C1
+cis-rose oxide,"2S,4R","floral green, clean sharp light rose-green note, diffusive",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)=C[C@@H]1C[C@H](C)CCO1,CC(C)=CC1CC(C)CCO1
+cis-rose oxide,"2R,4S","herbal, green floral, hay green, earthy, heavy",http://www.leffingwell.com/chirality/cyclic_terpenoid.htm,CC(C)=C[C@H]1C[C@@H](C)CCO1,CC(C)=CC1CC(C)CCO1
+camphor,"1R,4R",camphoraceous (control: same odour),http://www.leffingwell.com/chirality/bicyclic_terpenoid.htm,CC1(C)[C@@H]2CC[C@@]1(C)C(=O)C2,CC12CCC(CC1=O)C2(C)C
+camphor,"1S,4S",camphoraceous (control: same odour),http://www.leffingwell.com/chirality/bicyclic_terpenoid.htm,CC1(C)[C@H]2CC[C@]1(C)C(=O)C2,CC12CCC(CC1=O)C2(C)C
