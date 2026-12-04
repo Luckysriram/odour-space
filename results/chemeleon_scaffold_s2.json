@@ -5,5 +5,5 @@
   "macro_roc_auc": 0.7820076290471326,
   "macro_pr_auc": 0.20937569325372363,
   "labels_scored": 125,
-  "note": "CheMeleon fine-tuned, 5-member ensemble, 40 epochs, Colab T4 (colab/chemeleon_colab.ipynb). Scores transcribed from the notebook output; the predictions files were lost when the runtime disconnected."
+  "note": "CheMeleon fine-tuned, 5-member ensemble, 40 epochs, Colab T4 (colab/chemeleon_colab.ipynb). Scores copied from the notebook's printed log; the predictions files were lost when the runtime disconnected."
 }
