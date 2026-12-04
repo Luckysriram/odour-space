@@ -15,7 +15,7 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | Endpoint | What it returns |
 |---|---|
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
-| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; for molecules in the training data, also their known labels |
+| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities, all 20 odour families (`data/label_taxonomy.csv`) ranked; for molecules in the training data, also their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
 | `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |
 | `GET /depict?smiles=&dark=` | SVG drawing of the molecule |
@@ -80,6 +80,7 @@ python src/stereo_pairs.py && python src/stereo_experiment.py   # phase 4b: ster
 chemprop fingerprint --test-path data/clean.csv --smiles-columns smiles --model-paths runs/chemprop_tuned_random_s0/m0/model_0/best.pt \
   --ffn-block-index 1 --molecule-featurizers rdkit_2d -o results/embeddings_ffn1.npz
 python src/embed.py                                # phase 4c: UMAP maps, neighbour test, musk check
+python src/label_cleanup.py                        # phase 6: synonyms, consistency fixes, odour families
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs
 pytest -q

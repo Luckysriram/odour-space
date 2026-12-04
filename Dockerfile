@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 COPY src/baseline.py src/score_preds.py src/__init__.py ./src/
 # api/ holds the app, the demo page (api/static), the Chemprop ensemble (api/models/chemprop) and its assets
 COPY api/ ./api/
+COPY data/label_taxonomy.csv ./data/
 ENV OMP_NUM_THREADS=2 MODEL_KIND=auto
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"

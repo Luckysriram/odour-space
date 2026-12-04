@@ -60,3 +60,9 @@ def test_neighbour_positions_for_new_molecule():
     if not CHEMPROP: return
     r = client.get("/neighbours", params={"smiles": "CCCCCCCCCCCCCCCCCCCCO", "k": 4}).json()  # not in the data
     assert r["xy"] is not None and r["xy_is_estimate"]
+
+def test_families():
+    r = client.post("/predict", json={"smiles": "CCCC(=O)OCC"}).json()  # ethyl butyrate
+    fams = r["families"]
+    assert len(fams) == 20 and fams[0]["family"] == "fruity"
+    assert all(a["probability"] >= b["probability"] for a, b in zip(fams, fams[1:]))

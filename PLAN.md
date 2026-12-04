@@ -112,6 +112,20 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
+**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23. Next: 20. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
+19. ✅ Label cleanup (`src/label_cleanup.py` → `results/label_cleanup.md`; logreg_desc, 3 seeds per split). Done 2026-12-04.
+   - ✅ Taxonomy `data/label_taxonomy.csv`: 138 labels → 20 odour families plus 'general'; kind is odour (125), quality (10: fresh, clean, dry, ...), taste (bitter, sour) or none (odorless).
+   - **No synonym merges.** None of the 14 candidate pairs is used interchangeably: Jaccard 0.08–0.44 (lily/muguet 0.25, cocoa/chocolate 0.17, garlic/onion 0.44). Merging would throw information away.
+   - **Consistency fixes don't matter.** Removing odorless from the 5–6 molecules that also have a smell, and adding the family's parent word where the data already has it on ≥80% of a child's molecules (190–313 labels added), changes test ROC and PR by at most 0.0003. My earlier guess that cleanup would lift every metric was wrong; the labels are noisy but not in a way these rules fix.
+   - Apparent vocabulary bias, not resolved: some words come almost only from Leffingwell molecules (fermented 33×, cognac 16× more often than in the other molecules). That is partly a different chemistry mix, so it can't be separated without the raw GoodScents data.
+   - **Families:** a model trained on family targets ranks no better than taking the max over each family's fine predictions (random 0.849 vs 0.848 ROC, PR 0.60 vs 0.60; scaffold 0.763 vs 0.760). So families are a presentation layer, not a new model. Family ROC is lower than fine-label ROC (0.85 vs 0.87); PR is higher only because families are more common. Grouping tuned-Chemprop predictions gives no edge over logreg_desc at family level (0.848 / 0.760).
+   - ✅ API v0.3.0: `/predict` returns `families` (probability = max member, plus which member); the demo shows the top 4 as chips. Test added (14 tests, both backends).
+20. Confidence. Ensemble disagreement and distance to the training set as an "outside the model's experience" warning; calibration (reliability plot) and a per-label decision threshold chosen on validation.
+21. Explanations. Atom-level attributions per predicted label (which atoms make it sulfurous), shown on the demo's molecule drawing.
+22. Search by smell. Query the 4,919 known odorants by descriptors (e.g. woody + amber, not smoky).
+23. Find substitutes. For a known ingredient, list known molecules with the closest predicted odour profile, ranked by profile similarity and structural difference.
+24. Later: CSV batch predictions; a pretrained molecular representation under the same gate; OpenPOM's method scored on our splits.
+
 **Stretch:** atom attributions, ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
 ## 5. Decisions needed from you

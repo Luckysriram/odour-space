@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -48,6 +48,19 @@ def load_predictor():
     return LogregPredictor(os.environ.get("MODEL_PATH", str(HERE / "model.joblib")))
 
 predictor = load_predictor()
+
+def load_families(labels):
+    """Odour families from data/label_taxonomy.csv ('general' words such as fresh or bitter belong to none).
+    A family's probability is the max over its member labels: on the test sets this ranks as well as a model
+    trained on family targets directly (results/label_cleanup.md)."""
+    import csv
+    fam = {r["label"]: r["family"] for r in csv.DictReader(open(HERE.parent / "data/label_taxonomy.csv"))}
+    groups = {}
+    for j, l in enumerate(labels):
+        if fam[l] != "general": groups.setdefault(fam[l].replace("_", " / "), []).append(j)
+    return groups
+
+FAMILIES = load_families(predictor.labels)
 app = FastAPI(title="Smell predictor", version=VERSION)
 
 class PredictIn(BaseModel):
@@ -74,8 +87,10 @@ def predict(body: PredictIn):
     p = predictor.predict(smi)
     top = np.argsort(-p)[: body.top_k]
     i = predictor.index.get(smi)
+    fams = sorted(((f, max(js, key=lambda j: p[j])) for f, js in FAMILIES.items()), key=lambda x: -p[x[1]])
     return {"smiles": smi, "model": predictor.name,
             "labels": [{"label": predictor.labels[j], "probability": round(float(p[j]), 4)} for j in top],
+            "families": [{"family": f, "probability": round(float(p[j]), 4), "top_label": predictor.labels[j]} for f, j in fams],
             "in_dataset": i is not None,
             "known_labels": [l for l, y in zip(predictor.labels, predictor.true[i]) if y] if i is not None else None}
 

@@ -4,6 +4,7 @@ runs
 logs
 results
 data
+!data/label_taxonomy.csv
 colab
 **/__pycache__
 api/model.joblib
