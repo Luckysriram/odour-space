@@ -109,12 +109,12 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - ✅ Tests: 13 API tests, run in CI for both backends (Chemprop, then `MODEL_KIND=logreg`). CI installs CPU torch plus chemprop 2.3.1.
    - ✅ Dockerfile: CPU torch, healthcheck, `.dockerignore`. Image built and run here: about 524 MB compressed, `/health` healthy, `/predict` and the demo page work. Building in this sandbox needed its proxy certificate passed in separately; the repo Dockerfile is unchanged.
    - ✅ README: demo GIF `docs/demo.gif`, run instructions, endpoint table. ✅ Blog draft `docs/blog_draft.md`.
-   - ⏳ Hosting: not done; needs your choice (a free container platform or your home server). The image needs about 1 GB RAM.
+   - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
 **Stretch:** atom attributions, ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
 ## 5. Decisions needed from you
 - ~~Scaffold-split handling (issue C)~~: kept as-is. ~~README numbers~~: replaced with the fixed-split results.
-- Where to host the demo (a free container platform or your home server).
+- ~~Hosting~~: Cloudflare quick tunnel (trycloudflare), decided 2026-12-04.
 - Whether this should become a git repo with a GitHub remote. Recommended: the container is temporary and has restarted several times.

@@ -26,11 +26,12 @@ The served model is the tuned Chemprop ensemble from the results table (random s
 ## Host it (Cloudflare Tunnel)
 The app runs on your own machine (Linux, macOS or Windows with Docker; x86-64 or ARM64; ~1 GB free RAM). Cloudflare Tunnel gives it a public HTTPS address without opening any ports.
 
-**Quick test, no Cloudflare account needed** (random `*.trycloudflare.com` address, changes each run):
+**Free address, no account or domain needed** (`*.trycloudflare.com`). From the repo root:
 ```bash
-docker build -t smell-api . && docker run -d --name smell -p 8000:8000 smell-api
-docker run --rm --network host cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://localhost:8000
+docker compose -f deploy/docker-compose.quick.yml up -d --build
+docker compose -f deploy/docker-compose.quick.yml logs tunnel | grep -o 'https://[a-z0-9-]*\.trycloudflare\.com'
 ```
+The first build takes a few minutes. The tunnel only starts once the API is healthy (about 30 s after start), so if `grep` prints nothing, wait and run it again. The address changes every time the tunnel container restarts, and quick tunnels have no uptime guarantee, so use them for demos.
 
 **Permanent address on your own domain** (the domain must use Cloudflare DNS):
 1. Cloudflare dashboard → Zero Trust → Networks → Tunnels → *Create a tunnel* → type *Cloudflared*, name it e.g. `odour-space`.
