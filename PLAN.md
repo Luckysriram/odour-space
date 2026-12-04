@@ -112,7 +112,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
-**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23 (all done 2026-12-04). Next: 24. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
+**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23 (all done 2026-12-04). Next: 24c (OpenPOM on Colab). Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
 19. ✅ Label cleanup (`src/label_cleanup.py` → `results/label_cleanup.md`; logreg_desc, 3 seeds per split). Done 2026-12-04.
    - ✅ Taxonomy `data/label_taxonomy.csv`: 138 labels → 20 odour families plus 'general'; kind is odour (125), quality (10: fresh, clean, dry, ...), taste (bitter, sour) or none (odorless).
    - **No synonym merges.** None of the 14 candidate pairs is used interchangeably: Jaccard 0.08–0.44 (lily/muguet 0.25, cocoa/chocolate 0.17, garlic/onion 0.44). Merging would throw information away.
@@ -143,7 +143,14 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Unlike the learned embedding (phase 4: musk neighbours stayed in their structural class), this bridges musk classes: for the 12 unseen macrocyclic musks, 8–10 of the top 10 substitutes are musks and 5–9 of them are *not* macrocyclic.
    - A Tanimoto cap of 0.4 removes few candidates (median 3,924 of 3,935 remain), because most pairs of odorants are already that different. The API takes `max_similarity` for a stricter cut.
    - ✅ `GET /substitutes?smiles=&k=&max_similarity=0.4` (odour match, structure similarity, shared likely labels). Demo: a "Similar smell, different structure" panel under the neighbours. Both endpoints work with either backend (they use the stored profiles and recorded labels; the query profile comes from the active model). 19 tests, both backends.
-24. Later: CSV batch predictions; a pretrained molecular representation under the same gate; OpenPOM's method scored on our splits.
+24. Batch predictions, a pretrained model, OpenPOM (started 2026-12-04).
+   - ✅ **24a CSV batch:** `POST /predict_csv` (CSV body, `smiles` column or the first column, ≤ 5,000 rows) returns a CSV in input order: canonical SMILES, an error per unparseable row, known labels, likely labels, top 5, top families, novelty and optionally all 138 probabilities. 984 rows in 4.7 s. Demo: file upload that downloads the result. 20 tests, both backends.
+   - ✅ **24b Pretrained foundation model: CheMeleon** (Chemprop `--from-foundation CHEMELEON`, 8.7M-parameter message passing pretrained on molecular descriptors). Recipe fixed in advance: CheMeleon defaults, V2 atom features, default FFN and schedule, 40 epochs, best epoch by validation loss, 5-model ensemble, no extra descriptors. Run on Colab T4 (`colab/chemeleon_colab.ipynb`); the runtime disconnected before the download, so the scores in `results/chemeleon_*.json` were transcribed from the notebook output and the prediction files were lost. Three single models were also trained on CPU here (`chemeleon_single`, `src/compare_single.py` → `results/pretrained_single.md`).
+     - **Random split: the best model so far.** ROC 0.884 ± 0.004 vs 0.879 (served Chemprop) and PR 0.372 vs 0.361, better on every seed.
+     - **Scaffold split: worse ranking, better precision.** ROC 0.777 ± 0.007 vs 0.798, worse on every seed, and below logreg_desc on seed 1 (0.769 vs 0.771). PR 0.206 vs 0.188, the best of any model, better on every seed.
+     - **Gate: fails** (must beat logreg_desc on ROC on every seed of both splits). The served model stays tuned Chemprop + clipped descriptors. CheMeleon ranks the top predictions well, but generalises worse across new ring systems overall. A Chemprop+CheMeleon average, or CheMeleon with the RDKit descriptors, chosen on validation, is the obvious next try; it needs the prediction files, so it needs a rerun.
+     - Note: CheMeleon used about 1–2 GB of GPU memory; the model and batches are small, and the GPU mostly waits on CPU-side featurisation. That's expected.
+   - **24c OpenPOM** on our splits (`src/openpom_run.py`, `colab/openpom_colab.ipynb`). Tested end to end on CPU here (torch 2.2.1 + dgl 2.1.0 from PyPI; 2 epochs, 1 model); too slow on CPU for the full recipe (about 220 s per epoch). Waiting for the Colab GPU run.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 

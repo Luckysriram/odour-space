@@ -1,0 +1,9 @@
+{
+  "model": "chemeleon",
+  "split": "scaffold",
+  "seed": 0,
+  "macro_roc_auc": 0.780068920720117,
+  "macro_pr_auc": 0.21154186058507476,
+  "labels_scored": 125,
+  "note": "CheMeleon fine-tuned, 5-member ensemble, 40 epochs, Colab T4 (colab/chemeleon_colab.ipynb). Scores transcribed from the notebook output; the predictions files were lost when the runtime disconnected."
+}
