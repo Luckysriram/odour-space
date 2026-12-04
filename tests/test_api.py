@@ -111,3 +111,17 @@ def test_substitutes_are_structurally_different_musks():
     subs = r["substitutes"]
     assert len(subs) == 5 and all(x["structure_similarity"] < 0.4 for x in subs)
     assert sum("musk" in x["labels"] for x in subs) >= 4
+
+def test_predict_csv():
+    import csv, io
+    body = "name,smiles\nvanillin,COc1cc(C=O)ccc1O\nbad,not-a-molecule\nsalt,CCCC(=O)[O-].[Na+]\n"
+    r = client.post("/predict_csv", content=body, headers={"Content-Type": "text/csv"}, params={"probabilities": True})
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")
+    rows = list(csv.DictReader(io.StringIO(r.text)))
+    assert [x["input"] for x in rows] == ["COc1cc(C=O)ccc1O", "not-a-molecule", "CCCC(=O)[O-].[Na+]"]
+    assert rows[0]["in_dataset"] == "True" and "vanilla" in rows[0]["known_labels"] and float(rows[0]["vanilla"]) > 0.5
+    assert rows[1]["error"] == "Invalid SMILES" and rows[1]["smiles"] == ""
+    assert rows[2]["smiles"] == "CCCC(=O)[O-]"
+    headerless = client.post("/predict_csv", content="CCO\nCCCS\n", headers={"Content-Type": "text/csv"})
+    assert len(list(csv.DictReader(io.StringIO(headerless.text)))) == 2
+    assert client.post("/predict_csv", content="", headers={"Content-Type": "text/csv"}).status_code == 422

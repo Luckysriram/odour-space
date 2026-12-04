@@ -77,6 +77,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .neigh img { width: 100%; aspect-ratio: 1; display: block; }
 .neigh .sim { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .neigh .tag { display: inline-block; font-size: 11px; border: 1px solid var(--axis); border-radius: 8px; padding: 0 6px; color: var(--text-secondary); }
+.batch { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+.batch input { font-size: 13px; }
 .sform { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
 @media (max-width: 760px) { .sform { grid-template-columns: 1fr; } }
 .sform label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 2px; }
@@ -112,6 +114,8 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
       <button class="primary" type="submit">Predict</button>
     </form>
     <div class="examples" id="examples"><span>Try:</span></div>
+    <div class="batch"><label for="csv">Or predict a whole CSV (a <code>smiles</code> column, up to 5,000 rows):</label>
+      <input id="csv" type="file" accept=".csv,text/csv"> <span id="csvmsg" class="sub"></span></div>
     <div class="notice" id="stereo"><b>Stereo is ignored.</b> The model was trained without stereochemistry, so mirror-image molecules such as (R)-carvone (spearmint) and (S)-carvone (caraway) get the same prediction.</div>
     <div class="error" id="err" role="alert"></div>
   </section>
@@ -223,6 +227,19 @@ async function searchSmell() {
     clickable($("sres"));
   } catch (e) { $("snote").textContent = "Search failed: " + e.message; $("sres").innerHTML = ""; }
 }
+$("csv").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("csvmsg").textContent = "Predicting…";
+  try {
+    const r = await fetch("/predict_csv?probabilities=true", {method: "POST", headers: {"Content-Type": "text/csv"}, body: f});
+    if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail; } catch (_) {} throw new Error(d); }
+    const blob = await r.blob(), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = f.name.replace(/\.csv$/i, "") + "_smell_predictions.csv"; a.click();
+    const n = (await blob.text()).trim().split("\n").length - 1;
+    $("csvmsg").textContent = `Done: ${n} rows downloaded.`;
+  } catch (err) { $("csvmsg").textContent = "Failed: " + err.message; }
+  e.target.value = "";
+});
 $("sf").addEventListener("submit", e => { e.preventDefault(); searchSmell(); });
 
 function render() {

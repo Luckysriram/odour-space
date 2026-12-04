@@ -17,6 +17,7 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
 | `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
+| `POST /predict_csv?probabilities=` | batch: CSV body (`smiles` column, up to 5,000 rows) in, CSV out with likely labels, top 5, families, novelty and optionally all 138 probabilities. `curl -X POST --data-binary @mols.csv -H "Content-Type: text/csv" localhost:8000/predict_csv` |
 | `GET /search?include=&exclude=&k=` | known molecules that smell of every `include` label and none of the `exclude` ones: recorded matches first, then the model's suggestions |
 | `GET /substitutes?smiles=&k=&max_similarity=` | known molecules predicted to smell alike but built differently (Tanimoto below the cap) |
 | `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |

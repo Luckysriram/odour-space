@@ -5,7 +5,7 @@ are missing, or when MODEL_KIND=logreg. Endpoints and response shapes are the sa
 import os, sys
 from pathlib import Path
 import joblib, numpy as np
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 from rdkit import Chem, RDLogger
@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -195,6 +195,53 @@ def substitutes(smiles: str, k: int = Query(10, ge=1, le=50), max_similarity: fl
     thr = confidence.threshold if confidence else 0.25
     return {"smiles": smi, "max_similarity": max_similarity,
             "substitutes": smell_index.substitutes(smi, predictor.predict(smi), k, max_similarity, thr)}
+
+MAX_CSV_ROWS, MAX_CSV_BYTES = 5000, 2_000_000
+
+@app.post("/predict_csv", response_class=Response,
+          openapi_extra={"requestBody": {"content": {"text/csv": {"schema": {"type": "string"}}}, "required": True}})
+async def predict_csv(request: Request, probabilities: bool = False):
+    """Batch prediction. Send a CSV as the request body (Content-Type: text/csv) with a `smiles` column (otherwise the
+    first column is used), up to 5,000 rows. Returns a CSV, one row per input row in the same order: canonical SMILES,
+    an error message for unparseable rows, likely labels, top 5, families, similarity to the training set and, with
+    probabilities=true, all 138 probabilities.  curl -X POST --data-binary @mols.csv -H 'Content-Type: text/csv' .../predict_csv"""
+    import csv, io
+    body = await request.body()
+    if len(body) > MAX_CSV_BYTES: raise HTTPException(status_code=413, detail=f"CSV larger than {MAX_CSV_BYTES // 1_000_000} MB")
+    try: rows = list(csv.reader(io.StringIO(body.decode("utf-8-sig"))))
+    except (UnicodeDecodeError, csv.Error) as e: raise HTTPException(status_code=422, detail=f"couldn't read CSV: {e}")
+    rows = [r for r in rows if any(c.strip() for c in r)]
+    if not rows: raise HTTPException(status_code=422, detail="empty CSV")
+    head = [c.strip().lower() for c in rows[0]]
+    col = head.index("smiles") if "smiles" in head else 0
+    has_header = "smiles" in head or Chem.MolFromSmiles(rows[0][0].strip() if rows[0] else "") is None
+    data = [r[col].strip() if len(r) > col else "" for r in (rows[1:] if has_header else rows)]
+    if len(data) > MAX_CSV_ROWS: raise HTTPException(status_code=413, detail=f"more than {MAX_CSV_ROWS} rows")
+    canon, errors = [], []
+    for x in data:
+        try: canon.append(canonical(x)); errors.append("")
+        except HTTPException as e: canon.append(None); errors.append(e.detail)
+    ok = [i for i, c in enumerate(canon) if c]
+    uniq = list(dict.fromkeys(canon[i] for i in ok))
+    if hasattr(predictor, "predict_many"):
+        P = np.concatenate([predictor.predict_many(uniq[i:i + 256]) for i in range(0, len(uniq), 256)]) if uniq else np.zeros((0, len(predictor.labels)))
+    else:
+        P = np.array([predictor.predict(u) for u in uniq])
+    prob = dict(zip(uniq, P))
+    thr = confidence.threshold if confidence else 0.5
+    out = io.StringIO(); w = csv.writer(out)
+    w.writerow(["input", "smiles", "error", "in_dataset", "known_labels", "likely_labels", "top_5", "top_families",
+                "max_train_similarity", "novelty"] + (list(predictor.labels) if probabilities else []))
+    for x, c, err in zip(data, canon, errors):
+        if not c: w.writerow([x, "", err] + [""] * 7 + ([""] * len(predictor.labels) if probabilities else [])); continue
+        p = prob[c]; i = predictor.index.get(c); conf = confidence(c) if confidence else None
+        order = np.argsort(-p)
+        fams = sorted(((f, max(p[j] for j in js)) for f, js in FAMILIES.items()), key=lambda t: -t[1])[:3]
+        w.writerow([x, c, "", i is not None, ";".join(l for l, y in zip(predictor.labels, predictor.true[i]) if y) if i is not None else "",
+                    ";".join(predictor.labels[j] for j in order if p[j] >= thr), ";".join(f"{predictor.labels[j]}:{p[j]:.2f}" for j in order[:5]),
+                    ";".join(f"{f}:{v:.2f}" for f, v in fams), conf["max_train_similarity"] if conf else "", conf["level"] if conf else ""]
+                   + ([f"{v:.4f}" for v in p] if probabilities else []))
+    return Response(out.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="smell_predictions.csv"'})
 
 @app.get("/", include_in_schema=False)
 def demo():
