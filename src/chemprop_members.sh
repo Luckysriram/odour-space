@@ -2,7 +2,8 @@
 # Phase 3: like gnn.sh, but trains each ensemble member as its own run so an interrupted job resumes
 # where it stopped (members with a best.pt are skipped). predict averages every best.pt under the run dir.
 # Usage: bash src/chemprop_members.sh KIND SEED [extra chemprop train args...]
-# Env: EPOCHS (60), ENSEMBLE (5), NAME (chemprop_tuned), FEATURIZER (e.g. rdkit_2d; passed to train and predict)
+# Env: EPOCHS (60), ENSEMBLE (5), NAME (chemprop_tuned), FEATURIZER (e.g. rdkit_2d; passed to train and predict),
+#      PREDICT_EXTRA (extra predict args, e.g. "--multi-hot-atom-featurizer-mode V2" for CheMeleon)
 set -euo pipefail
 KIND=${1:-random}; SEED=${2:-0}; shift $(( $# < 2 ? $# : 2 )) || true
 EPOCHS=${EPOCHS:-60}; ENSEMBLE=${ENSEMBLE:-5}; NAME=${NAME:-chemprop_tuned}
@@ -28,7 +29,7 @@ done
 
 [ "$(find "$OUT" -name best.pt | wc -l)" -eq "$ENSEMBLE" ] || { echo "expected $ENSEMBLE models in $OUT"; exit 1; }
 chemprop predict --test-path ${P}_test.csv --smiles-columns smiles \
-  --model-paths $OUT --preds-path results/${NAME}_${KIND}_s${SEED}_preds.csv "${FEAT[@]}"
+  --model-paths $OUT --preds-path results/${NAME}_${KIND}_s${SEED}_preds.csv "${FEAT[@]}" ${PREDICT_EXTRA:-}
 
 python src/score_preds.py ${P}_test.csv results/${NAME}_${KIND}_s${SEED}_preds.csv \
   --name $NAME --split $KIND --seed $SEED
