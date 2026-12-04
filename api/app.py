@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -61,6 +61,30 @@ def load_families(labels):
     return groups
 
 FAMILIES = load_families(predictor.labels)
+
+class Confidence:
+    """Similarity to the served model's training set and what it means for trust (phase 6, step 20).
+    In testing, confident predictions (>= 0.5) for molecules unlike the training data were right about half the time,
+    while the model claimed about two-thirds; close to the training data they were right as often as claimed.
+    Both backends were trained on the same random_s0 training set; the yes/no threshold was chosen for Chemprop."""
+    def __init__(self, path):
+        from rdkit.Chem import rdFingerprintGenerator
+        import json
+        c = json.load(open(path))
+        self.gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+        self.train = c["train_smiles"]; self.fps = [self.gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in self.train]
+        self.threshold, self.bins = c["threshold"], c["novelty"]
+    def __call__(self, smiles):
+        from rdkit import DataStructs
+        sims = DataStructs.BulkTanimotoSimilarity(self.gen.GetFingerprint(Chem.MolFromSmiles(smiles)), self.fps)
+        i = int(np.argmax(sims)); s = float(sims[i])
+        b = next(b for b in self.bins if b["tanimoto_from"] <= s < b["tanimoto_to"] or (s >= 1 and b["tanimoto_to"] >= 1))
+        return {"max_train_similarity": round(s, 3), "nearest_train_smiles": self.train[i], "level": b["level"],
+                "note": f"In testing, for molecules this similar to the training data (Tanimoto {b['tanimoto_from']:.1f}–{b['tanimoto_to']:.1f}), "
+                        f"predictions of 50% or more averaged {b['mean_predicted']:.0%} and were right {b['observed']:.0%} of the time."}
+
+CONF_PATH = HERE / "confidence.json"
+confidence = Confidence(CONF_PATH) if CONF_PATH.exists() else None
 app = FastAPI(title="Smell predictor", version=VERSION)
 
 class PredictIn(BaseModel):
@@ -79,7 +103,8 @@ def canonical(smiles):
 @app.get("/health")
 def health():
     return {"status": "ok", "version": VERSION, "model": predictor.name, "labels": len(predictor.labels),
-            "metrics": predictor.metrics, "map": predictor.xy is not None}
+            "metrics": predictor.metrics, "map": predictor.xy is not None,
+            "likely_threshold": confidence.threshold if confidence else None}
 
 @app.post("/predict")
 def predict(body: PredictIn):
@@ -90,6 +115,9 @@ def predict(body: PredictIn):
     fams = sorted(((f, max(js, key=lambda j: p[j])) for f, js in FAMILIES.items()), key=lambda x: -p[x[1]])
     return {"smiles": smi, "model": predictor.name,
             "labels": [{"label": predictor.labels[j], "probability": round(float(p[j]), 4)} for j in top],
+            "likely_labels": [predictor.labels[j] for j in np.flatnonzero(p >= confidence.threshold)[np.argsort(-p[p >= confidence.threshold])]]
+                             if confidence and predictor.name.startswith("chemprop") else None,
+            "confidence": confidence(smi) if confidence else None,
             "families": [{"family": f, "probability": round(float(p[j]), 4), "top_label": predictor.labels[j]} for f, j in fams],
             "in_dataset": i is not None,
             "known_labels": [l for l, y in zip(predictor.labels, predictor.true[i]) if y] if i is not None else None}

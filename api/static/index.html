@@ -59,6 +59,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .bar .fill { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .bar .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 .bar .known-mark { color: var(--text-secondary); }
+.bar .cut { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--text-secondary); }
+.conf { font-size: 13px; margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
+.conf b { color: var(--text-primary); font-weight: 600; }
+.conf.warn b::before { content: "⚠ "; }
 .legend-note { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
 .neigh { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .neigh .n { border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.4; cursor: pointer; background: none; text-align: left; color: inherit; }
@@ -100,9 +104,9 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
   </section>
 
   <section class="card grid2" aria-label="Prediction">
-    <div class="mol"><img id="depict" alt="2D structure of the molecule"><code id="canon"></code><div class="known" id="known"></div></div>
+    <div class="mol"><img id="depict" alt="2D structure of the molecule"><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
     <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="fams" id="fams" aria-label="Top odour families"></div><div class="bars" id="bars"><p class="empty">Loading…</p></div>
-      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor).</p></div>
+      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor).<span id="cutnote"></span></p></div>
   </section>
 
   <section class="card" aria-label="Nearest neighbours">
@@ -129,7 +133,7 @@ const EXAMPLES = [["vanillin","COc1cc(C=O)ccc1O"],["ethyl butyrate","CCCC(=O)OCC
 const $ = id => document.getElementById(id);
 const isDark = () => css("color-scheme") === "dark";
 const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
-let MAP = null, current = null, highlight = "musk", hoverIdx = -1;
+let MAP = null, CUT = null, current = null, highlight = "musk", hoverIdx = -1;
 
 for (const [name, smi] of EXAMPLES) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = name;
@@ -162,9 +166,13 @@ function render() {
                                       : "Not in the training data: this is a genuine prediction.";
   $("top-k").textContent = "(top 10 of 138)";
   $("fams").innerHTML = p.families.slice(0, 4).map(f => `<span title="highest member: ${f.top_label}"><b>${f.family}</b> ${(f.probability * 100).toFixed(0)}%</span>`).join("");
+  const c = p.confidence;
+  $("conf").className = "conf" + (c && c.level === "unlike the training data" ? " warn" : "");
+  $("conf").innerHTML = c ? `<b>${c.level[0].toUpperCase() + c.level.slice(1)}</b> (closest training molecule: similarity ${c.max_train_similarity.toFixed(2)}). ${c.note}` : "";
+  const cut = p.likely_labels ? CUT : null;
   const known = new Set(p.known_labels || []);
   $("bars").innerHTML = p.labels.map(l => `<div class="bar"><span>${l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
-    <div class="track"><div class="fill" style="width:${(l.probability * 100).toFixed(1)}%"></div></div>
+    <div class="track"><div class="fill" style="width:${(l.probability * 100).toFixed(1)}%"></div>${cut ? `<div class="cut" style="left:${cut * 100}%"></div>` : ""}</div>
     <span class="val">${(l.probability * 100).toFixed(0)}%</span></div>`).join("");
   $("neigh").innerHTML = n.neighbours.map(x => `<button class="n" type="button" data-s="${x.smiles}">
     <img loading="lazy" alt="" src="/depict?${new URLSearchParams({smiles: x.smiles, size: 170, dark: isDark()})}">
@@ -231,6 +239,8 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
   try {
     const h = await api("/health");
     $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
+    CUT = h.likely_threshold;
+    if (CUT) $("cutnote").textContent = ` Dashed line = ${Math.round(CUT * 100)}% cut-off for "likely" (chosen on validation data).`;
     if (h.map) {
       MAP = await api("/map");
       const opts = Object.keys(MAP.labels).sort();

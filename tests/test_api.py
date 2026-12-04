@@ -66,3 +66,20 @@ def test_families():
     fams = r["families"]
     assert len(fams) == 20 and fams[0]["family"] == "fruity"
     assert all(a["probability"] >= b["probability"] for a, b in zip(fams, fams[1:]))
+
+def test_confidence_and_likely_labels():
+    from api.app import confidence
+    if confidence is None: return
+    near = client.post("/predict", json={"smiles": "COc1cc(C=O)ccc1O"}).json()  # vanillin
+    far = client.post("/predict", json={"smiles": "FC(F)(F)C(F)(F)C(F)(F)C(F)(F)S(=O)(=O)N1CCOCC1"}).json()
+    assert near["confidence"]["level"] != "unlike the training data"
+    assert far["confidence"]["level"] == "unlike the training data" and far["confidence"]["max_train_similarity"] < 0.5
+    if CHEMPROP:
+        assert "vanilla" in near["likely_labels"]
+        p = {l["label"]: l["probability"] for l in near["labels"]}
+        assert all(p[l] >= confidence.threshold for l in near["likely_labels"] if l in p)
+
+def test_extreme_descriptors_are_clipped():  # perfluorinated: descriptors >100 SD out; unclipped it was "floral 100%, soapy 100%"
+    if not CHEMPROP: return
+    r = client.post("/predict", json={"smiles": "FC(F)(F)C(F)(F)C(F)(F)C(F)(F)S(=O)(=O)N1CCOCC1", "top_k": 3}).json()
+    assert r["labels"][0]["probability"] < 0.95 and "floral" != r["labels"][0]["label"]

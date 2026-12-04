@@ -15,13 +15,13 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | Endpoint | What it returns |
 |---|---|
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
-| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities, all 20 odour families (`data/label_taxonomy.csv`) ranked; for molecules in the training data, also their known labels |
+| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
 | `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |
 | `GET /depict?smiles=&dark=` | SVG drawing of the molecule |
 | `GET /health` | status, version, model name, test metrics |
 
-The served model is the tuned Chemprop ensemble from the results table (random split, seed 0: test ROC-AUC 0.872, PR-AUC 0.356), trained on 80% of the data. `api/build_chemprop_assets.py` packages it and checks that the API's predictions match `chemprop predict` (max difference 1.5e-7). Input goes through the same cleaning as training (largest fragment, stereo removed). Set `MODEL_KIND=logreg` to serve the logistic-regression baseline instead (`python api/train_and_save.py` first); the endpoints are identical.
+The served model is the tuned Chemprop ensemble from the results table with clipped descriptors (random split, seed 0: test ROC-AUC 0.872, PR-AUC 0.359), trained on 80% of the data. Its probabilities are well calibrated for molecules like the training data; for molecules unlike it (max Tanimoto < 0.5), predictions of 50% or more were right 53% of the time rather than the 65% claimed, and the API says so (`results/confidence.md`). `api/build_chemprop_assets.py` packages it and checks that the API's predictions match `chemprop predict` (max difference 1.5e-7). Input goes through the same cleaning as training (largest fragment, stereo removed). Set `MODEL_KIND=logreg` to serve the logistic-regression baseline instead (`python api/train_and_save.py` first); the endpoints are identical.
 
 ## Host it (Cloudflare Tunnel)
 The app runs on your own machine (Linux, macOS or Windows with Docker; x86-64 or ARM64; ~1 GB free RAM). Cloudflare Tunnel gives it a public HTTPS address without opening any ports.
@@ -48,9 +48,10 @@ Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt str
 |---|---|---|
 | Logistic regression, Morgan counts | 0.853 ± 0.002 / 0.310 | 0.741 ± 0.002 / 0.145 |
 | Logistic regression, Morgan counts + RDKit descriptors | 0.871 ± 0.006 / 0.360 | 0.772 ± 0.002 / 0.177 |
-| **Chemprop D-MPNN + RDKit descriptors** (depth 5, hidden 600, dropout 0.2, 5-model ensemble) | **0.876 ± 0.007** / 0.357 | **0.790 ± 0.002 / 0.184** |
+| Chemprop D-MPNN + RDKit descriptors (depth 5, hidden 600, dropout 0.2, 5-model ensemble) | 0.876 ± 0.007 / 0.357 | 0.790 ± 0.002 / 0.184 |
+| **Same, descriptor inputs clipped to ±5 SD at prediction time** (served) | **0.879 ± 0.006 / 0.361** | **0.798 ± 0.004 / 0.188** |
 
-Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (+0.005 random, +0.019 scaffold). PR-AUC ties on the random split. Without the descriptors, Chemprop (0.848 / 0.761) and a hand-written GINE MPNN (0.875 / 0.765) don't beat the baseline on scaffold.
+Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (+0.005 random, +0.019 scaffold; +0.008 and +0.026 with clipping). PR-AUC ties on the random split. Clipping needs no retraining; it stops unusual molecules (e.g. perfluorinated ones, with descriptors over 100 SD from the training mean) from getting confident nonsense. Without the descriptors, Chemprop (0.848 / 0.761) and a hand-written GINE MPNN (0.875 / 0.765) don't beat the baseline on scaffold.
 
 Stereo is a blind spot: the training data has no stereo, so enantiomers such as (R)-carvone (spearmint) and (S)-carvone (caraway) get identical predictions. Training Chemprop on stereo-specific Leffingwell SMILES didn't help either (0.829 vs 0.830 ROC; right on 26 of 50 stereoisomer pairs). Details: `PLAN.md`, phase 4.
 
@@ -81,6 +82,7 @@ chemprop fingerprint --test-path data/clean.csv --smiles-columns smiles --model-
   --ffn-block-index 1 --molecule-featurizers rdkit_2d -o results/embeddings_ffn1.npz
 python src/embed.py                                # phase 4c: UMAP maps, neighbour test, musk check
 python src/label_cleanup.py                        # phase 6: synonyms, consistency fixes, odour families
+python src/confidence.py && python api/build_confidence.py   # phase 6: calibration, novelty warning, yes/no threshold
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs
 pytest -q

@@ -2,7 +2,7 @@
 Loads the tuned ensemble (5 x best.pt, Chemprop D-MPNN + RDKit 2D descriptors) from api/models/chemprop/ and the
 precomputed assets from api/chemprop_assets.npz (dataset SMILES, labels, 300-d embeddings, 2D map coordinates),
 both written by api/build_chemprop_assets.py.
-Predictions: mean of the ensemble's probabilities. Neighbours: cosine similarity in the learned embedding
+Predictions: mean of the ensemble's probabilities, with descriptor inputs clipped to +-5 SD (ClipDescriptors). Neighbours: cosine similarity in the learned embedding
 (first FFN layer of ensemble member 0), the space compared against fingerprints in phase 4."""
 from pathlib import Path
 import numpy as np, torch
@@ -13,12 +13,28 @@ from chemprop.models import MPNN
 from rdkit import Chem
 
 torch.set_num_threads(max(1, torch.get_num_threads()))
+DESC_CLIP = 5.0  # same rule as the baseline's DescriptorScaler
+
+class ClipDescriptors(torch.nn.Module):
+    """Clip the scaled RDKit descriptors to +-DESC_CLIP SD before the FFN. Unusual molecules (e.g. perfluorinated) can have
+    descriptors >100 SD from the training mean, which drives confident nonsense; clipping improved test ROC-AUC and PR-AUC
+    on all 6 split/seeds without retraining (results/descriptor_clip.csv, PLAN.md step 20)."""
+    def __init__(self, inner, c=DESC_CLIP):
+        super().__init__(); self.inner, self.c = inner, c
+    def forward(self, x):
+        return self.inner(x).clamp(-self.c, self.c)
+
+def load_models(paths, clip=True):
+    models = [MPNN.load_from_file(p, map_location="cpu").eval() for p in paths]
+    if clip:
+        for m in models: m.X_d_transform = ClipDescriptors(m.X_d_transform)
+    return models
 
 class ChempropPredictor:
     def __init__(self, model_dir, assets_path):
         paths = sorted(Path(model_dir).glob("*.pt"))
         if not paths: raise FileNotFoundError(f"no .pt models in {model_dir}")
-        self.models = [MPNN.load_from_file(p, map_location="cpu").eval() for p in paths]
+        self.models = load_models(paths)
         a = np.load(assets_path, allow_pickle=False)
         self.labels, self.smiles = [str(x) for x in a["labels"]], [str(x) for x in a["smiles"]]
         self.true, self.emb, self.xy = a["true"].astype(bool), a["emb"].astype(np.float32), a["xy"].astype(np.float32)

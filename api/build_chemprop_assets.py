@@ -16,7 +16,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for k, p in enumerate(sorted(RUN.glob("m*/model_0/best.pt"))): shutil.copy(p, OUT / f"model_{k}.pt")
     df = pd.read_csv(ROOT / "data/clean.csv"); labels = [c for c in df.columns if c != "smiles"]
-    score = json.load(open(ROOT / "results/chemprop_tuned_random_s0.json"))
+    score = json.load(open(ROOT / "results/chemprop_tuned_clip_random_s0.json"))  # as served: descriptor inputs clipped
     metrics = f"random_s0 test: ROC-AUC {score['macro_roc_auc']:.3f}, PR-AUC {score['macro_pr_auc']:.3f} (492 molecules)"
     tmp = ROOT / "api/chemprop_assets.npz"
     np.savez_compressed(tmp, smiles=np.array(df.smiles.tolist(), dtype=str), labels=np.array(labels, dtype=str), true=df[labels].values.astype(np.uint8),
@@ -33,6 +33,8 @@ if __name__ == "__main__":
     te = pd.read_csv(ROOT / "data/splits/random_s0_test.csv")
     cli = pd.read_csv(ROOT / "results/chemprop_tuned_random_s0_preds.csv")[labels].values
     pr = ChempropPredictor(OUT, tmp)
+    from api.chemprop_predictor import load_models
+    pr.models = load_models(sorted(OUT.glob("*.pt")), clip=False)  # the CLI doesn't clip; compare like with like
     mine = np.concatenate([pr.predict_many(list(te.smiles[i:i + 64])) for i in range(0, len(te), 64)])
     print(f"max |API - CLI| probability difference on {len(te)} test molecules: {np.abs(mine - cli).max():.2e}")
     print(f"saved {OUT} ({len(list(OUT.glob('*.pt')))} models) and {tmp} ({tmp.stat().st_size / 1e6:.1f} MB)")

@@ -1,0 +1,9 @@
+{
+  "model": "chemprop_tuned_clip",
+  "split": "scaffold",
+  "seed": 1,
+  "macro_roc_auc": 0.7982748490750229,
+  "macro_pr_auc": 0.1896114758950763,
+  "note": "chemprop_tuned members, descriptor inputs clipped to +-5 SD at prediction time (api/chemprop_predictor.py)",
+  "labels_scored": 126
+}
