@@ -112,7 +112,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
-**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23. Next: 21. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
+**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23. Next: 22. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
 19. ✅ Label cleanup (`src/label_cleanup.py` → `results/label_cleanup.md`; logreg_desc, 3 seeds per split). Done 2026-12-04.
    - ✅ Taxonomy `data/label_taxonomy.csv`: 138 labels → 20 odour families plus 'general'; kind is odour (125), quality (10: fresh, clean, dry, ...), taste (bitter, sour) or none (odorless).
    - **No synonym merges.** None of the 14 candidate pairs is used interchangeably: Jaccard 0.08–0.44 (lily/muguet 0.25, cocoa/chocolate 0.17, garlic/onion 0.44). Merging would throw information away.
@@ -127,12 +127,17 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - **But no signal ranks individual molecules well.** Spearman with per-molecule AP: max predicted probability 0.28, embedding cosine to the nearest training molecule 0.16–0.20, ensemble spread 0.10–0.18, Tanimoto 0.14 on random and −0.05 on scaffold. So the API reports similarity as a calibration warning with the measured numbers, not as a per-molecule error bar.
    - **Yes/no threshold:** one global threshold chosen on validation (0.26 for the served model) doubles macro F1 over 0.5 (0.15 → 0.29 random, 0.07 → 0.13 scaffold) and predicts about 5 labels per molecule, matching the true average of 4.9. Per-label thresholds give higher macro F1 (0.32) but lower micro F1 and 7.3 labels per molecule, so the API uses the global one.
    - ✅ API v0.4.0: `/predict` returns `likely_labels` (≥ threshold) and `confidence` (max similarity to the served model's training set, nearest training molecule, level and the measured hit rate for that level). `api/confidence.json` is built by `api/build_confidence.py`. The demo shows the level under the molecule (⚠ when unlike the training data) and the cut-off as a dashed line on the bars. 16 tests, both backends.
-21. Explanations. Atom-level attributions per predicted label (which atoms make it sulfurous), shown on the demo's molecule drawing.
+21. ✅ Explanations (`api/explain.py`, `src/attribution.py` → `results/attribution.md`, `results/attribution_examples.png`). Done 2026-12-04.
+   - Two methods, tested on molecules the served model never trained on (random_s0 val + test). For 8 labels with a textbook group (sulfur for sulfurous and alliaceous, ester for fruity, aldehyde, amine for fishy, acid for cheesy, aromatic N for nutty, phenol OH), take the molecules that have the group and are predicted likely; hit = the top-scoring atom is on the group.
+   - **Occlusion** (delete each atom, give neighbours hydrogens, re-predict with descriptors recomputed): **87% hits vs 27% by chance** over 612 molecule-label pairs (ester 99%, aldehyde 100%, sulfur 86–87%, amine 100%, acid 60%).
+   - It misses the aromatic nitrogen of nutty molecules (8%) and the phenol OH (25%), because deleting any ring atom also destroys the ring and its group. Scored against the whole aromatic ring instead, both reach 100% (chance 60–65%). So read occlusion maps at the level of groups and rings, not single ring atoms.
+   - **Integrated gradients** on the graph is near chance (31%): only about 25% of a logit comes from the graph at all (median). RDKit descriptors include functional-group counts, so most of the chemistry reaches the model through them, where gradients on the graph can't see it.
+   - ✅ API v0.5.0: `GET /explain?smiles=&label=` returns per-atom occlusion scores and an SVG (blue raises the label, orange lowers it; about 0.1 s). Chemprop only (404 for logreg). In the demo, clicking a descriptor shows the map in place of the drawing. 17 tests, both backends.
 22. Search by smell. Query the 4,919 known odorants by descriptors (e.g. woody + amber, not smoky).
 23. Find substitutes. For a known ingredient, list known molecules with the closest predicted odour profile, ranked by profile similarity and structural difference.
 24. Later: CSV batch predictions; a pretrained molecular representation under the same gate; OpenPOM's method scored on our splits.
 
-**Stretch:** atom attributions, ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
+**Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
 ## 5. Decisions needed from you
 - ~~Scaffold-split handling (issue C)~~: kept as-is. ~~README numbers~~: replaced with the fixed-split results.

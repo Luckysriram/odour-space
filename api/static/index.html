@@ -58,6 +58,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .bar .track { height: 14px; position: relative; border-left: 1px solid var(--axis); }
 .bar .fill { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .bar .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.bar button.lab { all: unset; cursor: pointer; text-decoration: underline dotted var(--text-secondary); text-underline-offset: 3px; }
+.bar button.lab:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.bar.sel button.lab { font-weight: 600; text-decoration: none; }
+[hidden] { display: none !important; }
+.mol .svgwrap svg { width: 100%; max-width: 260px; height: auto; display: block; }
+.expl { font-size: 13px; margin-top: 6px; color: var(--text-secondary); line-height: 1.5; }
+.expl .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
 .bar .known-mark { color: var(--text-secondary); }
 .bar .cut { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--text-secondary); }
 .conf { font-size: 13px; margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
@@ -104,9 +111,9 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
   </section>
 
   <section class="card grid2" aria-label="Prediction">
-    <div class="mol"><img id="depict" alt="2D structure of the molecule"><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
+    <div class="mol"><img id="depict" alt="2D structure of the molecule"><div class="svgwrap" id="explsvg" hidden></div><div class="expl" id="expl" hidden></div><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
     <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="fams" id="fams" aria-label="Top odour families"></div><div class="bars" id="bars"><p class="empty">Loading…</p></div>
-      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor).<span id="cutnote"></span></p></div>
+      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div>
   </section>
 
   <section class="card" aria-label="Nearest neighbours">
@@ -133,7 +140,7 @@ const EXAMPLES = [["vanillin","COc1cc(C=O)ccc1O"],["ethyl butyrate","CCCC(=O)OCC
 const $ = id => document.getElementById(id);
 const isDark = () => css("color-scheme") === "dark";
 const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
-let MAP = null, CUT = null, current = null, highlight = "musk", hoverIdx = -1;
+let MAP = null, CUT = null, EXPLAIN = false, selected = null, current = null, highlight = "musk", hoverIdx = -1;
 
 for (const [name, smi] of EXAMPLES) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = name;
@@ -158,6 +165,21 @@ async function run(smi) {
   } catch (e) { $("err").textContent = "Couldn't predict: " + e.message; }
 }
 
+async function explainLabel(label) {
+  const bars = document.querySelectorAll(".bar");
+  if (selected === label) {  // second click: back to the plain drawing
+    selected = null; bars.forEach(b => b.classList.remove("sel"));
+    $("depict").hidden = false; $("explsvg").hidden = true; $("expl").hidden = true; return;
+  }
+  selected = label; bars.forEach(b => b.classList.toggle("sel", b.dataset.l === label));
+  try {
+    const e = await api("/explain?" + new URLSearchParams({smiles: current.p.smiles, label, dark: isDark(), size: 260}));
+    if (selected !== label) return;
+    $("explsvg").innerHTML = e.svg; $("depict").hidden = true; $("explsvg").hidden = false; $("expl").hidden = false;
+    $("expl").innerHTML = `<b>${label}</b> (${Math.round(e.probability * 100)}%): atoms that raise it <span class="sw" style="background:var(--series-1)"></span>, lower it <span class="sw" style="background:var(--series-2)"></span>. Found by deleting each atom and re-predicting. Click the label again to reset.`;
+  } catch (err) { $("err").textContent = "Couldn't explain: " + err.message; }
+}
+
 function render() {
   const {p, n} = current;
   $("depict").src = "/depict?" + new URLSearchParams({smiles: p.smiles, size: 260, dark: isDark()});
@@ -171,9 +193,11 @@ function render() {
   $("conf").innerHTML = c ? `<b>${c.level[0].toUpperCase() + c.level.slice(1)}</b> (closest training molecule: similarity ${c.max_train_similarity.toFixed(2)}). ${c.note}` : "";
   const cut = p.likely_labels ? CUT : null;
   const known = new Set(p.known_labels || []);
-  $("bars").innerHTML = p.labels.map(l => `<div class="bar"><span>${l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
+  $("depict").hidden = false; $("explsvg").hidden = true; $("expl").hidden = true; selected = null;
+  $("bars").innerHTML = p.labels.map(l => `<div class="bar" data-l="${l.label}"><span>${EXPLAIN ? `<button type="button" class="lab" title="Show which atoms drive this">${l.label}</button>` : l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
     <div class="track"><div class="fill" style="width:${(l.probability * 100).toFixed(1)}%"></div>${cut ? `<div class="cut" style="left:${cut * 100}%"></div>` : ""}</div>
     <span class="val">${(l.probability * 100).toFixed(0)}%</span></div>`).join("");
+  for (const b of document.querySelectorAll(".bar .lab")) b.onclick = () => explainLabel(b.closest(".bar").dataset.l);
   $("neigh").innerHTML = n.neighbours.map(x => `<button class="n" type="button" data-s="${x.smiles}">
     <img loading="lazy" alt="" src="/depict?${new URLSearchParams({smiles: x.smiles, size: 170, dark: isDark()})}">
     <div class="sim">similarity ${x.similarity.toFixed(2)}</div><div>${x.labels.slice(0, 6).join(", ")}</div></button>`).join("");
@@ -239,7 +263,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
   try {
     const h = await api("/health");
     $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
-    CUT = h.likely_threshold;
+    CUT = h.likely_threshold; EXPLAIN = h.model.startsWith("chemprop");
     if (CUT) $("cutnote").textContent = ` Dashed line = ${Math.round(CUT * 100)}% cut-off for "likely" (chosen on validation data).`;
     if (h.map) {
       MAP = await api("/map");

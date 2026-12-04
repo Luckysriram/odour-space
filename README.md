@@ -18,6 +18,7 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
 | `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |
+| `GET /explain?smiles=&label=&dark=` | which atoms raise or lower one descriptor (delete each atom, re-predict), with an SVG map; Chemprop only |
 | `GET /depict?smiles=&dark=` | SVG drawing of the molecule |
 | `GET /health` | status, version, model name, test metrics |
 
@@ -55,6 +56,8 @@ Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (
 
 Stereo is a blind spot: the training data has no stereo, so enantiomers such as (R)-carvone (spearmint) and (S)-carvone (caraway) get identical predictions. Training Chemprop on stereo-specific Leffingwell SMILES didn't help either (0.829 vs 0.830 ROC; right on 26 of 50 stereoisomer pairs). Details: `PLAN.md`, phase 4.
 
+Atom maps: on molecules the model never trained on, the atom whose deletion most lowers a descriptor sits on the textbook group (sulfur, ester, aldehyde, amine...) 87% of the time, against 27% by chance (`results/attribution.md`).
+
 Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
 
 ## Quick start
@@ -83,6 +86,7 @@ chemprop fingerprint --test-path data/clean.csv --smiles-columns smiles --model-
 python src/embed.py                                # phase 4c: UMAP maps, neighbour test, musk check
 python src/label_cleanup.py                        # phase 6: synonyms, consistency fixes, odour families
 python src/confidence.py && python api/build_confidence.py   # phase 6: calibration, novelty warning, yes/no threshold
+python src/attribution.py                          # phase 6: do atom attributions point at the known functional groups?
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs
 pytest -q

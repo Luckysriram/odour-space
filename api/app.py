@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -145,6 +145,21 @@ def depict(smiles: str, size: int = Query(240, ge=80, le=600), dark: bool = Fals
     d.drawOptions().clearBackground = False
     d.DrawMolecule(Chem.MolFromSmiles(smi)); d.FinishDrawing()
     return Response(d.GetDrawingText(), media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+@app.get("/explain")
+def explain(smiles: str, label: str, dark: bool = False, size: int = Query(300, ge=120, le=600)):
+    """Which atoms raise or lower one label's prediction (occlusion: delete each atom, re-predict; api/explain.py).
+    Checked in results/attribution.md: on unseen molecules the top atom sits on the textbook group 87% of the time
+    (chance 27%)."""
+    if not hasattr(predictor, "logits_many"): raise HTTPException(status_code=404, detail="explanations need the Chemprop model")
+    if label not in predictor.labels: raise HTTPException(status_code=422, detail=f"unknown label {label!r}")
+    from api.explain import occlusion, draw
+    smi = canonical(smiles); j = predictor.labels.index(label)
+    scores, failed = occlusion(predictor.logits_many, smi, j)
+    mol = Chem.MolFromSmiles(smi)
+    return {"smiles": smi, "label": label, "probability": round(float(predictor.predict(smi)[j]), 4), "method": "occlusion",
+            "atoms": [{"index": a.GetIdx(), "symbol": a.GetSymbol(), "score": round(float(scores[a.GetIdx()]), 3)} for a in mol.GetAtoms()],
+            "unscored_atoms": failed, "svg": draw(smi, scores, size, dark)}
 
 @app.get("/", include_in_schema=False)
 def demo():

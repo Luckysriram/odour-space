@@ -57,6 +57,12 @@ class ChempropPredictor:
         bmg, V_d, X_d = self._batch(smiles_list)
         return torch.stack([m(bmg, V_d, X_d) for m in self.models]).mean(0).numpy()
 
+    @torch.no_grad()
+    def logits_many(self, smiles_list):
+        """Ensemble mean of the per-label logits (used for attributions, api/explain.py)."""
+        bmg, V_d, X_d = self._batch(smiles_list)
+        return torch.stack([m.predictor.ffn(m.fingerprint(bmg, V_d, X_d)) for m in self.models]).mean(0).numpy()
+
     def predict(self, smiles):
         return self.predict_many([smiles])[0]
 

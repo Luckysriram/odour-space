@@ -83,3 +83,11 @@ def test_extreme_descriptors_are_clipped():  # perfluorinated: descriptors >100 
     if not CHEMPROP: return
     r = client.post("/predict", json={"smiles": "FC(F)(F)C(F)(F)C(F)(F)C(F)(F)S(=O)(=O)N1CCOCC1", "top_k": 3}).json()
     assert r["labels"][0]["probability"] < 0.95 and "floral" != r["labels"][0]["label"]
+
+def test_explain_points_at_sulfur():
+    r = client.get("/explain", params={"smiles": "CCCS", "label": "sulfurous"})
+    if not CHEMPROP:
+        assert r.status_code == 404; return
+    atoms = r.json()["atoms"]
+    assert max(atoms, key=lambda a: a["score"])["symbol"] == "S" and "<svg" in r.json()["svg"]
+    assert client.get("/explain", params={"smiles": "CCCS", "label": "not-a-label"}).status_code == 422
