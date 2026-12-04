@@ -23,6 +23,23 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 
 The served model is the tuned Chemprop ensemble from the results table (random split, seed 0: test ROC-AUC 0.872, PR-AUC 0.356), trained on 80% of the data. `api/build_chemprop_assets.py` packages it and checks that the API's predictions match `chemprop predict` (max difference 1.5e-7). Input goes through the same cleaning as training (largest fragment, stereo removed). Set `MODEL_KIND=logreg` to serve the logistic-regression baseline instead (`python api/train_and_save.py` first); the endpoints are identical.
 
+## Host it (Cloudflare Tunnel)
+The app runs on your own machine (Linux, macOS or Windows with Docker; x86-64 or ARM64; ~1 GB free RAM). Cloudflare Tunnel gives it a public HTTPS address without opening any ports.
+
+**Quick test, no Cloudflare account needed** (random `*.trycloudflare.com` address, changes each run):
+```bash
+docker build -t smell-api . && docker run -d --name smell -p 8000:8000 smell-api
+docker run --rm --network host cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://localhost:8000
+```
+
+**Permanent address on your own domain** (the domain must use Cloudflare DNS):
+1. Cloudflare dashboard → Zero Trust → Networks → Tunnels → *Create a tunnel* → type *Cloudflared*, name it e.g. `odour-space`.
+2. Copy the token from the install command it shows (the long string after `--token`) into `deploy/.env` as `TUNNEL_TOKEN=...` (start from `deploy/.env.example`).
+3. In the tunnel's *Public Hostname* tab add e.g. `smell.yourdomain.com` → service `HTTP` → `api:8000`.
+4. From the repo root: `docker compose -f deploy/docker-compose.yml up -d --build`.
+
+Both containers restart on reboot (`restart: unless-stopped`). The API isn't published on any host port; only the tunnel reaches it. The first build downloads about 520 MB.
+
 ## Results
 Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt stripping and deduplication:
 

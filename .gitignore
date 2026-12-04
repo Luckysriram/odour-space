@@ -15,3 +15,4 @@ results/*_individual.csv
 colab/gpu_results/results/*_individual.csv
 # derived from the license-restricted Pyrfume Leffingwell download; regenerate with src/stereo_pairs.py
 data/stereo_pairs_leffingwell.csv
+deploy/.env

@@ -1,0 +1,21 @@
+# Smell predictor behind a Cloudflare Tunnel (no open ports on your machine).
+# Run from the repo root:  docker compose -f deploy/docker-compose.yml up -d --build
+# Needs deploy/.env with TUNNEL_TOKEN=... (see deploy/.env.example and the README "Host it" section).
+services:
+  api:
+    build: ..
+    image: smell-api
+    restart: unless-stopped
+    environment:
+      OMP_NUM_THREADS: "2"
+    # no "ports:" on purpose: only cloudflared reaches the app, over the compose network
+    mem_limit: 1500m
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: .env          # TUNNEL_TOKEN from the Cloudflare dashboard
+    depends_on:
+      api:
+        condition: service_healthy
