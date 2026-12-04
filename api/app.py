@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -83,6 +83,19 @@ class Confidence:
                 "note": f"In testing, for molecules this similar to the training data (Tanimoto {b['tanimoto_from']:.1f}–{b['tanimoto_to']:.1f}), "
                         f"predictions of 50% or more averaged {b['mean_predicted']:.0%} and were right {b['observed']:.0%} of the time."}
 
+SEARCH_PATH = HERE / "search_assets.npz"
+if SEARCH_PATH.exists() and (HERE / "chemprop_assets.npz").exists():
+    from api.search import SmellIndex
+    smell_index = SmellIndex(HERE / "chemprop_assets.npz", SEARCH_PATH)
+else:
+    smell_index = None
+
+def label_list(text, name):
+    out = [l.strip() for l in (text or "").split(",") if l.strip()]
+    bad = [l for l in out if l not in predictor.labels]
+    if bad: raise HTTPException(status_code=422, detail=f"unknown {name} label(s): {', '.join(bad)}")
+    return out
+
 CONF_PATH = HERE / "confidence.json"
 confidence = Confidence(CONF_PATH) if CONF_PATH.exists() else None
 app = FastAPI(title="Smell predictor", version=VERSION)
@@ -104,7 +117,8 @@ def canonical(smiles):
 def health():
     return {"status": "ok", "version": VERSION, "model": predictor.name, "labels": len(predictor.labels),
             "metrics": predictor.metrics, "map": predictor.xy is not None,
-            "likely_threshold": confidence.threshold if confidence else None}
+            "likely_threshold": confidence.threshold if confidence else None,
+            "search": smell_index is not None, "label_names": predictor.labels}
 
 @app.post("/predict")
 def predict(body: PredictIn):
@@ -160,6 +174,27 @@ def explain(smiles: str, label: str, dark: bool = False, size: int = Query(300, 
     return {"smiles": smi, "label": label, "probability": round(float(predictor.predict(smi)[j]), 4), "method": "occlusion",
             "atoms": [{"index": a.GetIdx(), "symbol": a.GetSymbol(), "score": round(float(scores[a.GetIdx()]), 3)} for a in mol.GetAtoms()],
             "unscored_atoms": failed, "svg": draw(smi, scores, size, dark)}
+
+@app.get("/search")
+def search(include: str, exclude: str = "", k: int = Query(20, ge=1, le=100), recorded_only: bool = False):
+    """Known molecules that smell of every `include` label and none of the `exclude` labels (comma-separated).
+    Molecules whose recorded labels match come first; all are ranked by the model's joint predicted probability, so
+    the rest are suggestions the records don't (yet) confirm."""
+    if smell_index is None: raise HTTPException(status_code=404, detail="search assets missing (api/build_search_assets.py)")
+    inc, exc = label_list(include, "include"), label_list(exclude, "exclude")
+    if not inc: raise HTTPException(status_code=422, detail="give at least one label to include")
+    n, hits = smell_index.search(inc, exc, k, recorded_only)
+    return {"include": inc, "exclude": exc, "recorded_matches": n, "results": hits}
+
+@app.get("/substitutes")
+def substitutes(smiles: str, k: int = Query(10, ge=1, le=50), max_similarity: float = Query(0.4, gt=0, le=1)):
+    """Known molecules predicted to smell like this one but built differently (Tanimoto below `max_similarity`),
+    ranked by how well their recorded labels match this molecule's predicted profile (rare labels weigh more)."""
+    if smell_index is None: raise HTTPException(status_code=404, detail="search assets missing (api/build_search_assets.py)")
+    smi = canonical(smiles)
+    thr = confidence.threshold if confidence else 0.25
+    return {"smiles": smi, "max_similarity": max_similarity,
+            "substitutes": smell_index.substitutes(smi, predictor.predict(smi), k, max_similarity, thr)}
 
 @app.get("/", include_in_schema=False)
 def demo():

@@ -17,6 +17,8 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
 | `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
+| `GET /search?include=&exclude=&k=` | known molecules that smell of every `include` label and none of the `exclude` ones: recorded matches first, then the model's suggestions |
+| `GET /substitutes?smiles=&k=&max_similarity=` | known molecules predicted to smell alike but built differently (Tanimoto below the cap) |
 | `GET /map` | 2D UMAP coordinates of all 4,919 molecules and which carry each label |
 | `GET /explain?smiles=&label=&dark=` | which atoms raise or lower one descriptor (delete each atom, re-predict), with an SVG map; Chemprop only |
 | `GET /depict?smiles=&dark=` | SVG drawing of the molecule |
@@ -58,6 +60,8 @@ Stereo is a blind spot: the training data has no stereo, so enantiomers such as 
 
 Atom maps: on molecules the model never trained on, the atom whose deletion most lowers a descriptor sits on the textbook group (sulfur, ester, aldehyde, amine...) 87% of the time, against 27% by chance (`results/attribution.md`).
 
+Smell search on molecules the model never trained on: precision@10 0.45 for one descriptor (base rate 0.04). Substitutes ranked by recorded labels against the query's predicted profile share 0.29 label Jaccard with it at Tanimoto < 0.4, against 0.15 for the most similar structure, and cross musk classes (`results/smell_search.md`).
+
 Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
 
 ## Quick start
@@ -87,6 +91,7 @@ python src/embed.py                                # phase 4c: UMAP maps, neighb
 python src/label_cleanup.py                        # phase 6: synonyms, consistency fixes, odour families
 python src/confidence.py && python api/build_confidence.py   # phase 6: calibration, novelty warning, yes/no threshold
 python src/attribution.py                          # phase 6: do atom attributions point at the known functional groups?
+python api/build_search_assets.py && python src/smell_search.py   # phase 6: smell search and substitutes
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs
 pytest -q
@@ -97,7 +102,7 @@ pytest -q
 - `src/gnn.sh` Chemprop train/predict · `src/chemprop_members.sh` resumable per-model ensemble · `src/sweep_chemprop.py` tuning · `src/mpnn.py` own MPNN · `src/score_preds.py` same metrics for any predictions file
 - `src/per_label_compare.py` per-label deltas · `src/chirality.py` + `data/enantiomer_pairs.csv` enantiomer pairs · `src/stereo_pairs.py`, `src/stereo_experiment.py` stereo test
 - `src/embed.py` UMAP map and nearest neighbours
-- `api/app.py` FastAPI service · `api/chemprop_predictor.py` Chemprop inference · `api/static/index.html` demo page · `tests/` API tests (run for both model backends in CI)
+- `api/app.py` FastAPI service · `api/chemprop_predictor.py` Chemprop inference · `api/explain.py` atom maps · `api/search.py` smell search and substitutes · `api/static/index.html` demo page · `tests/` API tests (run for both model backends in CI)
 
 ## Data
 Curated GoodScents + Leffingwell merge from OpenPOM (4,983 molecules, 138 labels).

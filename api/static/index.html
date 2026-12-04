@@ -76,6 +76,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .neigh .n:hover { border-color: var(--series-1); }
 .neigh img { width: 100%; aspect-ratio: 1; display: block; }
 .neigh .sim { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.neigh .tag { display: inline-block; font-size: 11px; border: 1px solid var(--axis); border-radius: 8px; padding: 0 6px; color: var(--text-secondary); }
+.sform { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
+@media (max-width: 760px) { .sform { grid-template-columns: 1fr; } }
+.sform label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+.sform input { width: 100%; box-sizing: border-box; }
+.sform button { align-self: end; }
 .maphead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
@@ -121,6 +127,23 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
     <div class="neigh" id="neigh"></div>
   </section>
 
+  <section class="card" aria-label="Substitutes" id="subs-card" hidden>
+    <h2>Similar smell, different structure <span class="sub">(known molecules with Tanimoto similarity &lt; 0.4 whose recorded labels best match this prediction; click one to predict it)</span></h2>
+    <div class="neigh" id="subs"></div>
+  </section>
+
+  <section class="card" aria-label="Search by smell" id="search-card" hidden>
+    <h2>Search by smell <span class="sub">(the 4,919 known molecules; recorded matches first, then the model's suggestions)</span></h2>
+    <form class="sform" id="sf">
+      <div><label for="inc">Smells of (comma-separated)</label><input id="inc" type="text" list="labs" value="woody, amber" autocomplete="off"></div>
+      <div><label for="exc">But not</label><input id="exc" type="text" list="labs" value="smoky" autocomplete="off"></div>
+      <button class="primary" type="submit">Search</button>
+      <datalist id="labs"></datalist>
+    </form>
+    <p class="legend-note" id="snote"></p>
+    <div class="neigh" id="sres"></div>
+  </section>
+
   <section class="card" aria-label="Odour map">
     <div class="maphead">
       <h2 style="margin:0">Odour map <span class="sub">(4,919 molecules, UMAP of the learned embedding)</span></h2>
@@ -140,7 +163,7 @@ const EXAMPLES = [["vanillin","COc1cc(C=O)ccc1O"],["ethyl butyrate","CCCC(=O)OCC
 const $ = id => document.getElementById(id);
 const isDark = () => css("color-scheme") === "dark";
 const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
-let MAP = null, CUT = null, EXPLAIN = false, selected = null, current = null, highlight = "musk", hoverIdx = -1;
+let MAP = null, CUT = null, EXPLAIN = false, SEARCH = false, selected = null, current = null, highlight = "musk", hoverIdx = -1;
 
 for (const [name, smi] of EXAMPLES) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = name;
@@ -158,10 +181,11 @@ async function run(smi) {
   $("err").textContent = "";
   $("stereo").classList.toggle("show", /[@\/\\]/.test(smi));
   try {
-    const [p, n] = await Promise.all([
+    const [p, n, sub] = await Promise.all([
       api("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({smiles: smi, top_k: 10})}),
-      api("/neighbours?" + new URLSearchParams({smiles: smi, k: 8}))]);
-    current = {p, n}; render(); drawMap();
+      api("/neighbours?" + new URLSearchParams({smiles: smi, k: 8})),
+      SEARCH ? api("/substitutes?" + new URLSearchParams({smiles: smi, k: 8})) : null]);
+    current = {p, n, sub}; render(); drawMap();
   } catch (e) { $("err").textContent = "Couldn't predict: " + e.message; }
 }
 
@@ -179,6 +203,27 @@ async function explainLabel(label) {
     $("expl").innerHTML = `<b>${label}</b> (${Math.round(e.probability * 100)}%): atoms that raise it <span class="sw" style="background:var(--series-1)"></span>, lower it <span class="sw" style="background:var(--series-2)"></span>. Found by deleting each atom and re-predicting. Click the label again to reset.`;
   } catch (err) { $("err").textContent = "Couldn't explain: " + err.message; }
 }
+
+function card(smiles, top, labels) {
+  return `<button class="n" type="button" data-s="${smiles}">
+    <img loading="lazy" alt="" src="/depict?${new URLSearchParams({smiles, size: 170, dark: isDark()})}">
+    <div class="sim">${top}</div><div>${labels}</div></button>`;
+}
+function clickable(root) {
+  for (const b of root.querySelectorAll(".n")) b.onclick = () => { $("smiles").value = b.dataset.s; run(b.dataset.s); scrollTo({top: 0, behavior: "smooth"}); };
+}
+async function searchSmell() {
+  try {
+    const r = await api("/search?" + new URLSearchParams({include: $("inc").value, exclude: $("exc").value, k: 12}));
+    $("snote").textContent = `${r.recorded_matches} known molecules have all of [${r.include.join(", ")}]` + (r.exclude.length ? ` and none of [${r.exclude.join(", ")}]` : "") +
+      " in their recorded labels. Score = model's probability of the whole query.";
+    $("sres").innerHTML = r.results.map(x => card(x.smiles,
+      `${x.recorded_match ? '<span class="tag">✓ recorded</span>' : '<span class="tag">predicted only</span>'} ${Math.round(x.predicted * 100)}%`,
+      x.labels.slice(0, 6).join(", "))).join("");
+    clickable($("sres"));
+  } catch (e) { $("snote").textContent = "Search failed: " + e.message; $("sres").innerHTML = ""; }
+}
+$("sf").addEventListener("submit", e => { e.preventDefault(); searchSmell(); });
 
 function render() {
   const {p, n} = current;
@@ -201,7 +246,13 @@ function render() {
   $("neigh").innerHTML = n.neighbours.map(x => `<button class="n" type="button" data-s="${x.smiles}">
     <img loading="lazy" alt="" src="/depict?${new URLSearchParams({smiles: x.smiles, size: 170, dark: isDark()})}">
     <div class="sim">similarity ${x.similarity.toFixed(2)}</div><div>${x.labels.slice(0, 6).join(", ")}</div></button>`).join("");
-  for (const b of document.querySelectorAll(".neigh .n")) b.onclick = () => { $("smiles").value = b.dataset.s; run(b.dataset.s); };
+  clickable($("neigh"));
+  if (current.sub) {
+    $("subs").innerHTML = current.sub.substitutes.map(x => card(x.smiles,
+      `odour match ${x.odour_similarity.toFixed(2)} · structure ${x.structure_similarity.toFixed(2)}`,
+      x.shared.length ? "shares: " + x.shared.slice(0, 5).join(", ") : x.labels.slice(0, 5).join(", "))).join("");
+    clickable($("subs"));
+  }
 }
 
 // ---- odour map (canvas) ----
@@ -263,7 +314,12 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
   try {
     const h = await api("/health");
     $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
-    CUT = h.likely_threshold; EXPLAIN = h.model.startsWith("chemprop");
+    CUT = h.likely_threshold; EXPLAIN = h.model.startsWith("chemprop"); SEARCH = h.search;
+    if (SEARCH) {
+      $("subs-card").hidden = false; $("search-card").hidden = false;
+      $("labs").innerHTML = h.label_names.map(l => `<option value="${l}">`).join("");
+      searchSmell();
+    }
     if (CUT) $("cutnote").textContent = ` Dashed line = ${Math.round(CUT * 100)}% cut-off for "likely" (chosen on validation data).`;
     if (h.map) {
       MAP = await api("/map");

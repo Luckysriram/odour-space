@@ -91,3 +91,23 @@ def test_explain_points_at_sulfur():
     atoms = r.json()["atoms"]
     assert max(atoms, key=lambda a: a["score"])["symbol"] == "S" and "<svg" in r.json()["svg"]
     assert client.get("/explain", params={"smiles": "CCCS", "label": "not-a-label"}).status_code == 422
+
+def test_search_by_smell():
+    r = client.get("/search", params={"include": "woody,amber", "exclude": "smoky", "k": 5})
+    from api.app import smell_index
+    if smell_index is None:
+        assert r.status_code == 404; return
+    r = r.json()
+    assert r["recorded_matches"] > 0 and len(r["results"]) == 5
+    for x in r["results"]:
+        assert x["recorded_match"] and {"woody", "amber"} <= set(x["labels"]) and "smoky" not in x["labels"]
+    assert client.get("/search", params={"include": "woodyy"}).status_code == 422
+    assert client.get("/search", params={"include": " "}).status_code == 422
+
+def test_substitutes_are_structurally_different_musks():
+    from api.app import smell_index
+    if smell_index is None: return
+    r = client.get("/substitutes", params={"smiles": "CC1CCCCCCCCCCCCC(=O)C1", "k": 5}).json()  # muscone
+    subs = r["substitutes"]
+    assert len(subs) == 5 and all(x["structure_similarity"] < 0.4 for x in subs)
+    assert sum("musk" in x["labels"] for x in subs) >= 4

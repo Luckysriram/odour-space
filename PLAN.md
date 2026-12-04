@@ -112,7 +112,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
-**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23. Next: 22. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
+**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23 (all done 2026-12-04). Next: 24. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
 19. ✅ Label cleanup (`src/label_cleanup.py` → `results/label_cleanup.md`; logreg_desc, 3 seeds per split). Done 2026-12-04.
    - ✅ Taxonomy `data/label_taxonomy.csv`: 138 labels → 20 odour families plus 'general'; kind is odour (125), quality (10: fresh, clean, dry, ...), taste (bitter, sour) or none (odorless).
    - **No synonym merges.** None of the 14 candidate pairs is used interchangeably: Jaccard 0.08–0.44 (lily/muguet 0.25, cocoa/chocolate 0.17, garlic/onion 0.44). Merging would throw information away.
@@ -133,8 +133,16 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - It misses the aromatic nitrogen of nutty molecules (8%) and the phenol OH (25%), because deleting any ring atom also destroys the ring and its group. Scored against the whole aromatic ring instead, both reach 100% (chance 60–65%). So read occlusion maps at the level of groups and rings, not single ring atoms.
    - **Integrated gradients** on the graph is near chance (31%): only about 25% of a logit comes from the graph at all (median). RDKit descriptors include functional-group counts, so most of the chemistry reaches the model through them, where gradients on the graph can't see it.
    - ✅ API v0.5.0: `GET /explain?smiles=&label=` returns per-atom occlusion scores and an SVG (blue raises the label, orange lowers it; about 0.1 s). Chemprop only (404 for logreg). In the demo, clicking a descriptor shows the map in place of the drawing. 17 tests, both backends.
-22. Search by smell. Query the 4,919 known odorants by descriptors (e.g. woody + amber, not smoky).
-23. Find substitutes. For a known ingredient, list known molecules with the closest predicted odour profile, ranked by profile similarity and structural difference.
+22. ✅ Search by smell (`api/search.py`, `src/smell_search.py` → `results/smell_search.md`). Done 2026-12-04.
+   - `api/build_search_assets.py` stores the served model's predicted profile for all 4,919 known molecules (`api/search_assets.npz`, 1.3 MB).
+   - Ranking by the joint predicted probability (p for wanted labels, 1−p for unwanted), tested on the 984 molecules the served model never trained on, against their recorded labels: precision@10 **0.45** for one label (base rate 0.04, 137 queries), **0.23** for two labels (base 0.01, 758 queries), **0.49** for "A but not B" (base 0.07, 589 queries).
+   - ✅ `GET /search?include=woody,amber&exclude=smoky`: molecules whose recorded labels match come first (65 for that query), then the model's suggestions, labelled as such. Demo: a search panel with label suggestions.
+23. ✅ Substitutes: similar smell, different structure. Done 2026-12-04.
+   - Test: each unseen molecule is a query, candidates are training molecules under a Tanimoto cap, score = label Jaccard of the top 5 with the query's recorded labels.
+   - **Best ranking: the query's predicted profile against each candidate's *recorded* labels, rare labels weighted (IDF cosine): Jaccard 0.29** at Tanimoto < 0.4 and 0.28 at < 0.25. Predicted vs predicted profiles 0.22, learned embedding 0.20, most similar structure 0.15, random 0.06.
+   - Unlike the learned embedding (phase 4: musk neighbours stayed in their structural class), this bridges musk classes: for the 12 unseen macrocyclic musks, 8–10 of the top 10 substitutes are musks and 5–9 of them are *not* macrocyclic.
+   - A Tanimoto cap of 0.4 removes few candidates (median 3,924 of 3,935 remain), because most pairs of odorants are already that different. The API takes `max_similarity` for a stricter cut.
+   - ✅ `GET /substitutes?smiles=&k=&max_similarity=0.4` (odour match, structure similarity, shared likely labels). Demo: a "Similar smell, different structure" panel under the neighbours. Both endpoints work with either backend (they use the stored profiles and recorded labels; the query profile comes from the active model). 19 tests, both backends.
 24. Later: CSV batch predictions; a pretrained molecular representation under the same gate; OpenPOM's method scored on our splits.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
