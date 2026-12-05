@@ -1,0 +1,16 @@
+{
+  "eval": {
+    "max_abs_diff_probability": 5.960464477539063e-08,
+    "max_abs_diff_embedding": 6.332993507385254e-08,
+    "loss_openpom": 5.635862350463867,
+    "loss_rebuild": 5.635862350463867
+  },
+  "train_no_dropout": {
+    "max_abs_diff_probability": 7.152557373046875e-07,
+    "max_abs_diff_embedding": 3.1888484954833984e-06,
+    "loss_openpom": 6.232112407684326,
+    "loss_rebuild": 6.232112884521484
+  },
+  "parameters": 2088027,
+  "molecules": 64
+}

@@ -150,7 +150,11 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
      - **Scaffold split: worse ranking, better precision.** ROC 0.777 ± 0.007 vs 0.798, worse on every seed, and below logreg_desc on seed 1 (0.769 vs 0.771). PR 0.206 vs 0.188, the best of any model, better on every seed.
      - **Gate: fails** (must beat logreg_desc on ROC on every seed of both splits). The served model stays tuned Chemprop + clipped descriptors. CheMeleon ranks the top predictions well, but generalises worse across new ring systems overall. A Chemprop+CheMeleon average, or CheMeleon with the RDKit descriptors, chosen on validation, is the obvious next try; it needs the prediction files, so it needs a rerun.
      - Note: CheMeleon used about 1–2 GB of GPU memory; the model and batches are small, and the GPU mostly waits on CPU-side featurisation. That's expected.
-   - **24c OpenPOM** on our splits (`src/openpom_run.py`, `colab/openpom_colab.ipynb`). Tested end to end on CPU here (torch 2.2.1 + dgl 2.1.0 from PyPI; 2 epochs, 1 model); too slow on CPU for the full recipe (about 220 s per epoch). Waiting for the Colab GPU run.
+   - **24c OpenPOM** on our splits.
+     - The original (`src/openpom_run.py`) needs DGL, whose last GPU builds stop at PyTorch 2.4 / Python 3.12; current Colab runs Python 3.13, and DGL's wheel server drops connections. Tested end to end on CPU here (torch 2.2.1 + dgl 2.1.0 from PyPI), but about 220 s per epoch.
+     - So OpenPOM's model is rebuilt in plain PyTorch (`src/pom_torch.py`) with the same layers and parameter names, on OpenPOM's own features (`src/openpom_features.py` → `data/openpom_features.npz`, gitignored, shipped in the Colab zip).
+     - ✅ Equivalence (`src/pom_equivalence.py` → `results/pom_equivalence.json`): OpenPOM's weights (2,088,027 parameters) load into the rebuild strictly; on 64 molecules, probabilities differ by ≤ 6e-8 and the training loss (including OpenPOM's softmax-over-[1−z, z] cross-entropy, imbalance weights and L1+L2 regularisation) is identical (5.6359). Only the random initialisation and batch order differ from a run of the original.
+     - The rebuild is about 7× faster on CPU (31 s per epoch). Running on Colab GPU: `colab/openpom_torch_colab.ipynb` (5-model ensembles, 62 epochs, downloads results after each split/seed).
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
