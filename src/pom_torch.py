@@ -11,7 +11,7 @@ so a state_dict from the original loads unchanged; src/pom_equivalence.py checks
     non-bias parameters. Adam, lr 1e-3, batch 128, shuffled.
 Inputs are OpenPOM's own features (data/openpom_features.npz, from src/openpom_features.py).
 Training: like src/openpom_run.py, EPOCHS epochs per model, the epoch with the best validation macro ROC-AUC is kept.
-Usage: python src/pom_torch.py SPLIT SEED [--models 5] [--epochs 62] [--device cuda]"""
+Usage: python src/pom_torch.py SPLIT SEED [--models 5] [--epochs 62] [--device cuda] [--parallel 5]"""
 import argparse, json, os, sys, time
 import numpy as np, pandas as pd, torch
 import torch.nn as nn
@@ -21,27 +21,39 @@ from score_preds import macro
 
 # ---------------- graphs ----------------
 class Graphs:
-    """OpenPOM features for a list of SMILES; batch(idx) concatenates molecules into one disconnected graph."""
-    def __init__(self, smiles, path="data/openpom_features.npz"):
+    """OpenPOM features for a list of SMILES, held as flat tensors on `device`; batch(idx) builds one disconnected
+    graph for those molecules with index operations only (no Python loop per molecule), so batching runs on the GPU."""
+    def __init__(self, smiles, path="data/openpom_features.npz", device="cpu"):
         f = np.load(path, allow_pickle=False)
         pos = {s: i for i, s in enumerate(f["smiles"])}
         missing = [s for s in smiles if s not in pos]
         if missing: raise KeyError(f"{len(missing)} SMILES have no OpenPOM features, e.g. {missing[0]}")
         ap, ep = f["atom_ptr"], f["edge_ptr"]
-        self.x, self.ei, self.ea = [], [], []
-        for s in smiles:
-            i = pos[s]
-            self.x.append(torch.from_numpy(f["x"][ap[i]:ap[i + 1]].astype(np.float32)))
-            self.ei.append(torch.from_numpy(f["edge_index"][:, ep[i]:ep[i + 1]].astype(np.int64)))
-            self.ea.append(torch.from_numpy(f["edge_attr"][ep[i]:ep[i + 1]].astype(np.float32)))
-    def __len__(self): return len(self.x)
-    def batch(self, idx, device):
-        xs, eis, eas, gid, off = [], [], [], [], 0
-        for k, i in enumerate(idx):
-            n = len(self.x[i]); xs.append(self.x[i]); eis.append(self.ei[i] + off); eas.append(self.ea[i])
-            gid.append(torch.full((n,), k, dtype=torch.long)); off += n
-        return (torch.cat(xs).to(device), torch.cat(eis, 1).to(device), torch.cat(eas).to(device),
-                torch.cat(gid).to(device), len(idx))
+        X, EA, EI = f["x"], f["edge_attr"], f["edge_index"]  # load each array once (indexing f[...] re-reads the whole array)
+        sel = [pos[s] for s in smiles]
+        x = [X[ap[i]:ap[i + 1]] for i in sel]; ea = [EA[ep[i]:ep[i + 1]] for i in sel]
+        ei = [EI[:, ep[i]:ep[i + 1]] for i in sel]
+        self.n_atoms = torch.tensor([len(v) for v in x], device=device); self.n_edges = torch.tensor([len(v) for v in ea], device=device)
+        self.atom_ptr = torch.cat([torch.zeros(1, dtype=torch.long, device=device), self.n_atoms.cumsum(0)])
+        self.edge_ptr = torch.cat([torch.zeros(1, dtype=torch.long, device=device), self.n_edges.cumsum(0)])
+        self.x = torch.tensor(np.concatenate(x), dtype=torch.float32, device=device)
+        self.ea = torch.tensor(np.concatenate(ea), dtype=torch.float32, device=device)
+        self.ei = torch.tensor(np.concatenate(ei, 1), dtype=torch.long, device=device)   # local (per-molecule) atom indices
+        self.device = device
+    def __len__(self): return len(self.n_atoms)
+    @staticmethod
+    def _ranges(starts, counts):
+        """Concatenation of arange(start, start + count) for each pair, without a Python loop."""
+        total = int(counts.sum()); offs = torch.cumsum(counts, 0) - counts
+        return starts.repeat_interleave(counts) + torch.arange(total, device=counts.device) - offs.repeat_interleave(counts)
+    def batch(self, idx, device=None):
+        idx = torch.as_tensor(np.asarray(idx), dtype=torch.long, device=self.device)
+        na, ne = self.n_atoms[idx], self.n_edges[idx]
+        atoms = self._ranges(self.atom_ptr[idx], na); edges = self._ranges(self.edge_ptr[idx], ne)
+        new_off = torch.cumsum(na, 0) - na                                             # where each molecule starts in the batch
+        ei = self.ei[:, edges] + new_off.repeat_interleave(ne)
+        gid = torch.arange(len(idx), device=self.device).repeat_interleave(na)
+        return self.x[atoms], ei, self.ea[edges], gid, len(idx)
 
 # ---------------- model ----------------
 class NNConv(nn.Module):
@@ -137,18 +149,30 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("split"); ap.add_argument("seed", type=int)
     ap.add_argument("--models", type=int, default=5); ap.add_argument("--epochs", type=int, default=62)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu"); ap.add_argument("--name", default="openpom_torch")
+    ap.add_argument("--parallel", type=int, default=1, help="train this many ensemble members at once, each in its own process (same recipe, more GPU memory)")
+    ap.add_argument("--member", type=int, default=None, help=argparse.SUPPRESS)
     a = ap.parse_args(); dev = torch.device(a.device)
+    if a.member is not None and a.parallel > 1: torch.set_num_threads(1)  # parallel members share Colab's 2 CPU cores
+    root = f"runs/{a.name}_{a.split}_s{a.seed}"; os.makedirs(root, exist_ok=True)
+    if a.parallel > 1 and a.member is None:
+        import subprocess
+        todo = [k for k in range(a.models) if not os.path.exists(f"{root}/m{k}_test_preds.npy")]
+        for i in range(0, len(todo), a.parallel):
+            procs = [subprocess.Popen([sys.executable, __file__, a.split, str(a.seed), "--models", str(a.models), "--epochs", str(a.epochs),
+                                       "--device", a.device, "--name", a.name, "--parallel", str(a.parallel), "--member", str(k)]) for k in todo[i:i + a.parallel]]
+            codes = [p.wait() for p in procs]
+            if any(codes): sys.exit(f"member process failed: exit codes {codes}")
     parts = {p: pd.read_csv(f"data/splits/{a.split}_s{a.seed}_{p}.csv") for p in ("train", "val", "test")}
     labels = [c for c in parts["train"].columns if c != "smiles"]
-    G = {p: Graphs(df.smiles.tolist()) for p, df in parts.items()}
+    G = {p: Graphs(df.smiles.tolist(), device=dev) for p, df in parts.items()}
     Y = {p: df[labels].values.astype(np.float32) for p, df in parts.items()}
     counts = Y["train"].sum(0); w = torch.tensor(np.log1p(counts / counts.max()), dtype=torch.float32, device=dev)
-    root = f"runs/{a.name}_{a.split}_s{a.seed}"; os.makedirs(root, exist_ok=True)
     preds = []
-    for k in range(a.models):
+    for k in ([a.member] if a.member is not None else range(a.models)):
         done = f"{root}/m{k}_test_preds.npy"
         if os.path.exists(done): preds.append(np.load(done)); print(f"model {k} already trained", flush=True); continue
         torch.manual_seed(100 * a.seed + k); rng = np.random.default_rng(100 * a.seed + k)
+        Ytr = torch.from_numpy(Y["train"]).to(dev)
         model = MPNNPOM(len(labels)).to(dev); opt = torch.optim.Adam(model.parameters(), lr=1e-3)
         best, best_ep, best_test, t0 = -1, 0, None, time.time()
         for ep in range(1, a.epochs + 1):
@@ -157,13 +181,14 @@ def main():
                 idx = order[i:i + 128]
                 if len(idx) < 2: continue  # batch norm needs 2+
                 _, logits, _ = model(*G["train"].batch(idx, dev))
-                loss = pom_loss(model, logits, torch.from_numpy(Y["train"][idx]).to(dev), w)
+                loss = pom_loss(model, logits, Ytr[torch.as_tensor(idx, device=dev)], w)
                 opt.zero_grad(); loss.backward(); opt.step()
             v = macro(Y["val"], predict(model, G["val"], dev))[0]
             if v > best: best, best_ep, best_test = v, ep, predict(model, G["test"], dev)
             if ep == 1: print(f"model {k}: epoch 1 took {time.time() - t0:.1f}s", flush=True)
         np.save(done, best_test); preds.append(best_test)
         print(f"model {k} done: best val ROC {best:.4f} at epoch {best_ep}, {time.time() - t0:.0f}s", flush=True)
+    if a.member is not None: return
     P = np.mean(preds, 0)
     pd.concat([parts["test"][["smiles"]].reset_index(drop=True), pd.DataFrame(P, columns=labels)], axis=1).to_csv(
         f"results/{a.name}_{a.split}_s{a.seed}_preds.csv", index=False)
