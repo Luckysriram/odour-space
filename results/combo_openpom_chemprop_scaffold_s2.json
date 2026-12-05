@@ -1,0 +1,9 @@
+{
+  "model": "combo_openpom_chemprop",
+  "split": "scaffold",
+  "seed": 2,
+  "macro_roc_auc": 0.8009524655705073,
+  "macro_pr_auc": 0.20556503189440276,
+  "labels_scored": 125,
+  "note": "50/50 average of openpom_torch and chemprop_tuned_clip test probabilities, fixed in advance (src/combine_models.py)"
+}

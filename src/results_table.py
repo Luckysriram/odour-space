@@ -4,7 +4,7 @@ Usage: python src/results_table.py"""
 import glob, json
 import pandas as pd
 
-ORDER = {"prior": 0, "logreg": 1, "rf": 2, "logreg_desc": 3, "chemprop": 4, "chemprop_tuned": 5, "chemprop_tuned_clip": 5.5, "chemeleon": 5.7, "openpom_torch": 5.8, "chemprop_tuned_gpu": 6, "mpnn": 7}
+ORDER = {"prior": 0, "logreg": 1, "rf": 2, "logreg_desc": 3, "chemprop": 4, "chemprop_tuned": 5, "chemprop_tuned_clip": 5.5, "chemeleon": 5.7, "openpom_torch": 5.8, "combo_openpom_chemprop": 5.9, "chemprop_tuned_gpu": 6, "mpnn": 7}
 
 if __name__ == "__main__":
     rows = [json.load(open(f)) for f in sorted(glob.glob("results/*.json"))]

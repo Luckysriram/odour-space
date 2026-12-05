@@ -7,5 +7,5 @@
   "labels_scored": 136,
   "ensemble": 5,
   "epochs": 62,
-  "note": "OpenPOM's model rebuilt in plain PyTorch (src/pom_torch.py), checked against the DGL original by src/pom_equivalence.py. Colab T4, --parallel 5. Scores copied from the notebook's printed log."
+  "note": "OpenPOM's model rebuilt in plain PyTorch (src/pom_torch.py), checked against the DGL original by src/pom_equivalence.py. Colab T4, --parallel 5; prediction file rescored here and matches."
 }

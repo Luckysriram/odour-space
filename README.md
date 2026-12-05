@@ -54,7 +54,9 @@ Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt str
 | Logistic regression, Morgan counts + RDKit descriptors | 0.871 ± 0.006 / 0.360 | 0.772 ± 0.002 / 0.177 |
 | Chemprop D-MPNN + RDKit descriptors (depth 5, hidden 600, dropout 0.2, 5-model ensemble) | 0.876 ± 0.007 / 0.357 | 0.790 ± 0.002 / 0.184 |
 | **Same, descriptor inputs clipped to ±5 SD at prediction time** (served) | 0.879 ± 0.006 / 0.361 | **0.798 ± 0.004** / 0.188 |
-| CheMeleon (pretrained foundation model, fine-tuned, 5-model ensemble) | **0.884 ± 0.004 / 0.372** | 0.777 ± 0.007 / **0.206** |
+| CheMeleon (pretrained foundation model, fine-tuned, 5-model ensemble) | 0.884 ± 0.004 / 0.372 | 0.777 ± 0.007 / **0.206** |
+| OpenPOM's model (rebuilt in PyTorch, verified against the original; 5-model ensemble; 2 random seeds) | 0.884 ± 0.007 / 0.374 | 0.786 ± 0.005 / 0.191 |
+| **50/50 average of OpenPOM and served Chemprop** (2 random seeds) | **0.887 ± 0.006 / 0.383** | **0.798 ± 0.004 / 0.205** |
 
 Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (+0.005 random, +0.019 scaffold; +0.008 and +0.026 with clipping). PR-AUC ties on the random split. Clipping needs no retraining; it stops unusual molecules (e.g. perfluorinated ones, with descriptors over 100 SD from the training mean) from getting confident nonsense. Without the descriptors, Chemprop (0.848 / 0.761) and a hand-written GINE MPNN (0.875 / 0.765) don't beat the baseline on scaffold.
 
@@ -64,7 +66,7 @@ Atom maps: on molecules the model never trained on, the atom whose deletion most
 
 Smell search on molecules the model never trained on: precision@10 0.45 for one descriptor (base rate 0.04). Substitutes ranked by recorded labels against the query's predicted profile share 0.29 label Jaccard with it at Tanimoto < 0.4, against 0.15 for the most similar structure, and cross musk classes (`results/smell_search.md`).
 
-A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it doesn't pass the gate and isn't served.
+A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it doesn't pass the gate and isn't served. OpenPOM's architecture (rebuilt without DGL; its weights reproduce the original's outputs to 1e-7) does the same on random but passes the gate; averaged with Chemprop it matches Chemprop on scaffold ROC and beats everything else (`results/combine_models.md`).
 
 Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
 
