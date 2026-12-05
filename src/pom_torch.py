@@ -151,6 +151,7 @@ def main():
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu"); ap.add_argument("--name", default="openpom_torch")
     ap.add_argument("--parallel", type=int, default=1, help="train this many ensemble members at once, each in its own process (same recipe, more GPU memory)")
     ap.add_argument("--member", type=int, default=None, help=argparse.SUPPRESS)
+    ap.add_argument("--save-models", action="store_true", help="also keep each member's best-epoch weights (m<k>.pt) and validation predictions")
     a = ap.parse_args(); dev = torch.device(a.device)
     if a.member is not None and a.parallel > 1: torch.set_num_threads(1)  # parallel members share Colab's 2 CPU cores
     root = f"runs/{a.name}_{a.split}_s{a.seed}"; os.makedirs(root, exist_ok=True)
@@ -159,7 +160,8 @@ def main():
         todo = [k for k in range(a.models) if not os.path.exists(f"{root}/m{k}_test_preds.npy")]
         for i in range(0, len(todo), a.parallel):
             procs = [subprocess.Popen([sys.executable, __file__, a.split, str(a.seed), "--models", str(a.models), "--epochs", str(a.epochs),
-                                       "--device", a.device, "--name", a.name, "--parallel", str(a.parallel), "--member", str(k)]) for k in todo[i:i + a.parallel]]
+                                       "--device", a.device, "--name", a.name, "--parallel", str(a.parallel), "--member", str(k)]
+                                      + (["--save-models"] if a.save_models else [])) for k in todo[i:i + a.parallel]]
             codes = [p.wait() for p in procs]
             if any(codes): sys.exit(f"member process failed: exit codes {codes}")
     parts = {p: pd.read_csv(f"data/splits/{a.split}_s{a.seed}_{p}.csv") for p in ("train", "val", "test")}
@@ -184,8 +186,16 @@ def main():
                 loss = pom_loss(model, logits, Ytr[torch.as_tensor(idx, device=dev)], w)
                 opt.zero_grad(); loss.backward(); opt.step()
             v = macro(Y["val"], predict(model, G["val"], dev))[0]
-            if v > best: best, best_ep, best_test = v, ep, predict(model, G["test"], dev)
+            if v > best:
+                best, best_ep, best_test = v, ep, predict(model, G["test"], dev)
+                if a.save_models:
+                    best_state = {n: t.detach().cpu().clone() for n, t in model.state_dict().items()}
+                    best_val = predict(model, G["val"], dev)
             if ep == 1: print(f"model {k}: epoch 1 took {time.time() - t0:.1f}s", flush=True)
+        if a.save_models:
+            torch.save({"state_dict": best_state, "labels": labels, "epoch": best_ep, "val_roc": best,
+                        "config": "OpenPOM example configuration (MPNNPOM defaults in src/pom_torch.py)"}, f"{root}/m{k}.pt")
+            np.save(f"{root}/m{k}_val_preds.npy", best_val)
         np.save(done, best_test); preds.append(best_test)
         print(f"model {k} done: best val ROC {best:.4f} at epoch {best_ep}, {time.time() - t0:.0f}s", flush=True)
     if a.member is not None: return

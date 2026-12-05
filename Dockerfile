@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libxrender1 lib
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
-COPY src/baseline.py src/score_preds.py src/__init__.py ./src/
+COPY src/baseline.py src/score_preds.py src/pom_torch.py src/__init__.py ./src/
 # api/ holds the app, the demo page (api/static), the Chemprop ensemble (api/models/chemprop) and its assets
 COPY api/ ./api/
 COPY data/label_taxonomy.csv ./data/

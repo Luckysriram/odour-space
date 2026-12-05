@@ -1,5 +1,7 @@
 """Smell predictor API + demo page.  Run: uvicorn api.app:app --reload  ->  http://127.0.0.1:8000 (demo), /docs (API)
-Model: the tuned Chemprop ensemble (api/models/chemprop + api/chemprop_assets.npz, built by api/build_chemprop_assets.py).
+Model: the 50/50 average of the tuned Chemprop ensemble (api/models/chemprop + api/chemprop_assets.npz, built by
+api/build_chemprop_assets.py) and an OpenPOM ensemble (api/models/openpom, api/build_openpom_models.py); see
+api/combined_predictor.py. MODEL_KIND=chemprop serves Chemprop alone.
 Falls back to the logistic-regression baseline (api/model.joblib, api/train_and_save.py) when Chemprop or its files
 are missing, or when MODEL_KIND=logreg. Endpoints and response shapes are the same for both."""
 import os, sys
@@ -36,15 +38,28 @@ class LogregPredictor:
         return None, smiles in self.index
 
 def load_predictor():
+    """MODEL_KIND: auto (default: the Chemprop + OpenPOM average if both are present, else Chemprop, else logreg),
+    combined, chemprop or logreg."""
     kind = os.environ.get("MODEL_KIND", "auto")
-    cdir, assets = HERE / "models/chemprop", HERE / "chemprop_assets.npz"
-    if kind in ("auto", "chemprop"):
+    cdir, assets, pdir = HERE / "models/chemprop", HERE / "chemprop_assets.npz", HERE / "models/openpom"
+    if kind in ("auto", "combined", "chemprop"):
         try:
             from api.chemprop_predictor import ChempropPredictor
-            return ChempropPredictor(cdir, assets)
+            cp = ChempropPredictor(cdir, assets)
         except (ImportError, FileNotFoundError) as e:
-            if kind == "chemprop": raise
+            if kind != "auto": raise
             print(f"Chemprop model unavailable ({e}); falling back to logistic regression", file=sys.stderr)
+            return LogregPredictor(os.environ.get("MODEL_PATH", str(HERE / "model.joblib")))
+        if kind == "chemprop": return cp
+        try:
+            import json
+            from api.combined_predictor import CombinedPredictor
+            meta = json.load(open(pdir / "meta.json")) if (pdir / "meta.json").exists() else {}
+            return CombinedPredictor(cp, pdir, metrics=meta.get("metrics"))
+        except (ImportError, FileNotFoundError) as e:
+            if kind == "combined": raise
+            print(f"OpenPOM models unavailable ({e}); serving Chemprop alone", file=sys.stderr)
+            return cp
     return LogregPredictor(os.environ.get("MODEL_PATH", str(HERE / "model.joblib")))
 
 predictor = load_predictor()
