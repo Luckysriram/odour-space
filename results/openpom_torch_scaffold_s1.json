@@ -1,0 +1,11 @@
+{
+  "model": "openpom_torch",
+  "split": "scaffold",
+  "seed": 1,
+  "macro_roc_auc": 0.7801997198913596,
+  "macro_pr_auc": 0.18728361118869222,
+  "labels_scored": 126,
+  "ensemble": 5,
+  "epochs": 62,
+  "note": "OpenPOM's model rebuilt in plain PyTorch (src/pom_torch.py), checked against the DGL original by src/pom_equivalence.py. Colab T4, --parallel 5. Scores copied from the notebook's printed log."
+}
