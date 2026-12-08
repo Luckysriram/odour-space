@@ -187,7 +187,13 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Chemprop + shape: `src/chemprop_members.sh` takes `SPLITDIR=data/splits_shape DESC_PREFIX=shp_` (shape as extra descriptor columns, after the RDKit 2D set), plus `PARALLEL` and `VAL_PREDS`. Running on Colab (`colab/phase7_colab.ipynb`, job A).
 27. Three-model blend (C5). Chemprop + OpenPOM + CheMeleon with validation predictions kept; blend weights chosen on validation. CheMeleon and OpenPOM rerun with validation predictions on Colab (`colab/phase7_colab.ipynb`, jobs B and C); Chemprop's validation predictions are cached (runs/confidence).
 28. Tuning (C6). Validation-only hyperparameter search for OpenPOM and CheMeleon on Colab.
-29. New outputs (A2): intensity and pleasantness from Keller 2016 (and Dravnieks applicability), multi-task with the 138 labels; shown in the demo.
+29. New outputs (A2): intensity and pleasantness.
+   - Data: Keller & Vosshall 2016 (BMC Neuroscience 17:55; Pyrfume `keller_2016`, in `data/external/`, gitignored): 55 people, 480 molecules at two dilutions; ratings 0–100 for intensity, pleasantness, familiarity and 20 descriptors. `src/keller_targets.py`: panel means over people who smelled something; intensity at the 1/1000 dilution (410 of our molecules), the rest at the higher concentration (DREAM-challenge conventions). 468 of its 477 usable molecules are in our 4,919, so Keller is not an external test for the 138 labels (Dravnieks is the candidate for step 30).
+   - ✅ `src/keller_eval.py` (→ `results/keller_eval.md`): ridge, 5-fold CV × 3. Feature sets: fp+desc, +shape, the 138-label odour profile from a model trained on GS-LF without the fold's molecules (cross-fitted), and all together.
+     - Intensity r 0.60 (R² 0.35), pleasantness r 0.57 (R² 0.32), familiarity r 0.37 (R² 0.13).
+     - The odour profile transfers: it beats raw features for intensity (0.60 vs 0.57), familiarity and most descriptors; shape adds 0.01–0.05 on several.
+     - Keller's 20 descriptors are mostly not predictable (r 0.0–0.25, fruit 0.46 and sweet 0.39 the best): untrained panellists on a 0–100 scale; our 138 labels already cover them. Not served.
+   - Serving intensity and pleasantness ('all' features; ridge on all 468 molecules) as rough panel estimates, labelled with their CV accuracy.
 30. External test (A3): molecules from a source the model never saw, scored as the honest real-world number.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
