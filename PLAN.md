@@ -112,7 +112,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Hosting: Cloudflare Tunnel on your own machine. `deploy/docker-compose.quick.yml` gives a free `*.trycloudflare.com` address (no domain); `deploy/docker-compose.yml` is for a named tunnel if a domain is added later. Not yet run on your machine.
    - Not yet committed: the project is not a git repo yet.
 
-**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23 (all done 2026-12-04). Next: 24c (OpenPOM on Colab). Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
+**Phase 6: make it useful (started 2026-12-04).** Order: 19 → 20 → 21 → 22/23 (all done 2026-12-04). Phase 6 done 2026-12-08. Each step is tested on its own and keeps the phase-3 gate (no metric may get worse on either split without saying so).
 19. ✅ Label cleanup (`src/label_cleanup.py` → `results/label_cleanup.md`; logreg_desc, 3 seeds per split). Done 2026-12-04.
    - ✅ Taxonomy `data/label_taxonomy.csv`: 138 labels → 20 odour families plus 'general'; kind is odour (125), quality (10: fresh, clean, dry, ...), taste (bitter, sour) or none (odorless).
    - **No synonym merges.** None of the 14 candidate pairs is used interchangeably: Jaccard 0.08–0.44 (lily/muguet 0.25, cocoa/chocolate 0.17, garlic/onion 0.44). Merging would throw information away.
@@ -163,6 +163,14 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
        - Scaffold: **0.798 / 0.205**: ROC the same as Chemprop alone (−0.001, −0.004, +0.007 per seed) and PR better on every seed (+0.012, +0.016, +0.023). Beats logreg_desc on every seed of both splits, so it passes the gate.
        - So the average matches Chemprop on new ring systems and is better everywhere else. It is the best candidate to serve.
      - **Conclusion of step 24:** neither pretraining (CheMeleon) nor the specialised odour architecture (OpenPOM) beats tuned Chemprop + descriptors on new ring systems; both beat it on familiar chemistry. Averaging OpenPOM with Chemprop keeps Chemprop's scaffold ROC and adds the others' gains. Serving it needs an OpenPOM ensemble trained on the served split (random_s0 train) with its weights kept, plus OpenPOM's featurizer in the API.
+     - ✅ **Served (API 0.8.0), done 2026-12-08.**
+       - OpenPOM ensemble trained here on CPU on random_s0 train (`--save-models`, 5 members, best validation ROC 0.865–0.868); weights in `api/models/openpom/` (5 × 8 MB).
+       - OpenPOM's features with RDKit only (`api/pom_features.py`), identical to OpenPOM's own for all 4,919 molecules (`api/check_pom_features.py`). Deepchem quietly renumbers atoms by canonical rank first; that is copied.
+       - `api/combined_predictor.py`: 50/50 average; neighbours, map and embedding stay Chemprop's. `MODEL_KIND=auto` serves it; `chemprop` and `logreg` still work.
+       - Served average on random_s0 test: **ROC 0.884, PR 0.392** (Chemprop alone 0.872 / 0.359; OpenPOM half alone 0.882 / 0.382). The API reproduces the offline numbers to 2.6e-7.
+       - **Calibration:** OpenPOM's raw probabilities run high (mean 0.14 against a 0.036 label rate; its loss never ties outputs to probabilities), which made the average's displayed percentages too high (ECE 0.052). Fixed with one increasing Platt map fitted on random_s0 validation (a = 1.68, b = −0.13): mean probability 0.037, ECE 0.003; ROC/PR unchanged (asserted). Rankings, search and substitutes don't depend on it.
+       - Re-derived for the served model (`api/build_openpom_models.py` → `api/confidence.json`, `results/confidence_combo.md`): 'likely' threshold 0.22 (validation); novelty bins (unlike the training data: confident predictions average 68%, right 53%; close: 72% vs 69%). Search profiles rebuilt. Atom maps re-checked on the served model: top atom on the textbook group 85% (chance 27%; Chemprop alone 87%).
+       - Latency on this CPU: /predict 0.13 s, /substitutes 0.13 s, /explain 0.7 s. Tests: 20, passing for MODEL_KIND auto, chemprop and logreg.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 

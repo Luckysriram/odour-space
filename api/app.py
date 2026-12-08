@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""

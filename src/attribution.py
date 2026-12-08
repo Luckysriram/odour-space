@@ -38,9 +38,14 @@ def group_atoms(m, spec):
 
 if __name__ == "__main__":
     pr = ChempropPredictor(ROOT / "api/models/chemprop", ROOT / "api/chemprop_assets.npz"); L = pr.labels
+    served = pr
+    if (ROOT / "api/models/openpom").exists():  # the served model (Chemprop + OpenPOM average): occlusion runs on it
+        from api.combined_predictor import CombinedPredictor
+        served = CombinedPredictor(pr, ROOT / "api/models/openpom")
+    print("occlusion on", type(served).__name__, "| integrated gradients on the Chemprop half")
     thr = json.load(open(ROOT / "api/confidence.json"))["threshold"]
     unseen = pd.concat([pd.read_csv(ROOT / f"data/splits/random_s0_{p}.csv") for p in ("val", "test")]).reset_index(drop=True)
-    P = np.concatenate([pr.predict_many(list(unseen.smiles[i:i + 128])) for i in range(0, len(unseen), 128)])
+    P = np.concatenate([served.predict_many(list(unseen.smiles[i:i + 128])) for i in range(0, len(unseen), 128)])
     rows, share, examples = [], [], {}
     for lab, (gname, smarts) in GROUPS.items():
         j = L.index(lab.strip())
@@ -48,7 +53,7 @@ if __name__ == "__main__":
             m = Chem.MolFromSmiles(s)
             hits = group_atoms(m, smarts)
             if p < thr or not hits or len(hits) == m.GetNumAtoms(): continue
-            occ, failed = occlusion(pr.logits_many, s, j)
+            occ, failed = occlusion(served.logits_many, s, j)
             ig, full, empty = integrated_gradients(pr.models, pr._batch, s, j)
             rows.append({"label": lab, "group": gname, "smiles": s, "p": p, "chance": len(hits) / m.GetNumAtoms(),
                          "occlusion_hit": int(np.argmax(occ)) in hits, "ig_hit": int(np.argmax(ig)) in hits,
@@ -75,7 +80,7 @@ if __name__ == "__main__":
             W.paste(Image.open(io.BytesIO(draw(s, sc, 280, png=True))).convert("RGB"), (x, y + 22)); dr.text((x + 8, y + 6), lab, fill="black")
         W.save(ROOT / "results/attribution_examples.png")
     md = ["# Atom attributions (phase 6, step 21)", "",
-          f"Served model (random_s0 ensemble, descriptors clipped). Molecules: random_s0 validation + test (never trained on), "
+          f"Served model ({type(served).__name__}; integrated gradients on its Chemprop half). Molecules: random_s0 validation + test (never trained on), "
           f"containing the group and predicted ≥ {thr} for the label. Hit = top-scoring atom lies on the group; chance = the group's share of heavy atoms.", "",
           t.to_markdown(), "",
           f"Integrated gradients can only assign the part of the logit that comes from the molecular graph (logit minus the logit of an all-zero graph "

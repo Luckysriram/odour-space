@@ -1,0 +1,24 @@
+{
+  "metrics": "random_s0 test: ROC-AUC 0.884, PR-AUC 0.392 (492 molecules)",
+  "test_roc": 0.8839341161666693,
+  "test_pr": 0.39152563807055385,
+  "openpom_alone_test_roc": 0.8819543186619203,
+  "openpom_alone_test_pr": 0.3816592902852594,
+  "members": [
+    "m0.pt",
+    "m1.pt",
+    "m2.pt",
+    "m3.pt",
+    "m4.pt"
+  ],
+  "api_vs_offline_max_diff": 2.6130618790976e-07,
+  "calibration": {
+    "a": 1.6849236117699984,
+    "b": -0.13470682761993308,
+    "test_ece_before": 0.052141253698076886,
+    "test_ece_after": 0.0025544253455701054,
+    "test_mean_p_before": 0.08800011873245239,
+    "test_mean_p_after": 0.037167634168430004,
+    "test_label_rate": 0.036276069282431954
+  }
+}

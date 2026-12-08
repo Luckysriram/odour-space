@@ -123,7 +123,7 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
   <section class="card grid2" aria-label="Prediction">
     <div class="mol"><img id="depict" alt="2D structure of the molecule"><div class="svgwrap" id="explsvg" hidden></div><div class="expl" id="expl" hidden></div><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
     <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="fams" id="fams" aria-label="Top odour families"></div><div class="bars" id="bars"><p class="empty">Loading…</p></div>
-      <p class="legend-note">Bar = predicted probability (ensemble of 5 Chemprop models). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div>
+      <p class="legend-note">Bar = predicted probability (<span id="modeldesc">model ensemble</span>). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div>
   </section>
 
   <section class="card" aria-label="Nearest neighbours">
@@ -158,7 +158,7 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
     <p class="legend-note" id="mapnote"></p>
   </section>
 
-  <footer id="foot">Model: Chemprop D-MPNN + RDKit 2D descriptors, trained on the GoodScents/Leffingwell set (OpenPOM curation). Predictions are a research demo, not a safety or regulatory assessment.</footer>
+  <footer id="foot">Model: <span id="footmodel">Chemprop D-MPNN + RDKit 2D descriptors</span>, trained on the GoodScents/Leffingwell set (OpenPOM curation). Predictions are a research demo, not a safety or regulatory assessment.</footer>
 </main>
 </div>
 <script>
@@ -331,6 +331,11 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
   try {
     const h = await api("/health");
     $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
+    const both = h.model.startsWith("chemprop+openpom");
+    $("modeldesc").textContent = both ? "average of a 5-model Chemprop and a 5-model OpenPOM ensemble, calibrated on validation data"
+                                      : h.model.startsWith("chemprop") ? "ensemble of 5 Chemprop models" : "logistic regression";
+    $("footmodel").textContent = both ? "50/50 average of Chemprop D-MPNN + RDKit 2D descriptors and OpenPOM's MPNN (rebuilt in PyTorch)"
+                                      : h.model.startsWith("chemprop") ? "Chemprop D-MPNN + RDKit 2D descriptors" : "logistic regression on Morgan fingerprints";
     CUT = h.likely_threshold; EXPLAIN = h.model.startsWith("chemprop"); SEARCH = h.search;
     if (SEARCH) {
       $("subs-card").hidden = false; $("search-card").hidden = false;

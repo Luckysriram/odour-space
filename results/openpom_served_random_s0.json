@@ -1,0 +1,11 @@
+{
+  "model": "openpom_served",
+  "split": "random",
+  "seed": 0,
+  "macro_roc_auc": 0.8819543186619203,
+  "macro_pr_auc": 0.3816592902852594,
+  "labels_scored": 136,
+  "ensemble": 5,
+  "epochs": 62,
+  "note": "OpenPOM's model rebuilt in plain PyTorch (src/pom_torch.py), checked against the DGL original by src/pom_equivalence.py"
+}
