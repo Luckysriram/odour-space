@@ -193,7 +193,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
      - Intensity r 0.60 (R² 0.35), pleasantness r 0.57 (R² 0.32), familiarity r 0.37 (R² 0.13).
      - The odour profile transfers: it beats raw features for intensity (0.60 vs 0.57), familiarity and most descriptors; shape adds 0.01–0.05 on several.
      - Keller's 20 descriptors are mostly not predictable (r 0.0–0.25, fruit 0.46 and sweet 0.39 the best): untrained panellists on a 0–100 scale; our 138 labels already cover them. Not served.
-   - Serving intensity and pleasantness ('all' features; ridge on all 468 molecules) as rough panel estimates, labelled with their CV accuracy.
+   - ✅ Served (API 0.9.0): `api/build_perception.py` → `api/perception.joblib` (1.2 MB): ridge on all 468 molecules with 'all' features (the odour profile from logreg_desc trained on all of GS-LF; shape from fresh conformers at request time). `/predict` returns `perception` (intensity, pleasantness, panel mean ± SD, CV r); the demo shows it under the family chips with its caveat. Sanity: propanethiol 62 / 24, butyric acid 61 / 31, ethyl butyrate 68 / 52, vanillin 64 / 65, muscone 40 / 55, methane 17 / 44 (intensity / pleasantness). /predict now 0.4 s (conformers). 21 tests, all three model settings.
 30. External test (A3): molecules from a source the model never saw, scored as the honest real-world number.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).

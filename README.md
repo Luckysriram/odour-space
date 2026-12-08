@@ -15,7 +15,7 @@ The image is CPU-only (about 520 MB compressed). The model files ship in the rep
 | Endpoint | What it returns |
 |---|---|
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
-| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); for molecules in the training data, their known labels |
+| `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); `perception` (estimated intensity and pleasantness on the Keller 2016 panel's 0–100 scale; rough, cross-validated r ≈ 0.6); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
 | `POST /predict_csv?probabilities=` | batch: CSV body (`smiles` column, up to 5,000 rows) in, CSV out with likely labels, top 5, families, novelty and optionally all 138 probabilities. `curl -X POST --data-binary @mols.csv -H "Content-Type: text/csv" localhost:8000/predict_csv` |
 | `GET /search?include=&exclude=&k=` | known molecules that smell of every `include` label and none of the `exclude` ones: recorded matches first, then the model's suggestions |
@@ -98,6 +98,8 @@ python src/label_cleanup.py                        # phase 6: synonyms, consiste
 python src/confidence.py && python api/build_confidence.py   # phase 6: calibration, novelty warning, yes/no threshold
 python src/attribution.py                          # phase 6: do atom attributions point at the known functional groups?
 python api/build_search_assets.py && python src/smell_search.py   # phase 6: smell search and substitutes
+python src/shape3d.py && python src/shape_eval.py   # phase 7: 3D shape descriptors
+python src/keller_targets.py && python src/keller_eval.py && python api/build_perception.py   # phase 7: intensity/pleasantness (Pyrfume keller_2016 in data/external)
 python src/pom_torch.py random 0 --save-models --name openpom_served && python api/build_openpom_models.py && python api/build_search_assets.py   # served OpenPOM half + calibration
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs

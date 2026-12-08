@@ -125,3 +125,12 @@ def test_predict_csv():
     headerless = client.post("/predict_csv", content="CCO\nCCCS\n", headers={"Content-Type": "text/csv"})
     assert len(list(csv.DictReader(io.StringIO(headerless.text)))) == 2
     assert client.post("/predict_csv", content="", headers={"Content-Type": "text/csv"}).status_code == 422
+
+def test_perception_estimates():
+    from api.app import perception
+    if perception is None: return
+    thiol = client.post("/predict", json={"smiles": "CCCS"}).json()["perception"]
+    vanillin = client.post("/predict", json={"smiles": "COc1cc(C=O)ccc1O"}).json()["perception"]
+    for q in (thiol, vanillin):
+        assert 0 <= q["intensity"]["value"] <= 100 and 0 <= q["pleasantness"]["value"] <= 100 and q["intensity"]["cv_r"] > 0.5
+    assert vanillin["pleasantness"]["value"] > thiol["pleasantness"]["value"] + 20

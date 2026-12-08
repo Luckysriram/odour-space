@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -111,6 +111,13 @@ def label_list(text, name):
     if bad: raise HTTPException(status_code=422, detail=f"unknown {name} label(s): {', '.join(bad)}")
     return out
 
+PERC_PATH = HERE / "perception.joblib"
+if PERC_PATH.exists():
+    from api.perception import Perception
+    perception = Perception(PERC_PATH)
+else:
+    perception = None
+
 CONF_PATH = HERE / "confidence.json"
 confidence = Confidence(CONF_PATH) if CONF_PATH.exists() else None
 app = FastAPI(title="Smell predictor", version=VERSION)
@@ -147,6 +154,7 @@ def predict(body: PredictIn):
             "likely_labels": [predictor.labels[j] for j in np.flatnonzero(p >= confidence.threshold)[np.argsort(-p[p >= confidence.threshold])]]
                              if confidence and predictor.name.startswith("chemprop") else None,
             "confidence": confidence(smi) if confidence else None,
+            "perception": perception(smi) if perception else None,
             "families": [{"family": f, "probability": round(float(p[j]), 4), "top_label": predictor.labels[j]} for f, j in fams],
             "in_dataset": i is not None,
             "known_labels": [l for l, y in zip(predictor.labels, predictor.true[i]) if y] if i is not None else None}
