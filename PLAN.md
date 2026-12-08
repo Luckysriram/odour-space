@@ -172,6 +172,18 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
        - Re-derived for the served model (`api/build_openpom_models.py` → `api/confidence.json`, `results/confidence_combo.md`): 'likely' threshold 0.22 (validation); novelty bins (unlike the training data: confident predictions average 68%, right 53%; close: 72% vs 69%). Search profiles rebuilt. Atom maps re-checked on the served model: top atom on the textbook group 85% (chance 27%; Chemprop alone 87%).
        - Latency on this CPU: /predict 0.13 s, /substitutes 0.13 s, /explain 0.7 s. Tests: 20, passing for MODEL_KIND auto, chemprop and logreg.
 
+**Phase 7: more context in the data, shape, and better use of the models (started 2026-12-08).** Same rules: decisions on validation only, the phase-3 gate on both splits, every number on test reported. External data (Pyrfume GoodScents, Keller 2016, Dravnieks 1985) goes to `data/external/` (gitignored, not redistributed); only derived statistics are committed.
+25. ✅ Vocabulary-aware labels (A1): **negative result, labels left as they are.** Done 2026-12-08.
+   - `src/vocab_labels.py` (→ `data/label_sources.csv`, `results/vocab_labels.md`): Pyrfume GoodScents + Leffingwell matched onto all 4,919 molecules: 1,528 GoodScents only, 1,037 Leffingwell only, 2,354 both, 0 unmatched. GoodScents' vocabulary covers the 138 words (black currant and fruit skin under other spellings); Leffingwell's lacks 31, mostly perfumery words (amber, sandalwood, muguet, lily, vetiver, powdery...). OpenPOM's merge also mapped some other Leffingwell words onto a few of those (cooked, gassy, lactonic, bitter carry 13–14 Leffingwell-only positives).
+   - Rule: for Leffingwell-only molecules, words Leffingwell lacks and that ≤ 2 Leffingwell-only molecules carry (24 words) are unknown, not "no"; about 20,000 training entries (4%).
+   - `src/masked_labels.py` (→ `results/masked_labels.md`), logreg_desc, 3 seeds × 2 splits, leaving unknowns out of each label's fit: overall change ≤ 0.002 ROC/PR in either direction, scored on the usual labels or on known entries only. On the 24 affected labels alone: random 0.856 → 0.852 ROC, scaffold 0.765 → 0.765.
+   - Reading: Leffingwell-only molecules are mostly flavour chemicals that really don't smell of amber or sandalwood, so those "no"s are mostly true and carry information. Not worth a Chemprop/Colab run.
+26. 3D shape (B). Conformer-based shape descriptors (principal moments, PMI ratios, radius of gyration, asphericity, USR) added to the descriptor set; Chemprop and the baseline, same gate. If they help, a 3D-aware network next.
+27. Three-model blend (C5). Chemprop + OpenPOM + CheMeleon with validation predictions kept; blend weights chosen on validation; Colab GPU.
+28. Tuning (C6). Validation-only hyperparameter search for OpenPOM and CheMeleon on Colab.
+29. New outputs (A2): intensity and pleasantness from Keller 2016 (and Dravnieks applicability), multi-task with the 138 labels; shown in the demo.
+30. External test (A3): molecules from a source the model never saw, scored as the honest real-world number.
+
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
 ## 5. Decisions needed from you
