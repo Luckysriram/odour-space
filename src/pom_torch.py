@@ -200,6 +200,10 @@ def main():
         print(f"model {k} done: best val ROC {best:.4f} at epoch {best_ep}, {time.time() - t0:.0f}s", flush=True)
     if a.member is not None: return
     P = np.mean(preds, 0)
+    if a.save_models:  # ensemble validation predictions, for choosing blend weights (phase 7, step 27)
+        V = np.mean([np.load(f"{root}/m{k}_val_preds.npy") for k in range(a.models)], 0)
+        pd.concat([parts["val"][["smiles"]].reset_index(drop=True), pd.DataFrame(V, columns=labels)], axis=1).to_csv(
+            f"results/{a.name}_{a.split}_s{a.seed}_val_preds.csv", index=False)
     pd.concat([parts["test"][["smiles"]].reset_index(drop=True), pd.DataFrame(P, columns=labels)], axis=1).to_csv(
         f"results/{a.name}_{a.split}_s{a.seed}_preds.csv", index=False)
     roc, pr, n = macro(Y["test"], P)

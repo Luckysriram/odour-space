@@ -17,3 +17,5 @@ colab/gpu_results/results/*_individual.csv
 data/stereo_pairs_leffingwell.csv
 deploy/.env
 data/openpom_features.npz
+data/shape3d.npz
+data/splits_shape/

@@ -178,8 +178,14 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Rule: for Leffingwell-only molecules, words Leffingwell lacks and that ≤ 2 Leffingwell-only molecules carry (24 words) are unknown, not "no"; about 20,000 training entries (4%).
    - `src/masked_labels.py` (→ `results/masked_labels.md`), logreg_desc, 3 seeds × 2 splits, leaving unknowns out of each label's fit: overall change ≤ 0.002 ROC/PR in either direction, scored on the usual labels or on known entries only. On the 24 affected labels alone: random 0.856 → 0.852 ROC, scaffold 0.765 → 0.765.
    - Reading: Leffingwell-only molecules are mostly flavour chemicals that really don't smell of amber or sandalwood, so those "no"s are mostly true and carry information. Not worth a Chemprop/Colab run.
-26. 3D shape (B). Conformer-based shape descriptors (principal moments, PMI ratios, radius of gyration, asphericity, USR) added to the descriptor set; Chemprop and the baseline, same gate. If they help, a 3D-aware network next.
-27. Three-model blend (C5). Chemprop + OpenPOM + CheMeleon with validation predictions kept; blend weights chosen on validation; Colab GPU.
+26. 3D shape (B).
+   - ✅ `src/shape3d.py` → `data/shape3d.npz` (gitignored): up to 5 conformers per molecule (ETKDGv3 + MMFF94), descriptors averaged over conformers; 4,917 of 4,919 embedded (2 imputed); 3 minutes on 4 cores.
+   - ✅ Baseline test (`src/shape_eval.py` → `results/shape_eval.md`), logreg_desc, chosen on validation:
+     - **+ shape (23: PMI/NPR, radius of gyration, asphericity, spherocity, PBF, USR): chosen.** Scaffold test +0.005 ROC and +0.004 PR, better on all 3 seeds (0.772 → 0.777 / 0.177 → 0.181); random neutral (−0.001 / +0.000).
+     - + full3d (651: also WHIM, 3D autocorrelation, RDF, MoRSE): worse everywhere (random 0.865, scaffold 0.770): too many noisy features for 4k molecules.
+     - Fits the musk observation: shape matters most for unfamiliar chemistry.
+   - Chemprop + shape: `src/chemprop_members.sh` takes `SPLITDIR=data/splits_shape DESC_PREFIX=shp_` (shape as extra descriptor columns, after the RDKit 2D set), plus `PARALLEL` and `VAL_PREDS`. Running on Colab (`colab/phase7_colab.ipynb`, job A).
+27. Three-model blend (C5). Chemprop + OpenPOM + CheMeleon with validation predictions kept; blend weights chosen on validation. CheMeleon and OpenPOM rerun with validation predictions on Colab (`colab/phase7_colab.ipynb`, jobs B and C); Chemprop's validation predictions are cached (runs/confidence).
 28. Tuning (C6). Validation-only hyperparameter search for OpenPOM and CheMeleon on Colab.
 29. New outputs (A2): intensity and pleasantness from Keller 2016 (and Dravnieks applicability), multi-task with the 138 labels; shown in the demo.
 30. External test (A3): molecules from a source the model never saw, scored as the honest real-world number.

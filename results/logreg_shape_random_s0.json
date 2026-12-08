@@ -1,0 +1,8 @@
+{
+  "model": "logreg_shape",
+  "split": "random",
+  "seed": 0,
+  "macro_roc_auc": 0.8650337038240434,
+  "macro_pr_auc": 0.36283055421085647,
+  "note": "logreg_desc + shape (src/shape_eval.py), chosen on validation"
+}
