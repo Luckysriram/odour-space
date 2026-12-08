@@ -68,6 +68,8 @@ Smell search on molecules the model never trained on: precision@10 0.45 for one 
 
 A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it doesn't pass the gate and isn't served. OpenPOM's architecture (rebuilt without DGL; its weights reproduce the original's outputs to 1e-7) does the same on random but passes the gate; averaged with Chemprop it matches Chemprop on scaffold ROC and beats everything else (`results/combine_models.md`).
 
+Against an independent trained panel (Dravnieks 1985, 87 matched descriptors), predictions from a model that never saw those molecules correlate with the panel's ratings (Spearman 0.31 on average; floral 0.68, sweet 0.62) better than our own recorded labels do (0.23) (`results/dravnieks_eval.md`).
+
 Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
 
 ## Quick start
@@ -100,6 +102,7 @@ python src/attribution.py                          # phase 6: do atom attributio
 python api/build_search_assets.py && python src/smell_search.py   # phase 6: smell search and substitutes
 python src/shape3d.py && python src/shape_eval.py   # phase 7: 3D shape descriptors
 python src/keller_targets.py && python src/keller_eval.py && python api/build_perception.py   # phase 7: intensity/pleasantness (Pyrfume keller_2016 in data/external)
+python src/dravnieks_eval.py                       # phase 7: independent panel check (Pyrfume dravnieks_1985 in data/external)
 python src/pom_torch.py random 0 --save-models --name openpom_served && python api/build_openpom_models.py && python api/build_search_assets.py   # served OpenPOM half + calibration
 python api/build_chemprop_assets.py                # phase 5: package the tuned ensemble for the API
 uvicorn api.app:app --reload                       # http://127.0.0.1:8000 (demo) and /docs

@@ -194,7 +194,11 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
      - The odour profile transfers: it beats raw features for intensity (0.60 vs 0.57), familiarity and most descriptors; shape adds 0.01–0.05 on several.
      - Keller's 20 descriptors are mostly not predictable (r 0.0–0.25, fruit 0.46 and sweet 0.39 the best): untrained panellists on a 0–100 scale; our 138 labels already cover them. Not served.
    - ✅ Served (API 0.9.0): `api/build_perception.py` → `api/perception.joblib` (1.2 MB): ridge on all 468 molecules with 'all' features (the odour profile from logreg_desc trained on all of GS-LF; shape from fresh conformers at request time). `/predict` returns `perception` (intensity, pleasantness, panel mean ± SD, CV r); the demo shows it under the family chips with its caveat. Sanity: propanethiol 62 / 24, butyric acid 61 / 31, ethyl butyrate 68 / 52, vanillin 64 / 65, muscone 40 / 55, methane 17 / 44 (intensity / pleasantness). /predict now 0.4 s (conformers). 21 tests, all three model settings.
-30. External test (A3): molecules from a source the model never saw, scored as the honest real-world number.
+30. ✅ Independent panel (A3), done 2026-12-08: `src/dravnieks_eval.py` → `results/dravnieks_eval.md`.
+   - Dravnieks 1985 (Pyrfume `dravnieks_1985`, `data/external/`, gitignored): a trained panel's applicability ratings, 146 descriptors, 138 molecules (higher concentration). Only 11 are not in GS-LF, so this is a second, independent judgement of mostly known molecules, not a new-chemistry test.
+   - 87 of our labels matched to a Dravnieks descriptor. Spearman across molecules with Dravnieks applicability, mean over labels: our recorded 0/1 labels **0.23**; logreg_desc trained with every Dravnieks molecule removed **0.31** (better than the recorded labels for 63 of 87); the served model on the 40 Dravnieks molecules outside its training set **0.36**.
+   - Best: floral 0.68, sweet 0.62, citrus 0.62, fruity 0.58, herbal 0.56, camphor 0.52, rose 0.52, vanilla 0.51. Cheesy, bitter, apple and cognac are around 0 or negative even for recorded labels: the two panels use these words differently.
+   - Caveat on "model beats labels": a graded probability can correlate better with a graded rating than any 0/1 label can, so this shows the probabilities carry real 'how much' information, not that the model corrects the labels.
 
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
