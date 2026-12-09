@@ -196,6 +196,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
      - random_s0 test: blend **0.886 / 0.395**; parts chemprop 0.872 / 0.359, shape 0.873 / 0.356, CheMeleon 0.879 / 0.376, OpenPOM 0.882 / 0.382; previous 50/50 0.884 / 0.392.
      - Platt a = 1.24, b = 0.14; ECE 0.011 → 0.002. 'Likely' threshold 0.24. Novelty bins (`results/confidence_blend.md`): unlike the training data, confident predictions average 67%, right 52%; close: 72% vs 70%.
      - API vs offline: max difference 2.5e-4. Latency: /predict about 0.3 s (3D conformers dominate), /explain about 1 s.
+     - Atom maps re-checked on the blend (`results/attribution.md`): top atom on the textbook group 85% (chance 27%), same as the 50/50; cheesy/carboxylic acid fell (0.73 → 0.44, 16 molecules), phenol OH rose (0.08 → 0.20).
 28. Tuning (C6). Validation-only hyperparameter search for OpenPOM and CheMeleon on Colab.
 29. New outputs (A2): intensity and pleasantness.
    - Data: Keller & Vosshall 2016 (BMC Neuroscience 17:55; Pyrfume `keller_2016`, in `data/external/`, gitignored): 55 people, 480 molecules at two dilutions; ratings 0–100 for intensity, pleasantness, familiarity and 20 descriptors. `src/keller_targets.py`: panel means over people who smelled something; intensity at the 1/1000 dilution (410 of our molecules), the rest at the higher concentration (DREAM-challenge conventions). 468 of its 477 usable molecules are in our 4,919, so Keller is not an external test for the 138 labels (Dravnieks is the candidate for step 30).

@@ -1,688 +1,671 @@
 label,group,smiles,p,chance,occlusion_hit,ig_hit,occlusion_failed_atoms
-sulfurous,sulfur atom,Cc1ccoc1CS,0.90827787,0.125,True,False,0
-sulfurous,sulfur atom,CSSCCC(C)C,0.9163403,0.25,True,False,0
-sulfurous,sulfur atom,COC(=O)CCCSC,0.8747035,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CSC(C)CC(=O)O,0.9132712,0.125,True,False,0
-sulfurous,sulfur atom,SCc1cnccn1,0.6204436,0.125,True,True,0
-sulfurous,sulfur atom,CSSCc1ccc(C)o1,0.8919465,0.2,True,False,0
-sulfurous,sulfur atom,CC1NC(C)SC(C)S1,0.3642157,0.2222222222222222,False,False,0
-sulfurous,sulfur atom,CC1CCSCS1,0.8096969,0.2857142857142857,True,False,0
-sulfurous,sulfur atom,CC(=S)Oc1ccccc1C,0.8036491,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CC1=CCC(C(C)(C)S)CC1,0.7487013,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,SCc1ccco1,0.9471107,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CCCCSCC,0.9062276,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CSSCc1ccco1,0.91404104,0.2222222222222222,True,False,0
-sulfurous,sulfur atom,CCc1ccc(C)s1,0.54594296,0.125,True,False,0
-sulfurous,sulfur atom,CCc1ccsc1CC,0.40311977,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,Cc1nccs1,0.37205622,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CCC(S)CC,0.94549483,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CS(C)=O,0.61383224,0.25,True,False,0
-sulfurous,sulfur atom,CCCCOC(=O)C=CSC,0.6079266,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CC1=NC(C)SC1,0.5613651,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CSSCc1ccccc1,0.953492,0.2,False,False,0
-sulfurous,sulfur atom,CSCCCC(N)=O,0.61454564,0.125,True,False,0
-sulfurous,sulfur atom,CCCSC,0.9279442,0.2,True,False,0
-sulfurous,sulfur atom,CC1(C)CSSSS1,0.94855547,0.5,True,True,0
-sulfurous,sulfur atom,CCC(C)C=C(C=O)CSC,0.30728087,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CCCCCCC(=O)CSC,0.24027891,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CC(C)C(C)S,0.9708829,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CCCCCC(O)C(S)CCCC,0.24424496,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CC(C)(C)S,0.9531481,0.2,True,False,0
-sulfurous,sulfur atom,CC=CSC=CC,0.8767655,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,COc1ccccc1S,0.86003274,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCCC(=O)OCCC(S)CCC,0.4147236,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CCC(S)SC(S)CC,0.8357878,0.3333333333333333,False,False,0
-sulfurous,sulfur atom,CCCCCc1cccs1,0.48842308,0.1,True,False,0
-sulfurous,sulfur atom,CCCSSSC,0.9507308,0.42857142857142855,True,False,0
-sulfurous,sulfur atom,CCCCCS,0.9220817,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,C1SSCSSS1,0.9682967,0.7142857142857143,True,False,0
-sulfurous,sulfur atom,O=C(O)CCS,0.90322554,0.16666666666666666,True,True,0
-sulfurous,sulfur atom,CCCSSc1ccoc1C,0.852277,0.18181818181818182,False,False,0
-sulfurous,sulfur atom,CSSC,0.97918665,0.5,True,False,0
-sulfurous,sulfur atom,C1CSCCS1,0.958885,0.3333333333333333,False,False,0
-sulfurous,sulfur atom,CSCC(C=O)=Cc1ccccc1,0.24155389,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CCOC(=O)C(C)(C)S,0.8750056,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCOC(=O)CCSCc1ccco1,0.73645806,0.07142857142857142,True,False,0
-sulfurous,sulfur atom,S=C=NCCc1ccccc1,0.2531757,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CCCOC(=O)C(C)S,0.8598702,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCCS(=O)OC,0.57335216,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,O=Cc1ccsc1,0.3639486,0.14285714285714285,True,True,0
-sulfurous,sulfur atom,CC1OCCC12SC1CCOC1(C)S2,0.5326619,0.14285714285714285,False,False,0
-sulfurous,sulfur atom,CCCCCCCCc1cccs1,0.39504823,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,Cc1ccccc1S,0.9666528,0.125,True,False,0
-sulfurous,sulfur atom,Cc1cncs1,0.38354582,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CC(C)CC(=O)SC(C)C,0.87284863,0.1,True,False,0
-sulfurous,sulfur atom,C=CCSSCCC,0.88361937,0.25,True,False,0
-sulfurous,sulfur atom,CCSCc1ccco1,0.88042855,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCSc1ccccc1O,0.888572,0.1,True,False,0
-sulfurous,sulfur atom,CCCC(C)S,0.9540534,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CCCc1cccs1,0.58016354,0.125,True,False,0
-sulfurous,sulfur atom,CCCC(CCO)SC,0.75274396,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CC1CSSS1,0.9541494,0.5,True,False,0
-sulfurous,sulfur atom,O=C1CCSC1,0.87407756,0.16666666666666666,True,True,0
-sulfurous,sulfur atom,CCSCC,0.9662226,0.2,True,False,0
-sulfurous,sulfur atom,CC1OCCC(C)(C)S1,0.7057361,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,COC(=O)CCSCc1ccco1,0.73144054,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CCCSSSSC,0.9454541,0.5,True,False,0
-sulfurous,sulfur atom,CSCC(C)=O,0.9223341,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CCCSC(C)=O,0.9440913,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CCCC(=O)SC,0.90126365,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,Cc1cscn1,0.4223313,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CC(=O)OCCCCCCSC(C)=O,0.6375793,0.07142857142857142,True,False,0
-sulfurous,sulfur atom,CCC1NC(CC)SC(CC)S1,0.23094155,0.16666666666666666,False,False,0
-sulfurous,sulfur atom,CSCCC(N)C(=O)O,0.483032,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCCCC(CC=O)SC,0.3480083,0.1,True,False,0
-sulfurous,sulfur atom,CSCSSC,0.96088856,0.5,False,False,0
-sulfurous,sulfur atom,CCOC(=O)C(C)SC,0.92290914,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CSC(C)CC(C)=O,0.82458365,0.125,True,False,0
-sulfurous,sulfur atom,SCCCCCCCCCS,0.91745794,0.18181818181818182,False,False,0
-sulfurous,sulfur atom,CC(=O)Sc1cc(C)oc1C,0.7919795,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CCCCCC(S)CC=O,0.24871969,0.1,True,False,0
-sulfurous,sulfur atom,CSCCSC,0.95382583,0.3333333333333333,True,False,0
-sulfurous,sulfur atom,CCCCS,0.9494054,0.2,True,False,0
-sulfurous,sulfur atom,O=C(O)CC(S)C(=O)O,0.71199983,0.1111111111111111,True,True,0
-sulfurous,sulfur atom,C=CCSC(=O)CCC,0.7866314,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCCC(C)(C)S,0.9745954,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CCCCCCCC(=S)OC,0.4920238,0.09090909090909091,True,False,0
-sulfurous,sulfur atom,CCCCC(=S)OC,0.8232951,0.125,True,False,0
-sulfurous,sulfur atom,CC(=O)C1CCSS1,0.79382503,0.25,False,False,0
-sulfurous,sulfur atom,CCCCCCCCCC(=S)OC,0.26899517,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CCCCCCCCCCCCS,0.7344947,0.07692307692307693,True,False,0
-sulfurous,sulfur atom,CC(=O)SC1CCOC1C,0.88213027,0.1,True,False,0
-sulfurous,sulfur atom,COC(=S)C(C)C,0.8712209,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CC(S)C(C)CO,0.91449684,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CCSCCO,0.9171085,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CC(S)c1ccccc1,0.9580024,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCC1OCCC(C)(C)S1,0.6188464,0.1,True,False,0
-sulfurous,sulfur atom,CC(O)CC(C)(C)S,0.903672,0.125,True,False,0
-sulfurous,sulfur atom,CCC(C)(C=O)Sc1ccco1,0.3640013,0.08333333333333333,True,False,0
-sulfurous,sulfur atom,CCSCCC(=O)O,0.9276185,0.125,True,False,0
-sulfurous,sulfur atom,CCC1N=C(C)CS1,0.41701025,0.125,True,False,0
-sulfurous,sulfur atom,CC=CSSC,0.9495966,0.3333333333333333,True,False,0
-sulfurous,sulfur atom,CC(=O)C(=O)c1cccs1,0.28614244,0.1,True,False,0
-sulfurous,sulfur atom,SCCS,0.9678274,0.5,False,False,0
-sulfurous,sulfur atom,CC1SC(C)SC(C)S1,0.8598665,0.3333333333333333,False,True,0
-sulfurous,sulfur atom,C=CCSC,0.91739666,0.2,True,False,0
-sulfurous,sulfur atom,CCCCc1cccs1,0.51633227,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCCCSCCCC,0.90044737,0.1111111111111111,True,True,0
-sulfurous,sulfur atom,CSC,0.95809126,0.3333333333333333,True,False,0
-sulfurous,sulfur atom,CC(C)CCSSCCC(C)C,0.8935128,0.16666666666666666,True,False,0
-sulfurous,sulfur atom,CSCCCOC(C)=O,0.9060982,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CC(C)C1SSC(C(C)C)S1,0.8578473,0.2727272727272727,False,False,0
-sulfurous,sulfur atom,Cc1ccc(CS)cc1,0.9500286,0.1111111111111111,True,False,0
-sulfurous,sulfur atom,CCOC(=O)CCCSC,0.873823,0.1,True,False,0
-sulfurous,sulfur atom,Cc1cc(SSCCC(C)C)c(C)o1,0.62490636,0.14285714285714285,True,False,0
-sulfurous,sulfur atom,CC(C)(S)CC=O,0.87614214,0.14285714285714285,True,False,0
-alliaceous,sulfur atom,CSSCCC(C)C,0.7252979,0.25,True,False,0
-alliaceous,sulfur atom,CSSCc1ccc(C)o1,0.32057807,0.2,True,False,0
-alliaceous,sulfur atom,CC1CCSCS1,0.27896413,0.2857142857142857,False,False,0
-alliaceous,sulfur atom,SCc1ccco1,0.36515263,0.14285714285714285,True,True,0
-alliaceous,sulfur atom,CCCCSCC,0.6341232,0.14285714285714285,True,False,0
-alliaceous,sulfur atom,CSSCc1ccco1,0.41303095,0.2222222222222222,True,False,0
-alliaceous,sulfur atom,CCc1ccc(C)s1,0.2572887,0.125,True,False,0
-alliaceous,sulfur atom,CCC(S)CC,0.38313466,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CS(C)=O,0.41079903,0.25,True,False,0
-alliaceous,sulfur atom,CSSCc1ccccc1,0.5049098,0.2,True,False,0
-alliaceous,sulfur atom,CCCSC,0.6650543,0.2,True,False,0
-alliaceous,sulfur atom,CC1(C)CSSSS1,0.28038165,0.5,False,True,0
-alliaceous,sulfur atom,CC(C)C(C)S,0.290456,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CC=CSC=CC,0.43672943,0.14285714285714285,True,False,0
-alliaceous,sulfur atom,CCC(S)SC(S)CC,0.37593967,0.3333333333333333,False,False,0
-alliaceous,sulfur atom,CCCSSSC,0.8214656,0.42857142857142855,True,False,0
-alliaceous,sulfur atom,CCCCCS,0.39013413,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,C1SSCSSS1,0.30398133,0.7142857142857143,False,True,0
-alliaceous,sulfur atom,CCCSSc1ccoc1C,0.25193438,0.18181818181818182,True,False,0
-alliaceous,sulfur atom,CSSC,0.7871151,0.5,True,False,0
-alliaceous,sulfur atom,C1CSCCS1,0.2683857,0.3333333333333333,False,False,0
-alliaceous,sulfur atom,CCCS(=O)OC,0.23563819,0.14285714285714285,True,False,0
-alliaceous,sulfur atom,C=CCSSCCC,0.79501164,0.25,True,False,0
-alliaceous,sulfur atom,CCSCc1ccco1,0.41367486,0.1111111111111111,True,False,0
-alliaceous,sulfur atom,CCCC(C)S,0.38104805,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CCCc1cccs1,0.3272101,0.125,True,False,0
-alliaceous,sulfur atom,CC1CSSS1,0.28241175,0.5,False,False,0
-alliaceous,sulfur atom,CCSCC,0.7040794,0.2,True,False,0
-alliaceous,sulfur atom,CCCSSSSC,0.80510426,0.5,True,False,0
-alliaceous,sulfur atom,CSCC(C)=O,0.27123454,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CCCSC(C)=O,0.26936096,0.14285714285714285,True,False,0
-alliaceous,sulfur atom,CSCSSC,0.7848926,0.5,False,False,0
-alliaceous,sulfur atom,CSCCSC,0.6521939,0.3333333333333333,False,False,0
-alliaceous,sulfur atom,CCCCS,0.45192292,0.2,True,False,0
-alliaceous,sulfur atom,C=CCSC(=O)CCC,0.22746952,0.1111111111111111,True,False,0
-alliaceous,sulfur atom,CCSCCO,0.30533606,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CC(S)c1ccccc1,0.22578572,0.1111111111111111,True,False,0
-alliaceous,sulfur atom,CC=CSSC,0.68425554,0.3333333333333333,True,False,0
-alliaceous,sulfur atom,SCCS,0.3160691,0.5,False,True,0
-alliaceous,sulfur atom,C=CCSC,0.66598827,0.2,True,False,0
-alliaceous,sulfur atom,CCCCSCCCC,0.61857337,0.1111111111111111,True,False,0
-alliaceous,sulfur atom,CSC,0.65348804,0.3333333333333333,True,False,0
-alliaceous,sulfur atom,CC(C)CCSSCCC(C)C,0.66159964,0.16666666666666666,True,False,0
-alliaceous,sulfur atom,CC(C)C1SSC(C(C)C)S1,0.24530847,0.2727272727272727,False,False,0
-fruity,ester group,CC(C)COC(=O)C(C)C,0.99743587,0.4,True,False,0
-fruity,ester group,CCCCCCC(O)CC=CCCCCCCCC(=O)OCC,0.2564897,0.17391304347826086,True,False,0
-fruity,ester group,CCOC(=O)C1C(C)=CC=CC1(C)C,0.8552537,0.2857142857142857,True,False,0
-fruity,ester group,CC(=O)OC1=C(C)OC(C)C1=O,0.9192793,0.3333333333333333,True,True,0
-fruity,ester group,O=C1CCCCCCCCCOCCCCCO1,0.35232875,0.2222222222222222,True,False,0
-fruity,ester group,CCCCCCCCOC(=O)C(C)CC,0.9517475,0.26666666666666666,True,True,0
-fruity,ester group,CCOC(=O)C1CCCCC1,0.9744659,0.36363636363636365,True,False,0
-fruity,ester group,C=C(C)CCCC(C)CCOC(=O)CC,0.9073468,0.26666666666666666,True,True,0
-fruity,ester group,CC(C)C1CCC2(CCC(=O)O2)CC1,0.31185776,0.2857142857142857,True,False,0
-fruity,ester group,CCCCOC(=O)c1ccc(O)cc1,0.22127742,0.2857142857142857,True,False,0
-fruity,ester group,CCC(=O)OCc1ccc(OC)cc1,0.9221613,0.2857142857142857,True,True,0
-fruity,ester group,COC(=O)CCCSC,0.88875693,0.4444444444444444,True,False,0
-fruity,ester group,CCCCOC(=O)CCC(C)=O,0.98389167,0.3333333333333333,True,False,0
-fruity,ester group,CC(=O)OC(C)C1CC=C(C)C1(C)C,0.7054294,0.2857142857142857,True,True,0
-fruity,ester group,CCC(C)OC=O,0.9899851,0.5714285714285714,True,True,0
-fruity,ester group,CCOC(=O)C(=Cc1ccccc1)C(C)=O,0.6933428,0.25,True,False,0
-fruity,ester group,O=CCC1CCOC1=O,0.42717588,0.4444444444444444,False,False,0
-fruity,ester group,CCOC(=O)c1ccccc1N,0.5328101,0.3333333333333333,True,False,0
-fruity,ester group,CCCCCCOC(=O)C(C)O,0.89012957,0.3333333333333333,True,True,0
-fruity,ester group,CCC=CCCOC(=O)CCCCCC,0.96075606,0.26666666666666666,True,False,0
-fruity,ester group,CCCCCCCCC(C(C)=O)C(=O)OCC,0.83916086,0.23529411764705882,True,False,0
-fruity,ester group,CCOC(=O)c1ccco1,0.9240005,0.4,True,True,0
-fruity,ester group,C=CCc1ccc(OC(=O)CC(C)C)c(OC)c1,0.46761364,0.2222222222222222,True,False,0
-fruity,ester group,C=CC(C)(C)OC(C)=O,0.98251384,0.4444444444444444,True,True,0
-fruity,ester group,CCCC=CCOC(=O)CCCCC,0.9813953,0.2857142857142857,True,False,0
-fruity,ester group,CCOC(=O)C1OC1c1ccc(C)cc1,0.86894006,0.26666666666666666,True,False,0
-fruity,ester group,C=C(C)C1CCC(C)(OC(C)=O)C1C,0.59993255,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCOC(=O)CC,0.9961314,0.4,True,True,0
-fruity,ester group,CCCCCCCC(=O)COC(C)=O,0.81118333,0.2857142857142857,True,False,0
-fruity,ester group,CCC=CCCC1CCC(=O)O1,0.8176019,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCC=CCOC(C)=O,0.92961603,0.3076923076923077,True,True,0
-fruity,ester group,CC1=C2CCC(C)C=C2OC1=O,0.26854247,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCCCC#CC(=O)OC,0.28246525,0.2857142857142857,True,True,0
-fruity,ester group,CC(C)C(=O)OC1CC2CC1C1C=CCC21,0.72301584,0.25,True,True,0
-fruity,ester group,CCCCCCCCCCCC(=O)OCCCC,0.57952505,0.2222222222222222,True,True,0
-fruity,ester group,CCC(=O)OC(C)c1ccccc1,0.9536498,0.3076923076923077,True,True,0
-fruity,ester group,CCCCC(=O)OCCC(C)CCC=C(C)C,0.8611654,0.23529411764705882,True,True,0
-fruity,ester group,C=CCc1ccc(OC(C)=O)c(OC)c1,0.26230812,0.26666666666666666,True,True,0
-fruity,ester group,CCCCCCOC(=O)c1ccccc1,0.7121144,0.26666666666666666,True,True,0
-fruity,ester group,CCCCCOC(=O)c1ccccc1N,0.5854657,0.26666666666666666,True,False,0
-fruity,ester group,CCOC(=O)C(C)(C)C,0.9870552,0.4444444444444444,True,False,0
-fruity,ester group,C=C1CCCC(C)(C)C1C(=O)OC,0.87248504,0.3076923076923077,True,False,0
-fruity,ester group,CCC(C)C(=O)OCCc1ccccc1,0.9338147,0.26666666666666666,True,True,0
-fruity,ester group,COC(=O)n1ccc2ccccc21,0.50915587,0.3076923076923077,True,False,0
-fruity,ester group,Cc1ccccc1OC(=O)C(C)C,0.884293,0.3076923076923077,True,False,0
-fruity,ester group,CC(C)OC(=O)CCCCC(=O)OC(C)C,0.9672304,0.5,True,True,0
-fruity,ester group,CC=C(C)C(=O)OCCC(C)CCC=C(C)C,0.7296654,0.23529411764705882,True,True,0
-fruity,ester group,O=C1C=CCO1,0.29373953,0.6666666666666666,True,True,0
-fruity,ester group,CC=Cc1ccc(OC(=O)Cc2ccccc2)c(OC)c1,0.2966601,0.19047619047619047,True,False,0
-fruity,ester group,CCCCCOC(=O)C(C)C,0.99764144,0.36363636363636365,True,False,0
-fruity,ester group,CCCCCCCCCC(=O)OCCC(C)CCC=C(C)C,0.40090162,0.18181818181818182,True,True,0
-fruity,ester group,CC=CC(=O)OC(C)C1CCCCC1,0.90606,0.2857142857142857,True,True,0
-fruity,ester group,CCCCCCOC(=O)C(C)CC,0.99002844,0.3076923076923077,True,True,0
-fruity,ester group,COC(=O)C1C(C)C=CCC1(C)C,0.7740628,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCC=CC(=O)OCCCC,0.9399484,0.2857142857142857,True,True,0
-fruity,ester group,CCC(=O)COC(C)=O,0.9546909,0.4444444444444444,True,False,0
-fruity,ester group,CCCCC(C)OC(C)=O,0.9861244,0.4,True,True,0
-fruity,ester group,CC(OC=O)C1CCCC(C)(C)C1,0.56706834,0.3076923076923077,True,True,0
-fruity,ester group,CC1(C)C2CCC1(C)C(OC(=O)c1ccccc1O)C2,0.26743996,0.2,True,False,0
-fruity,ester group,CCCCCCC(=O)OCC,0.9909629,0.36363636363636365,True,False,0
-fruity,ester group,CCCCOC(=O)C=CSC,0.821884,0.36363636363636365,True,True,0
-fruity,ester group,CC(C)C(=O)OCc1ccco1,0.9904574,0.3333333333333333,True,False,0
-fruity,ester group,O=C1C=CCCCCCCCCCCCCO1,0.42184117,0.23529411764705882,True,True,0
-fruity,ester group,CC(C)=CCCC(C)CCOC=O,0.6236204,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCCCCC(=O)OCc1ccccc1,0.63936937,0.2222222222222222,True,False,0
-fruity,ester group,CCCCCCCCCC(=O)OCC,0.8960174,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCC(C)OC(C)=O,0.9488332,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCCCC(O)C(=O)OC,0.4683207,0.2857142857142857,True,True,0
-fruity,ester group,CCCC(=O)OCC(C)C,0.9973527,0.4,True,False,0
-fruity,ester group,CC(=O)OC1CCC2CCCCC2C1,0.73024964,0.2857142857142857,True,True,0
-fruity,ester group,CC(=O)OC12CCCC(C)(CCC3C1CC3(C)C)C2,0.2556367,0.21052631578947367,True,False,0
-fruity,ester group,CC(=O)OCCC(C)CC(C)(C)C,0.8527698,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCCC(=O)OCCc1ccccc1,0.7285479,0.23529411764705882,True,False,0
-fruity,ester group,COC(=O)c1ccccc1NC=O,0.44360468,0.3076923076923077,True,False,0
-fruity,ester group,CC1CCCC(=O)O1,0.61423385,0.5,True,True,0
-fruity,ester group,CCCCCCCCOC(=O)CCCCC(=O)OCCCCCCCC,0.43814194,0.3076923076923077,True,False,0
-fruity,ester group,CC=C(C)C(=O)OCCC(C)CC,0.96151406,0.3076923076923077,True,True,0
-fruity,ester group,CCC=CCC=CCC=CCCCCCCCC(=O)OC,0.33832252,0.19047619047619047,True,True,0
-fruity,ester group,CCCCCCC(=O)OCc1ccccc1,0.88281,0.25,True,False,0
-fruity,ester group,O=COC1CCCCC1,0.90437734,0.4444444444444444,True,True,0
-fruity,ester group,CCC(=O)OCCc1ccccc1,0.9386139,0.3076923076923077,True,True,0
-fruity,ester group,CCCCCCCCCCCCCCC(=O)OCC,0.28649348,0.21052631578947367,True,False,0
-fruity,ester group,CC(C)=CCOC(=O)c1ccccc1,0.6880791,0.2857142857142857,True,True,0
-fruity,ester group,CCCCC(CC)COC(=O)CCS,0.864401,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCC1C(=O)CCC1C(=O)OC,0.52327865,0.25,True,False,0
-fruity,ester group,CCCCCCCCOC(=O)CCCCCCCC,0.5839097,0.21052631578947367,True,False,0
-fruity,ester group,CCOC(=O)C(CC)Cc1ccccc1,0.91857886,0.26666666666666666,True,False,0
-fruity,ester group,CCOC(=O)C1(c2ccccc2)OC1CC,0.9175304,0.25,True,False,0
-fruity,ester group,CCC(=O)OCCC1CCCCC1,0.9432942,0.3076923076923077,True,True,0
-fruity,ester group,CCCCCCCCCCCCCCC(=O)OC,0.23864776,0.2222222222222222,True,False,0
-fruity,ester group,CC(C)=CCCC(C)CCOC(=O)C(C)O,0.37550503,0.25,True,True,0
-fruity,ester group,CCCCCC#CC(=O)OCCC(C)C,0.41086122,0.26666666666666666,True,True,0
-fruity,ester group,C#CC1(OC(C)=O)CCCCC1,0.58582056,0.3333333333333333,True,True,0
-fruity,ester group,CC(=O)OCCCC1CCCCC1,0.8736546,0.3076923076923077,True,True,0
-fruity,ester group,CCC=CCC(=O)OC,0.995742,0.4444444444444444,True,True,0
-fruity,ester group,C=CCCCCCCCCC(=O)OC,0.7735367,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCCCCCCCOC(C)=O,0.6496696,0.25,True,True,0
-fruity,ester group,CCCC(=O)OCCC(S)CCC,0.93112254,0.3076923076923077,True,True,0
-fruity,ester group,CCC=CCCOC(=O)Cc1ccccc1,0.6603194,0.25,True,True,0
-fruity,ester group,CCCC(=O)OC1=C(C)OC(C)C1=O,0.96685433,0.2857142857142857,True,True,0
-fruity,ester group,CCC(CC)C(=O)OC,0.9970963,0.4444444444444444,True,False,0
-fruity,ester group,CC(=O)OCCC1CCCCC1,0.94498414,0.3333333333333333,True,True,0
-fruity,ester group,CC1CCCCCCCCCCCCC(=O)O1,0.3739058,0.23529411764705882,True,False,0
-fruity,ester group,CCOC(=O)c1ccc(OC)cc1,0.6203707,0.3076923076923077,True,False,0
-fruity,ester group,CC(C)=CCCC(C)=CC(=O)OCCC(C)C,0.7580582,0.23529411764705882,True,True,0
-fruity,ester group,CC(=O)OC1C=C(C)CCC1C(C)C,0.6445585,0.2857142857142857,True,True,0
-fruity,ester group,CCC(=O)Oc1ccc(C)cc1,0.72020525,0.3333333333333333,True,True,0
-fruity,ester group,CC=CC(=O)OCC=C(C)CCC=C(C)C,0.81537056,0.25,True,False,0
-fruity,ester group,CCCCCCCCC(=O)OC,0.9383791,0.3333333333333333,True,False,0
-fruity,ester group,CCC1CCCC(=O)O1,0.6689933,0.4444444444444444,True,True,0
-fruity,ester group,COC(=O)c1ccoc1,0.77116895,0.4444444444444444,True,True,0
-fruity,ester group,CCCOC(C)=O,0.9894231,0.5714285714285714,True,True,0
-fruity,ester group,CC=CC(=O)OCCCCC,0.98469883,0.36363636363636365,True,True,0
-fruity,ester group,CC(C)=CCOC(=O)C(C)C,0.99681807,0.36363636363636365,True,True,0
-fruity,ester group,CCCCCOC(=O)CCCC,0.99123925,0.3333333333333333,True,True,0
-fruity,ester group,CCCOC(=O)CC(C)C,0.9979068,0.4,True,False,0
-fruity,ester group,COC(=O)CC1CCCCC1,0.93808496,0.36363636363636365,True,False,0
-fruity,ester group,CCCCC(=O)OCCC1CCCCC1,0.9051631,0.26666666666666666,True,False,0
-fruity,ester group,CC=C(C)C(=O)OC1CC(C)CCC1C(C)C,0.6338971,0.23529411764705882,True,True,0
-fruity,ester group,CC(C)COC=O,0.9836721,0.5714285714285714,True,False,0
-fruity,ester group,CCCCC(=O)OCC=C(C)CCC=C(C)C,0.88376045,0.23529411764705882,True,False,0
-fruity,ester group,CCCCC=COC(=O)CCCCCCCCC,0.8334553,0.2222222222222222,True,True,0
-fruity,ester group,CCCOC(=O)C(C)(C)C,0.9867676,0.4,True,False,0
-fruity,ester group,CCOC(=O)C(C)(C)S,0.93657875,0.4444444444444444,True,False,0
-fruity,ester group,CCOC(=O)CCSCc1ccco1,0.2602241,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCCC(=O)OC(C)CCC,0.9563669,0.26666666666666666,True,True,0
-fruity,ester group,CCC(C)COC=O,0.985802,0.5,True,False,0
-fruity,ester group,CC=CC(=O)OCCCCCCCC,0.90092564,0.2857142857142857,True,True,0
-fruity,ester group,CCCCCCC(=O)OC(C)CCC,0.97838575,0.2857142857142857,True,True,0
-fruity,ester group,CCCC(=O)OC(C)(C)Cc1ccccc1,0.8577828,0.25,True,False,0
-fruity,ester group,O=COCc1ccco1,0.77997273,0.4444444444444444,True,False,0
-fruity,ester group,CCCC(=O)OCCc1scnc1C,0.2243703,0.2857142857142857,True,False,0
-fruity,ester group,CCCCC(=O)Oc1ccccc1,0.6627063,0.3076923076923077,True,False,0
-fruity,ester group,CCCOC(=O)C(C)S,0.92925644,0.4444444444444444,True,False,0
-fruity,ester group,CCCCCC=CC=CC(=O)OC,0.88836557,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCCOC(=O)CCCC,0.9833767,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCCCCOC(=O)CCC(C)C,0.8963929,0.25,True,False,0
-fruity,ester group,CCC(=O)OC(C)C,0.9972818,0.5,True,True,0
-fruity,ester group,CC(C)CCOC=O,0.9869321,0.5,True,False,0
-fruity,ester group,C=CCC(C=CCCC)OC(C)=O,0.84163207,0.3076923076923077,True,True,0
-fruity,ester group,CC(C)CCOC(=O)C(C)O,0.9469975,0.36363636363636365,True,True,0
-fruity,ester group,CC=C(C)C(=O)OCCC(C)C,0.9794041,0.3333333333333333,True,True,0
-fruity,ester group,C=CCOC(=O)c1ccccc1O,0.3065991,0.3076923076923077,True,False,0
-fruity,ester group,CCC(=O)OC1C=C(C)C2CC(=C(C)C)CC2C(C)C1,0.32182476,0.2,True,False,0
-fruity,ester group,CCCC(C)=CCOC(C)=O,0.98645914,0.36363636363636365,True,True,0
-fruity,ester group,CCC=CCCOC(=O)OC,0.9563286,0.5454545454545454,True,True,0
-fruity,ester group,C=CC(C)(CCC=C(C)C)OC(=O)Cc1ccccc1,0.60361266,0.2,True,False,0
-fruity,ester group,COC(=O)OC1CCC=CCCC1,0.74248844,0.46153846153846156,True,True,0
-fruity,ester group,CCCC(=O)OCC1CCCO1,0.9759201,0.3333333333333333,True,False,0
-fruity,ester group,C=CCCCC1CCCC(=O)O1,0.80983007,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCC#CC(=O)OCC,0.5390083,0.3333333333333333,True,True,0
-fruity,ester group,Cc1ccc(OC(=O)c2ccccc2)cc1,0.30677396,0.25,True,False,0
-fruity,ester group,COC(=O)c1ccco1,0.81338376,0.4444444444444444,True,True,0
-fruity,ester group,CCC(CC)C(=O)OCC=C(C)CCC=C(C)C,0.8920045,0.2222222222222222,True,False,0
-fruity,ester group,CC(C)CC(=O)OC1C2(C)CCC(C2)C1(C)C,0.73038137,0.23529411764705882,True,False,0
-fruity,ester group,CCOC(=O)CCCO,0.95248026,0.4444444444444444,True,False,0
-fruity,ester group,CC=CC(=O)OCCc1ccccc1,0.6723739,0.2857142857142857,True,True,0
-fruity,ester group,CCC(C)C(=O)OC(C)CO,0.9855511,0.36363636363636365,True,True,0
-fruity,ester group,COC(=O)C(C)=O,0.73252624,0.5714285714285714,True,True,0
-fruity,ester group,CCOC(=O)c1ccccc1NC(C)=O,0.6400461,0.26666666666666666,True,False,0
-fruity,ester group,CCCCCC=CC=CC(=O)OCCC,0.85687786,0.26666666666666666,True,True,0
-fruity,ester group,C=C(C)CCCC(C)CCOC=O,0.7562564,0.3076923076923077,True,False,0
-fruity,ester group,O=C1CCCCCCCCCCCCCCCO1,0.23963907,0.2222222222222222,True,False,0
-fruity,ester group,O=C(Cc1ccccc1)OCc1ccccc1,0.6010706,0.23529411764705882,True,True,0
-fruity,ester group,CCC=CCOC(=O)CCCCC,0.9915222,0.3076923076923077,True,False,0
-fruity,ester group,CC1C=CC(=O)O1,0.40818444,0.5714285714285714,True,True,0
-fruity,ester group,O=C1CCCCCCCCCCC(=O)OCCO1,0.37672436,0.4444444444444444,True,True,0
-fruity,ester group,CCOC(=O)c1ccccc1O,0.32050774,0.3333333333333333,True,False,0
-fruity,ester group,COc1ccc(COC=O)cc1,0.5248237,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCC1=CCC(=O)O1,0.7190489,0.3333333333333333,True,True,0
-fruity,ester group,CC=C(C)COC(=O)C(C)=CC,0.9214924,0.3333333333333333,True,True,0
-fruity,ester group,CC(=O)OC1=C(C(C)C)CCC(C)=C1,0.79500353,0.2857142857142857,True,True,0
-fruity,ester group,CC(=O)OCC(C)O,0.9142599,0.5,True,False,0
-fruity,ester group,CCCCCCCC(=O)OCCC,0.9676952,0.3076923076923077,True,False,0
-fruity,ester group,CCCCC(C)OC(=O)CCC,0.993753,0.3333333333333333,True,True,0
-fruity,ester group,C=C(OC(C)=O)c1ccccc1,0.59508485,0.3333333333333333,True,True,0
-fruity,ester group,C=C(C)COC(=O)C(C)C,0.9928901,0.4,True,False,0
-fruity,ester group,CC1CCC(C(C)C)OC(=O)C1,0.42121264,0.3333333333333333,True,False,0
-fruity,ester group,COC(=O)c1ccccc1N=CCC(C)CCC=C(C)C,0.22320957,0.19047619047619047,True,True,0
-fruity,ester group,CC(=O)OC1CC2CCC1(C)OC2(C)C,0.7773314,0.26666666666666666,True,True,0
-fruity,ester group,CCCCCC=CC(=O)OCCCCCC,0.8702113,0.25,True,True,0
-fruity,ester group,CCC(=O)OC1CCC(C(C)(C)C)CC1,0.8610906,0.26666666666666666,True,True,0
-fruity,ester group,CCC(C)OC(C)=O,0.99185,0.5,True,True,0
-fruity,ester group,CCCCC(=O)OCC(C)O,0.9637303,0.36363636363636365,True,False,0
-fruity,ester group,CC(=O)OCC(C)c1ccccc1,0.8924783,0.3076923076923077,True,False,0
-fruity,ester group,CC(=O)OC1(C(C)C)C=CC(C)CC1,0.7017353,0.2857142857142857,True,False,0
-fruity,ester group,CC=CC=CCOC(C)=O,0.9832939,0.4,True,False,0
-fruity,ester group,CCCCCC1C(=O)CCC1CC(=O)OC,0.52011895,0.25,True,False,0
-fruity,ester group,CC(=O)OC(C)C=CC1=C(C)CCCC1(C)C,0.7930437,0.23529411764705882,True,True,0
-fruity,ester group,CC(=O)CC(=O)OC(C)C,0.98892576,0.4,True,True,0
-fruity,ester group,CCCCC=COC(=O)C=CCCCCC,0.8502295,0.25,True,True,0
-fruity,ester group,CCCCCCCCCOC=O,0.8531005,0.3333333333333333,True,False,0
-fruity,ester group,CCCCCCCOC(=O)CC,0.9788013,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCCCCCOC(=O)CCCCCCC,0.46643138,0.2,True,False,0
-fruity,ester group,CC=C(C)C(=O)OC(CC)CCCCC,0.8863768,0.26666666666666666,True,True,0
-fruity,ester group,CCOC(=O)CC(=O)c1ccccc1,0.69383544,0.2857142857142857,True,False,0
-fruity,ester group,CC(=O)OCCCC(C)c1ccccc1,0.6916737,0.26666666666666666,True,True,0
-fruity,ester group,CCCCCCCCCCCC(=O)OC(C)C,0.7000006,0.23529411764705882,True,True,0
-fruity,ester group,CCCCC=COC(=O)CCC,0.99384683,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCCC(=O)OC1CC(C)CCC1C(C)C,0.4625466,0.2,True,True,0
-fruity,ester group,CCCCCCC(=O)OCC(C)C,0.98556834,0.3076923076923077,True,False,0
-fruity,ester group,CC=CCC(=O)OCCCC,0.99648726,0.36363636363636365,True,True,0
-fruity,ester group,CCC=C(C)C(=O)OCC,0.9921002,0.4,True,True,0
-fruity,ester group,CCCCCCCC=CC(=O)OC,0.8987683,0.3076923076923077,True,False,0
-fruity,ester group,CCCC=CCOC(=O)CC,0.99237716,0.36363636363636365,True,False,0
-fruity,ester group,CC(=O)OCC1C=CC(C(C)C)CC1,0.5521224,0.2857142857142857,True,True,0
-fruity,ester group,CCC(=O)OC1=C(C)CCC1=O,0.8996918,0.3333333333333333,True,True,0
-fruity,ester group,CC(=O)OCCCCCCSC(C)=O,0.71611875,0.2857142857142857,True,False,0
-fruity,ester group,CC(=O)OC(C)(C)C1CCC(C)CC1,0.776021,0.2857142857142857,True,True,0
-fruity,ester group,CC=CC(=O)OC1CC(C)CCC1C(C)C,0.7547205,0.25,True,True,0
-fruity,ester group,CCC(=O)OC1(C)CCCCC1(C)C,0.8860366,0.2857142857142857,True,True,0
-fruity,ester group,CCOC(=O)C(C)SC,0.9672222,0.4444444444444444,True,False,0
-fruity,ester group,CC(C)OC(=O)CC1=CCCCC1,0.9418314,0.3076923076923077,True,True,0
-fruity,ester group,CCCC(=O)OCC(C)c1ccccc1,0.8934281,0.26666666666666666,True,False,0
-fruity,ester group,CCCC=CCOC(=O)CCCC,0.990166,0.3076923076923077,True,False,0
-fruity,ester group,CCCCCCCCCCC(=O)OCCCC,0.7242629,0.23529411764705882,True,True,0
-fruity,ester group,CCOC(=O)CCC1(C)OCC(C)O1,0.97924256,0.2857142857142857,True,False,0
-fruity,ester group,CC12CCC(C1)C(C)(C)C2OC=O,0.2641101,0.3076923076923077,True,True,0
-fruity,ester group,CCCCCCCCC1CCCC(=O)O1,0.68537253,0.26666666666666666,True,False,0
-fruity,ester group,CCCCCCCCCCOC(=O)CC(C)C,0.83924466,0.23529411764705882,True,False,0
-fruity,ester group,COC(=O)C1OC1(C)C1CC2C=CC1C2,0.70601034,0.26666666666666666,True,False,0
-fruity,ester group,CCOC(=O)CC(C)CCC=C(C)C,0.9405894,0.2857142857142857,True,False,0
-fruity,ester group,CC(C)=CC(=O)C=C1COC1=O,0.42687845,0.3333333333333333,True,False,0
-fruity,ester group,CCOC(=O)C1C(C)=C(C)CCC1(C)C,0.81220645,0.26666666666666666,True,False,0
-fruity,ester group,C=C(C)CCOC(=O)C(C)CC,0.99259067,0.3333333333333333,True,True,0
-fruity,ester group,C=CCCCCCCCC(=O)OCC,0.89217544,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCCCCCCC(=O)OCCC,0.6007897,0.23529411764705882,True,False,0
-fruity,ester group,CC=C(C)C(=O)OCc1ccccc1,0.79603976,0.2857142857142857,True,True,0
-fruity,ester group,CCCOC(=O)CCC(=O)OCCC,0.96132034,0.5714285714285714,True,False,0
-fruity,ester group,CCC=CCC(C)OC(C)=O,0.94939935,0.36363636363636365,True,True,0
-fruity,ester group,CCCCCC(=O)OCC,0.99575645,0.4,True,False,0
-fruity,ester group,O=C1COc2ccccc2O1,0.23990795,0.36363636363636365,True,True,0
-fruity,ester group,COC(=O)CC(C)C,0.99688536,0.5,True,False,0
-fruity,ester group,CCCCCCCCCC(=O)OCC(C)C,0.8285945,0.25,True,False,0
-fruity,ester group,CCCCCCC1(C)CCC(=O)O1,0.6369015,0.3076923076923077,True,True,0
-fruity,ester group,CC(C)C(=O)OC(C)(C)CCc1ccccc1,0.8971034,0.23529411764705882,True,False,0
-fruity,ester group,CCCCCCCC(=O)OCC,0.9788537,0.3333333333333333,True,False,0
-fruity,ester group,CCC(=O)OC1CC2(C)CCC1C2(C)C,0.6579798,0.26666666666666666,True,True,0
-fruity,ester group,CC1CCC(C(C)C)C(OC=O)C1,0.433286,0.3076923076923077,True,True,0
-fruity,ester group,C=CCOC(=O)CCCC1CCCCC1,0.92922103,0.26666666666666666,True,True,0
-fruity,ester group,CC1CCC(=O)O1,0.45376384,0.5714285714285714,True,True,0
-fruity,ester group,CCCCOC(=O)c1ccco1,0.9593253,0.3333333333333333,True,False,0
-fruity,ester group,CCOC(=O)CCCCCCCCC(=O)OCC,0.8326836,0.4444444444444444,True,False,0
-fruity,ester group,CC1=CCC(C(C)(C)OC(=O)C=Cc2ccccc2)CC1,0.46940067,0.19047619047619047,True,False,0
-fruity,ester group,COC(=O)CO,0.52205694,0.6666666666666666,True,False,0
-fruity,ester group,CCCCCCC(OC(C)=O)C(=O)OCC,0.90137714,0.5,True,True,0
-fruity,ester group,CCCCC(=O)OCCC(C)C,0.9951192,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCC(CCCC(=O)OCC)OC=O,0.9128595,0.47058823529411764,True,False,0
-fruity,ester group,CCCCCCCOC(=O)CCC,0.9764391,0.3076923076923077,True,False,0
-fruity,ester group,CCCCOC(=O)Cc1ccccc1,0.9101337,0.2857142857142857,True,True,0
-fruity,ester group,CCC(=O)OC1CCCCCCCCCCC1,0.76383734,0.23529411764705882,True,True,0
-fruity,ester group,C=CC(C)(CCC=C(C)C)OC(C)=O,0.8821106,0.2857142857142857,True,True,0
-fruity,ester group,CC=CCCCOC(C)=O,0.9809295,0.4,True,False,0
-fruity,ester group,CCCCCCC(=O)OCCCCC,0.96779186,0.2857142857142857,True,False,0
-fruity,ester group,C=CC(=C)CCCC(C)(C)OC(C)=O,0.8387885,0.2857142857142857,True,False,0
-fruity,ester group,CC(C)C(=O)OC(C)c1ccccc1,0.95979077,0.2857142857142857,True,True,0
-fruity,ester group,CCCCC(=O)Oc1ccc(C)cc1,0.59526724,0.2857142857142857,True,False,0
-fruity,ester group,CCCC(=O)OC(C)CC,0.99743384,0.4,True,True,0
-fruity,ester group,CCCCCC=COC(=O)CC(C)C,0.98488426,0.2857142857142857,True,False,0
-fruity,ester group,O=C(OC1CCCCC1)c1ccccc1,0.7217322,0.26666666666666666,True,True,0
-fruity,ester group,CCCCCC(C)OC(C)=O,0.9698333,0.36363636363636365,True,True,0
-fruity,ester group,CCC=CCCOC(=O)C(C)CC,0.9905059,0.3076923076923077,True,True,0
-fruity,ester group,C=CC(CCCCC)OC(C)=O,0.9182783,0.3333333333333333,True,True,0
-fruity,ester group,CC(C)OC(=O)c1ccccc1N,0.6459616,0.3076923076923077,True,False,0
-fruity,ester group,C=CCOC(=O)COc1ccccc1,0.65966547,0.2857142857142857,True,False,0
-fruity,ester group,C=CC(C)(CCC1OC1(C)C)OC(C)=O,0.86862504,0.26666666666666666,True,False,0
-fruity,ester group,CCOC(=O)c1ccccc1CO,0.60672957,0.3076923076923077,True,False,0
-fruity,ester group,CC(=O)OCC(OC(C)=O)c1ccccc1,0.748424,0.5,True,True,0
-fruity,ester group,CC(C)=CCC=C(C)CCOC(=O)CC(C)C,0.85086215,0.23529411764705882,True,True,0
-fruity,ester group,C=CC(CCCCC)OC(=O)CCC,0.96070445,0.2857142857142857,True,True,0
-fruity,ester group,CCOC(=O)OC1CCCCC1C(C)(C)C,0.72086704,0.375,True,True,0
-fruity,ester group,CCCC(=O)OCCCCO,0.9628312,0.36363636363636365,True,True,0
-fruity,ester group,CC(=O)OCC1CCCO1,0.9646887,0.4,True,False,0
-fruity,ester group,CCCCCCCCOC=O,0.9143461,0.36363636363636365,True,False,0
-fruity,ester group,CCCCCCCCC(OC(C)=O)C(=O)OCC,0.7328448,0.4444444444444444,True,True,0
-fruity,ester group,CCCCCCCCCCCC(=O)OC(C)CCC,0.6238499,0.21052631578947367,True,True,0
-fruity,ester group,CC=CC(=O)OCC,0.9785809,0.5,True,True,0
-fruity,ester group,CCCCC(CC)OC(C)=O,0.9752533,0.36363636363636365,True,True,0
-fruity,ester group,CCCCCCCCCCOC(=O)C(C)C,0.8933552,0.25,True,True,0
-fruity,ester group,CCC(=O)OCC(C)(C)OC(C)C1CCCC(C)(C)C1,0.6268347,0.2,True,False,0
-fruity,ester group,CCOC(=O)OC1=C(C)OC(C)C1=O,0.90283847,0.42857142857142855,True,True,0
-fruity,ester group,COC(=O)C=Cc1ccccc1,0.79517317,0.3333333333333333,True,False,0
-fruity,ester group,CCCC(C)COC(=O)C(C)CCC,0.9614011,0.2857142857142857,True,False,0
-fruity,ester group,CCCC(=O)OC(C)c1ccccc1,0.9507238,0.2857142857142857,True,True,0
-fruity,ester group,CCCCCCCC=CC(=O)OCC(C)C,0.8670747,0.25,True,True,0
-fruity,ester group,CCCCCOC(=O)c1ccccc1O,0.3484182,0.26666666666666666,True,True,0
-fruity,ester group,O=COCc1ccccc1,0.8156827,0.4,True,True,0
-fruity,ester group,CCC=CCC=CCC1CCC(=O)O1,0.6538978,0.2857142857142857,True,True,0
-fruity,ester group,CC(=O)Oc1c(C)occc1=O,0.9024021,0.3333333333333333,True,True,0
-fruity,ester group,O=COCCc1ccccc1,0.5589991,0.36363636363636365,True,True,0
-fruity,ester group,CC(C)C(=O)OCCCc1ccccc1,0.9464701,0.26666666666666666,True,True,0
-fruity,ester group,CCC(=O)OCCOc1ccccc1,0.83181345,0.2857142857142857,True,True,0
-fruity,ester group,CC(C)CCOC(=O)c1ccco1,0.9712515,0.3076923076923077,True,False,0
-fruity,ester group,O=C1CCCCCCCCCCCCCCO1,0.28914195,0.23529411764705882,True,False,0
-fruity,ester group,CCCC(O)CCCC(=O)OCC,0.94888,0.3076923076923077,True,False,0
-fruity,ester group,CC=CC(=O)OC(CC)C(C)C,0.97600216,0.3333333333333333,True,True,0
-fruity,ester group,CCCCCCCCCCCC(=O)OCC(C)C,0.5533966,0.2222222222222222,True,False,0
-fruity,ester group,CCCCCC(=O)OCCC(S)CCC,0.8793596,0.26666666666666666,True,False,0
-fruity,ester group,CCOC(=O)C1C(C)CCCC1(C)C,0.91814774,0.2857142857142857,True,False,0
-fruity,ester group,CCCCC=CCC(=O)OCC,0.98441434,0.3333333333333333,True,False,0
-fruity,ester group,COC(=O)CCc1ccccc1,0.92012614,0.3333333333333333,True,False,0
-fruity,ester group,CC1(C)C2CCC1(C)C(OC=O)C2,0.33053172,0.3076923076923077,True,True,0
-fruity,ester group,C=CCOC(=O)CC(C)C,0.99781203,0.4,True,False,0
-fruity,ester group,CC(C)OC(=O)C(C)O,0.96261364,0.4444444444444444,True,False,0
-fruity,ester group,CCOC(=O)CC(O)(CC(=O)OCC)C(=O)OCC,0.8130942,0.631578947368421,True,False,0
-fruity,ester group,CCCCCCCCCOC(=O)C(C)C,0.9425237,0.26666666666666666,True,True,0
-fruity,ester group,CCOC(=O)C(=O)OCCC(C)CCC=C(C)C,0.79161865,0.4444444444444444,True,True,0
-fruity,ester group,CCCOC(=O)CCC(C)C,0.99326843,0.36363636363636365,True,False,0
-fruity,ester group,CCCCCC=CCCC(=O)OC,0.91442156,0.3076923076923077,True,False,0
-fruity,ester group,CC(=O)OC1CC2CC1C1CCCC21,0.5937686,0.2857142857142857,True,True,0
-fruity,ester group,CCCCCC(CC(=O)OCC)OC(C)=O,0.9667838,0.5,True,True,0
-fruity,ester group,CCCCCCCCCCCC(=O)OCC,0.6737465,0.25,True,False,0
-fruity,ester group,CCCCCCCOC(=O)CCCCCC,0.8900849,0.25,True,False,0
-fruity,ester group,CC(C)CCCOC(=O)CCC(C)C,0.95128554,0.2857142857142857,True,True,0
-fruity,ester group,O=C(OCCCc1ccccc1)c1ccccc1,0.41928953,0.2222222222222222,True,True,0
-fruity,ester group,COC(=O)c1ccccc1NC=C1CCC(C)=CC1C,0.25911906,0.2,True,True,0
-fruity,ester group,C=C(C)C1CC=C(COC(C)=O)CC1,0.7873686,0.2857142857142857,True,True,0
-fruity,ester group,CCCCCCCCOC(=O)c1ccccc1,0.4278313,0.23529411764705882,True,True,0
-fruity,ester group,CCOC(=O)CC(CC(=O)OCC)(OC(C)=O)C(=O)OCC,0.866453,0.7272727272727273,True,True,0
-fruity,ester group,CCCCCC(C)OC(=O)CC(C)C,0.9758251,0.2857142857142857,True,False,0
-fruity,ester group,CC(C)=CCCC(C)=CCOC(=O)Cc1ccccc1,0.4546752,0.2,True,True,0
-fruity,ester group,CCCC=CC(=O)OCC(C)C,0.9892624,0.3333333333333333,True,False,0
-fruity,ester group,CSCCCOC(C)=O,0.8442335,0.4444444444444444,True,False,0
-fruity,ester group,CCCCCCCCC(OC(C)=O)C(=O)OC,0.6742953,0.47058823529411764,True,True,0
-fruity,ester group,CCCCC=CCOC(C)=O,0.9765636,0.36363636363636365,True,False,0
-fruity,ester group,CCOC(=O)C(O)CC(C)C,0.96878314,0.36363636363636365,True,False,0
-fruity,ester group,CCCCCCCC(=O)OC(C)C,0.9816328,0.3076923076923077,True,True,0
-fruity,ester group,COC(=O)C1CC2(C(C)C)C=CC1(C)CC2,0.57093495,0.25,True,False,0
-fruity,ester group,CCOC(=O)CCCSC,0.94871145,0.4,True,False,0
-fruity,ester group,CC(=O)CCC(=O)OCCC(C)C,0.9804832,0.3076923076923077,True,False,0
-fruity,ester group,CCCC(=O)OCCc1ccccc1,0.931378,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCOC(=O)CCC,0.99065477,0.3333333333333333,True,False,0
-fruity,ester group,CC=CC(=O)OCCC,0.983517,0.4444444444444444,True,True,0
-fruity,ester group,CCCCCC=CCOC(=O)CCC,0.96703476,0.2857142857142857,True,False,0
-fruity,ester group,CCCCCCCCCCCCCC(=O)OCC(C)CC,0.26489925,0.19047619047619047,True,False,0
-fruity,ester group,C=CC(C)(CCC=C(C)C)OC(=O)CCC,0.9192594,0.25,True,False,0
-fruity,ester group,CCC(=O)OCC=Cc1ccccc1,0.9426918,0.2857142857142857,True,False,0
-fruity,ester group,CCC=CCCCC(=O)OC,0.96898156,0.36363636363636365,True,False,0
-fruity,ester group,CC(=O)OC1C2(C)CCC(C2)C1(C)C,0.6775278,0.2857142857142857,True,True,0
-fruity,ester group,CCCCC=CCOC(=O)CC(C)C,0.98399734,0.2857142857142857,True,False,0
-fruity,ester group,CCCCOCCOC(C)=O,0.97874033,0.36363636363636365,True,True,0
-fruity,ester group,CCCCCC1CCCC(=O)O1,0.83253205,0.3333333333333333,True,True,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",c1cnc2c(n1)CCCC2,0.87343556,0.2,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc(C)c(C)o1,0.79646075,0.125,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",SCc1cnccn1,0.74318206,0.25,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc2ccccc2nc1C,0.6956121,0.16666666666666666,True,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(C)c1cnccn1,0.8260857,0.2222222222222222,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cccn1C,0.67314434,0.1111111111111111,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ncc2c(n1)C(C)OC2C,0.5028753,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1nccnc1CC(C)C,0.31737635,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nccs1,0.8263812,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)Cc1ccc[nH]1,0.39286014,0.1111111111111111,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",C=C(C)c1cnccn1,0.74156874,0.2222222222222222,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1cnc(C)s1,0.76290905,0.125,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",c1cc[nH]c1,0.2726241,0.2,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cnc(C)c(C)n1,0.8304732,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCc1ccccn1,0.27362227,0.1,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc(C(C)C)oc1C,0.5308488,0.1,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ncc(CC(C)C)nc1C,0.5051387,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ncc(C[n+]2csc(CCO)c2C)c(N)n1,0.2409718,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCC(=O)OCCc1scnc1C,0.6281214,0.07142857142857142,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1csc(CC(C)C)n1,0.4965201,0.1,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1ccc[nH]1,0.7758246,0.125,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cncs1,0.8129163,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cnc(C)cn1,0.9096265,0.2,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC1CCc2nccnc21,0.76533693,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)[n+]1cc(C)nc(C)c1,0.7223675,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC(=O)OCCc1scnc1C,0.704072,0.07692307692307693,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cscn1,0.7977586,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1nccnc1C(C)C,0.57652223,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cccnc1C(C)C,0.2649538,0.08333333333333333,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",C=Cc1cnc(C)cn1,0.8023776,0.2222222222222222,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",c1ccc2nccnc2c1,0.8628883,0.2,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ccccn1,0.49462047,0.14285714285714285,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCc1sc(C)nc1C,0.5884027,0.09090909090909091,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCCc1nc(C)cs1,0.48328346,0.09090909090909091,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCOc1cncc(C)n1,0.5949003,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCCCc1nccnc1OC,0.35534722,0.14285714285714285,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",C=C(C)c1ccnc(C(C)=O)c1,0.22476523,0.08333333333333333,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC1CC(C)c2nccnc21,0.7627305,0.18181818181818182,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC(C)c1nccnc1OC,0.4104118,0.16666666666666666,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)Cc1cnccn1,0.89084804,0.2,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cncc(C)c1,0.48606786,0.125,False,False,0
-nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",S=c1nccc[nH]1,0.56731737,0.2857142857142857,False,False,0
-phenolic,phenol OH,COc1ccc(C2CCc3ccc(O)cc3O2)cc1O,0.2853411,0.2,False,False,0
-phenolic,phenol OH,C=CCc1cccc(OC)c1O,0.80063283,0.16666666666666666,False,False,0
-phenolic,phenol OH,COc1ccc(C=O)c(O)c1,0.5768102,0.18181818181818182,False,False,0
-phenolic,phenol OH,C=CCc1ccc(O)c(OC)c1,0.7503296,0.16666666666666666,False,False,0
-phenolic,phenol OH,COc1ccc(C=O)cc1O,0.59558815,0.18181818181818182,False,False,0
-phenolic,phenol OH,COc1cc(C=O)ccc1O,0.57707894,0.18181818181818182,False,False,0
-phenolic,phenol OH,COc1cccc(O)c1,0.9592742,0.2222222222222222,False,False,0
-phenolic,phenol OH,Cc1cccc(O)c1,0.9617386,0.25,False,False,0
-phenolic,phenol OH,COc1cc(CC=O)ccc1O,0.31087807,0.16666666666666666,False,False,0
-phenolic,phenol OH,CCOC(=O)c1ccc(O)cc1,0.42791003,0.16666666666666666,False,False,0
-phenolic,phenol OH,Oc1ccccc1O,0.9824095,0.5,False,False,0
-phenolic,phenol OH,CCOc1cc(C=O)ccc1O,0.38919428,0.16666666666666666,False,False,0
-phenolic,phenol OH,Cc1cc(C)c(O)cc1C,0.9260092,0.2,True,False,0
-phenolic,phenol OH,CCSc1ccccc1O,0.35074303,0.2,False,False,0
-phenolic,phenol OH,CCOC(=O)c1ccccc1O,0.2917965,0.16666666666666666,False,False,0
-phenolic,phenol OH,COC(=O)c1ccc(O)c(OC)c1,0.48801416,0.15384615384615385,False,False,0
-phenolic,phenol OH,Cc1cccc(C(C)(C)C)c1O,0.8209953,0.16666666666666666,True,False,0
-phenolic,phenol OH,OCCc1ccc(O)cc1,0.6772218,0.2,False,False,0
-phenolic,phenol OH,CC(=O)CCc1ccc(O)cc1,0.25680402,0.16666666666666666,False,False,0
-phenolic,phenol OH,Cc1ccc(C=O)c(O)c1,0.71332145,0.2,False,False,0
-phenolic,phenol OH,COc1cc(C)cc(O)c1,0.9299245,0.2,False,False,0
-phenolic,phenol OH,Oc1ccc2c(c1)OCO2,0.9030659,0.2,False,False,0
-phenolic,phenol OH,OCc1ccc(O)cc1,0.8338754,0.2222222222222222,False,False,0
-phenolic,phenol OH,C=CCc1ccc(O)cc1,0.8188848,0.2,False,False,0
-phenolic,phenol OH,CC=Cc1cc(OC)c(O)c(OC)c1,0.6451898,0.14285714285714285,False,False,0
-fishy,amine nitrogen,NCCCCN,0.9834009,0.3333333333333333,True,True,0
-fishy,amine nitrogen,C1CCNC1,0.9378222,0.2,True,True,0
-fishy,amine nitrogen,CC(C)CCN,0.929395,0.16666666666666666,True,True,0
-fishy,amine nitrogen,CCN,0.96276855,0.3333333333333333,True,False,0
-fishy,amine nitrogen,CC1CCC2=C1N=CCN2,0.32352847,0.1,True,False,0
-fishy,amine nitrogen,CCCN,0.96709263,0.25,True,False,0
-fishy,amine nitrogen,CCN(CC)CC,0.467218,0.14285714285714285,True,False,0
-fishy,amine nitrogen,CCCN(CCC)CCC,0.47103593,0.1,True,False,0
-fishy,amine nitrogen,CC1NC(C)SC(C)N1,0.3708395,0.2222222222222222,True,False,0
-fishy,amine nitrogen,CN(C)C,0.6366858,0.25,True,False,0
-fishy,amine nitrogen,NCCc1ccccc1,0.77497345,0.1111111111111111,True,True,0
-aldehydic,aldehyde group,CCCC=CCC=O,0.3490493,0.375,True,False,0
-aldehydic,aldehyde group,CCCCCCCCC(C)C=O,0.60023004,0.25,True,False,0
-aldehydic,aldehyde group,CCCCCC=O,0.48045436,0.42857142857142855,True,True,0
-aldehydic,aldehyde group,CC(C)C1=CC=C(C=O)CC1,0.27939397,0.2727272727272727,True,False,0
-aldehydic,aldehyde group,CC=CCCCCCCCC=O,0.6868462,0.25,True,False,0
-aldehydic,aldehyde group,CC1=CC(C=O)C(C(C)C)CC1,0.40051663,0.25,True,False,0
-aldehydic,aldehyde group,CC(C)CCCCCCC=O,0.70465523,0.2727272727272727,True,False,0
-aldehydic,aldehyde group,CCCC=C(C=O)Cc1ccccc1,0.24397309,0.21428571428571427,True,False,0
-aldehydic,aldehyde group,CCCCCCCC=CCCC=O,0.5683433,0.23076923076923078,True,False,0
-aldehydic,aldehyde group,Cc1ccc(C(C)C=O)cc1,0.24533115,0.2727272727272727,True,False,0
-aldehydic,aldehyde group,CC(C)Cc1ccc(CC(C)C=O)cc1,0.4603777,0.2,True,False,0
-aldehydic,aldehyde group,CCCC1C2C=CC(C2)C1C=O,0.4360566,0.25,True,False,0
-aldehydic,aldehyde group,CC(C)=CCCC1=CCCC(C=O)C1,0.5864313,0.21428571428571427,True,False,0
-aldehydic,aldehyde group,CC1=CCC(C)C(C=O)C1,0.4066715,0.3,True,False,0
-aldehydic,aldehyde group,CC(C)c1ccc(C(C)CC=O)cc1,0.34529004,0.21428571428571427,True,False,0
-aldehydic,aldehyde group,Cc1ccc(CCC=O)cc1,0.31306574,0.2727272727272727,True,True,0
-aldehydic,aldehyde group,CCCCCCCC1OC1C=O,0.34672144,0.25,True,False,0
-aldehydic,aldehyde group,CCCCC=CC=CC=O,0.4161101,0.3,True,False,0
-aldehydic,aldehyde group,CCC=CCCCCC=O,0.5679844,0.3,True,False,0
-aldehydic,aldehyde group,CC1=CC2CC(C=O)C1CC2C(C)C,0.29899195,0.21428571428571427,True,False,0
-aldehydic,aldehyde group,Cc1ccc(CC(C)C=O)cc1,0.4297738,0.25,True,False,0
-aldehydic,aldehyde group,C=C(C)C1CCC(C=O)CC1,0.4523614,0.2727272727272727,True,False,0
-aldehydic,aldehyde group,CC(C)CCCCCCCCCC=O,0.41966102,0.21428571428571427,True,False,0
-aldehydic,aldehyde group,CC(C)c1ccc(CC=O)cc1,0.33732614,0.25,True,True,0
-aldehydic,aldehyde group,CC(C=O)C1CCCCC1,0.531255,0.3,True,False,0
-aldehydic,aldehyde group,CCCCCCCCCC(C)C=O,0.49269354,0.23076923076923078,True,False,0
-aldehydic,aldehyde group,CCCC(C)C=O,0.2557799,0.42857142857142855,True,False,0
-aldehydic,aldehyde group,CC1=CC(C)C(C=O)CC1,0.4001894,0.3,True,False,0
-aldehydic,aldehyde group,CCC(C)=CCCC(C)=CC=O,0.31553984,0.25,True,False,0
-aldehydic,aldehyde group,CC(C)CCCCC=O,0.5718608,0.3333333333333333,True,True,0
-aldehydic,aldehyde group,CC(C=O)Cc1ccc(C(C)(C)C)cc1,0.33132574,0.2,True,False,0
-aldehydic,aldehyde group,CCCCC(C=O)CC,0.40140045,0.3333333333333333,True,False,0
-aldehydic,aldehyde group,CCCC(C)CC=O,0.3555541,0.375,True,False,0
-cheesy,carboxylic acid,CSC(C)CC(=O)O,0.80052364,0.375,True,False,0
-cheesy,carboxylic acid,CCCCC=CCC(=O)O,0.3957196,0.3,True,False,0
-cheesy,carboxylic acid,O=C(O)CCS,0.46921244,0.5,False,False,0
-cheesy,carboxylic acid,CCCCCC=CC(=O)O,0.3868736,0.3,True,False,0
-cheesy,carboxylic acid,CCCCCC(C)CCC(=O)O,0.362455,0.25,True,False,0
-cheesy,carboxylic acid,CCCC(=O)O,0.8912802,0.5,True,False,0
-cheesy,carboxylic acid,CSCCC(N)C(=O)O,0.27261484,0.3333333333333333,False,False,0
-cheesy,carboxylic acid,NCCCC(=O)O,0.2622892,0.42857142857142855,True,False,0
-cheesy,carboxylic acid,CCCC=CCC(=O)O,0.5446391,0.3333333333333333,True,False,0
-cheesy,carboxylic acid,CCSCCC(=O)O,0.79565316,0.375,True,False,0
-cheesy,carboxylic acid,C=CCC(C)C(=O)O,0.608303,0.375,False,False,0
-nutty ,whole aromatic ring that contains the nitrogen,c1cnc2c(n1)CCCC2,0.87343556,0.6,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1nc(C)c(C)o1,0.79646075,0.625,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,SCc1cnccn1,0.74318206,0.75,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1nc2ccccc2nc1C,0.6956121,0.8333333333333334,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(C)c1cnccn1,0.8260857,0.6666666666666666,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cccn1C,0.67314434,0.5555555555555556,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1ncc2c(n1)C(C)OC2C,0.5028753,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,COc1nccnc1CC(C)C,0.31737635,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1nccs1,0.8263812,0.8333333333333334,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)Cc1ccc[nH]1,0.39286014,0.5555555555555556,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,C=C(C)c1cnccn1,0.74156874,0.6666666666666666,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,COc1cnc(C)s1,0.76290905,0.625,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cnc(C)c(C)n1,0.8304732,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCCc1ccccn1,0.27362227,0.6,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1nc(C(C)C)oc1C,0.5308488,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1ncc(CC(C)C)nc1C,0.5051387,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1ncc(C[n+]2csc(CCO)c2C)c(N)n1,0.2409718,0.6111111111111112,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCC(=O)OCCc1scnc1C,0.6281214,0.35714285714285715,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1csc(CC(C)C)n1,0.4965201,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1ccc[nH]1,0.7758246,0.625,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1cncs1,0.8129163,0.8333333333333334,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cnc(C)cn1,0.9096265,0.6,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCC1CCc2nccnc21,0.76533693,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)[n+]1cc(C)nc(C)c1,0.7223675,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCC(=O)OCCc1scnc1C,0.704072,0.38461538461538464,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1cscn1,0.7977586,0.8333333333333334,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,COc1nccnc1C(C)C,0.57652223,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cccnc1C(C)C,0.2649538,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,C=Cc1cnc(C)cn1,0.8023776,0.6666666666666666,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,c1ccc2nccnc2c1,0.8628883,0.6,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1ccccn1,0.49462047,0.8571428571428571,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCCc1sc(C)nc1C,0.5884027,0.45454545454545453,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCCCc1nc(C)cs1,0.48328346,0.45454545454545453,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCOc1cncc(C)n1,0.5949003,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCCCCCc1nccnc1OC,0.35534722,0.42857142857142855,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,C=C(C)c1ccnc(C(C)=O)c1,0.22476523,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC1CC(C)c2nccnc21,0.7627305,0.5454545454545454,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CCC(C)c1nccnc1OC,0.4104118,0.5,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,CC(=O)Cc1cnccn1,0.89084804,0.6,True,False,0
-nutty ,whole aromatic ring that contains the nitrogen,Cc1cncc(C)c1,0.48606786,0.75,True,True,0
-nutty ,whole aromatic ring that contains the nitrogen,S=c1nccc[nH]1,0.56731737,0.8571428571428571,True,True,0
-phenolic ,phenol OH or its ring,COc1ccc(C2CCc3ccc(O)cc3O2)cc1O,0.2853411,0.7,True,False,0
-phenolic ,phenol OH or its ring,C=CCc1cccc(OC)c1O,0.80063283,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,COc1ccc(C=O)c(O)c1,0.5768102,0.6363636363636364,True,False,0
-phenolic ,phenol OH or its ring,C=CCc1ccc(O)c(OC)c1,0.7503296,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,COc1ccc(C=O)cc1O,0.59558815,0.6363636363636364,True,False,0
-phenolic ,phenol OH or its ring,COc1cc(C=O)ccc1O,0.57707894,0.6363636363636364,True,False,0
-phenolic ,phenol OH or its ring,COc1cccc(O)c1,0.9592742,0.7777777777777778,True,False,0
-phenolic ,phenol OH or its ring,Cc1cccc(O)c1,0.9617386,0.875,True,False,0
-phenolic ,phenol OH or its ring,COc1cc(CC=O)ccc1O,0.31087807,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,CCOC(=O)c1ccc(O)cc1,0.42791003,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,CCOc1cc(C=O)ccc1O,0.38919428,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,Cc1cc(C)c(O)cc1C,0.9260092,0.7,True,False,0
-phenolic ,phenol OH or its ring,CCSc1ccccc1O,0.35074303,0.7,True,False,0
-phenolic ,phenol OH or its ring,CCOC(=O)c1ccccc1O,0.2917965,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,COC(=O)c1ccc(O)c(OC)c1,0.48801416,0.5384615384615384,True,False,0
-phenolic ,phenol OH or its ring,Cc1cccc(C(C)(C)C)c1O,0.8209953,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,OCCc1ccc(O)cc1,0.6772218,0.7,True,True,0
-phenolic ,phenol OH or its ring,CC(=O)CCc1ccc(O)cc1,0.25680402,0.5833333333333334,True,False,0
-phenolic ,phenol OH or its ring,Cc1ccc(C=O)c(O)c1,0.71332145,0.7,True,False,0
-phenolic ,phenol OH or its ring,COc1cc(C)cc(O)c1,0.9299245,0.7,True,False,0
-phenolic ,phenol OH or its ring,Oc1ccc2c(c1)OCO2,0.9030659,0.7,True,False,0
-phenolic ,phenol OH or its ring,OCc1ccc(O)cc1,0.8338754,0.7777777777777778,True,True,0
-phenolic ,phenol OH or its ring,C=CCc1ccc(O)cc1,0.8188848,0.7,True,False,0
-phenolic ,phenol OH or its ring,CC=Cc1cc(OC)c(O)c(OC)c1,0.6451898,0.5,True,False,0
+sulfurous,sulfur atom,Cc1ccoc1CS,0.89190924,0.125,True,False,0
+sulfurous,sulfur atom,CSSCCC(C)C,0.92825377,0.25,True,False,0
+sulfurous,sulfur atom,COC(=O)CCCSC,0.890247,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CSC(C)CC(=O)O,0.8965829,0.125,True,False,0
+sulfurous,sulfur atom,SCc1cnccn1,0.66127425,0.125,True,True,0
+sulfurous,sulfur atom,CSSCc1ccc(C)o1,0.9240357,0.2,True,False,0
+sulfurous,sulfur atom,CC1NC(C)SC(C)S1,0.31258187,0.2222222222222222,False,False,0
+sulfurous,sulfur atom,CC1CCSCS1,0.84703076,0.2857142857142857,False,False,0
+sulfurous,sulfur atom,CC(=S)Oc1ccccc1C,0.8433969,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CC1=CCC(C(C)(C)S)CC1,0.42530954,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,SCc1ccco1,0.9325931,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CCCCSCC,0.92369926,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CSSCc1ccco1,0.93584,0.2222222222222222,True,False,0
+sulfurous,sulfur atom,CCc1ccc(C)s1,0.5453776,0.125,True,False,0
+sulfurous,sulfur atom,CCc1ccsc1CC,0.26136208,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,Cc1nccs1,0.37898532,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CCC(S)CC,0.9540374,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CS(C)=O,0.6807889,0.25,True,False,0
+sulfurous,sulfur atom,CCCCOC(=O)C=CSC,0.6073626,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CC1=NC(C)SC1,0.5572531,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CSSCc1ccccc1,0.9287696,0.2,True,False,0
+sulfurous,sulfur atom,CSCCCC(N)=O,0.7412374,0.125,True,False,0
+sulfurous,sulfur atom,CCCSC,0.929394,0.2,True,False,0
+sulfurous,sulfur atom,CC1(C)CSSSS1,0.9405142,0.5,True,True,0
+sulfurous,sulfur atom,COc1cnc(C)s1,0.27094796,0.125,True,False,0
+sulfurous,sulfur atom,CCC(C)C=C(C=O)CSC,0.41593778,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CCCCCCC(=O)CSC,0.4236765,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CC(C)C(C)S,0.9648053,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CC(C)(C)S,0.9702785,0.2,True,False,0
+sulfurous,sulfur atom,CC=CSC=CC,0.8452593,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,COc1ccccc1S,0.792911,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCC(=O)OCCC(S)CCC,0.478375,0.07692307692307693,True,False,0
+sulfurous,sulfur atom,CCC(S)SC(S)CC,0.9194343,0.3333333333333333,False,False,0
+sulfurous,sulfur atom,CCCCCc1cccs1,0.35433194,0.1,True,False,0
+sulfurous,sulfur atom,CCCSSSC,0.96682256,0.42857142857142855,True,False,0
+sulfurous,sulfur atom,CCCCCS,0.9424693,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,C1SSCSSS1,0.96643764,0.7142857142857143,False,False,0
+sulfurous,sulfur atom,CCCCC(=O)C(S)CCC,0.40945587,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,O=C(O)CCS,0.9326259,0.16666666666666666,True,True,0
+sulfurous,sulfur atom,CCCSSc1ccoc1C,0.90901333,0.18181818181818182,False,False,0
+sulfurous,sulfur atom,CSSC,0.9821608,0.5,True,False,0
+sulfurous,sulfur atom,C1CSCCS1,0.9509675,0.3333333333333333,True,False,0
+sulfurous,sulfur atom,CSCC(C=O)=Cc1ccccc1,0.25128123,0.07692307692307693,True,False,0
+sulfurous,sulfur atom,CCOC(=O)C(C)(C)S,0.8310762,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCOC(=O)CCSCc1ccco1,0.7795139,0.07142857142857142,True,False,0
+sulfurous,sulfur atom,CCCOC(=O)C(C)S,0.85455704,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCS(=O)OC,0.615374,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,O=Cc1ccsc1,0.3580531,0.14285714285714285,True,True,0
+sulfurous,sulfur atom,CC1OCCC12SC1CCOC1(C)S2,0.45684502,0.14285714285714285,False,False,0
+sulfurous,sulfur atom,Cc1ccccc1S,0.92267835,0.125,True,False,0
+sulfurous,sulfur atom,Cc1cncs1,0.42456424,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CC(C)CC(=O)SC(C)C,0.877117,0.1,True,False,0
+sulfurous,sulfur atom,C=CCSSCCC,0.925122,0.25,True,False,0
+sulfurous,sulfur atom,CCSCc1ccco1,0.89011073,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCSc1ccccc1O,0.80531865,0.1,True,False,0
+sulfurous,sulfur atom,CCCC(C)S,0.9598941,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CCCc1cccs1,0.42451885,0.125,True,False,0
+sulfurous,sulfur atom,CCCC(CCO)SC,0.75657517,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCC(=O)C(CC)Sc1ccoc1C,0.28794405,0.06666666666666667,True,False,0
+sulfurous,sulfur atom,CC1CSSS1,0.94769555,0.5,True,False,0
+sulfurous,sulfur atom,O=C1CCSC1,0.7883528,0.16666666666666666,True,True,0
+sulfurous,sulfur atom,CCSCC,0.9530279,0.2,True,False,0
+sulfurous,sulfur atom,CC1OCCC(C)(C)S1,0.639816,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,COC(=O)CCSCc1ccco1,0.76047635,0.07692307692307693,True,False,0
+sulfurous,sulfur atom,CCCSSSSC,0.96491677,0.5,True,False,0
+sulfurous,sulfur atom,CSCC(C)=O,0.9162623,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CCCSC(C)=O,0.9066659,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CCCC(=O)SC,0.8489005,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,Cc1cscn1,0.41301745,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CC(=O)OCCCCCCSC(C)=O,0.4634385,0.07142857142857142,True,False,0
+sulfurous,sulfur atom,CCC1NC(CC)SC(CC)S1,0.25665757,0.16666666666666666,False,False,0
+sulfurous,sulfur atom,CSCCC(N)C(=O)O,0.47120318,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCCC(CC=O)SC,0.44053614,0.1,True,False,0
+sulfurous,sulfur atom,CSCSSC,0.97731954,0.5,False,False,0
+sulfurous,sulfur atom,CCOC(=O)C(C)SC,0.8406408,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CSC(C)CC(C)=O,0.8677863,0.125,True,False,0
+sulfurous,sulfur atom,SCCCCCCCCCS,0.83030254,0.18181818181818182,True,False,0
+sulfurous,sulfur atom,CC(=O)Sc1cc(C)oc1C,0.77170753,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CCCCCC(S)CC=O,0.34673303,0.1,True,False,0
+sulfurous,sulfur atom,CSCCSC,0.96769756,0.3333333333333333,True,False,0
+sulfurous,sulfur atom,CCCCS,0.9572392,0.2,True,False,0
+sulfurous,sulfur atom,O=C(O)CC(S)C(=O)O,0.5608511,0.1111111111111111,True,True,0
+sulfurous,sulfur atom,C=CCSC(=O)CCC,0.8045846,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCC(C)(C)S,0.96240777,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CCCCCCCC(=S)OC,0.49753422,0.09090909090909091,True,False,0
+sulfurous,sulfur atom,CCCCC(=S)OC,0.8311962,0.125,True,False,0
+sulfurous,sulfur atom,CC(=O)C1CCSS1,0.8495493,0.25,False,False,0
+sulfurous,sulfur atom,CCCCCCCCCC(=S)OC,0.25990933,0.07692307692307693,True,False,0
+sulfurous,sulfur atom,CCCCCCCCCCCCS,0.38927448,0.07692307692307693,True,False,0
+sulfurous,sulfur atom,CC(=O)SC1CCOC1C,0.8751129,0.1,True,False,0
+sulfurous,sulfur atom,COC(=S)C(C)C,0.8854543,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CC(S)C(C)CO,0.9307573,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CCSCCO,0.8969771,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CC(S)c1ccccc1,0.9210802,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCC1OCCC(C)(C)S1,0.55698895,0.1,True,False,0
+sulfurous,sulfur atom,CC(O)CC(C)(C)S,0.91153693,0.125,True,False,0
+sulfurous,sulfur atom,CCC(C)(C=O)Sc1ccco1,0.41801518,0.08333333333333333,True,False,0
+sulfurous,sulfur atom,CCSCCC(=O)O,0.88099194,0.125,True,False,0
+sulfurous,sulfur atom,CCC1N=C(C)CS1,0.41162372,0.125,True,False,0
+sulfurous,sulfur atom,CCCCCC(=O)OCCC(S)CCC,0.2593656,0.06666666666666667,True,False,0
+sulfurous,sulfur atom,CC=CSSC,0.96180797,0.3333333333333333,True,False,0
+sulfurous,sulfur atom,SCCS,0.98140407,0.5,False,False,0
+sulfurous,sulfur atom,CC1SC(C)SC(C)S1,0.84844303,0.3333333333333333,False,True,0
+sulfurous,sulfur atom,C=CCSC,0.9328923,0.2,True,False,0
+sulfurous,sulfur atom,CCCCc1cccs1,0.4149368,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCCCSCCCC,0.89454067,0.1111111111111111,True,True,0
+sulfurous,sulfur atom,CSC,0.95257866,0.3333333333333333,True,False,0
+sulfurous,sulfur atom,CC(C)CCSSCCC(C)C,0.9203966,0.16666666666666666,True,False,0
+sulfurous,sulfur atom,CSCCCOC(C)=O,0.93676984,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CC(C)C1SSC(C(C)C)S1,0.7613548,0.2727272727272727,False,False,0
+sulfurous,sulfur atom,Cc1ccc(CS)cc1,0.8424428,0.1111111111111111,True,False,0
+sulfurous,sulfur atom,CCOC(=O)CCCSC,0.8747951,0.1,True,False,0
+sulfurous,sulfur atom,Cc1cc(SSCCC(C)C)c(C)o1,0.7089848,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,CC(C)(S)CC=O,0.8884621,0.14285714285714285,True,False,0
+sulfurous,sulfur atom,S=c1nccc[nH]1,0.38105378,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CSSCCC(C)C,0.7751295,0.25,True,False,0
+alliaceous,sulfur atom,CSSCc1ccc(C)o1,0.4078903,0.2,True,False,0
+alliaceous,sulfur atom,CC1CCSCS1,0.36957023,0.2857142857142857,False,False,0
+alliaceous,sulfur atom,SCc1ccco1,0.37607706,0.14285714285714285,True,True,0
+alliaceous,sulfur atom,CCCCSCC,0.75982916,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CSSCc1ccco1,0.57779604,0.2222222222222222,True,False,0
+alliaceous,sulfur atom,CCC(S)CC,0.5412009,0.16666666666666666,False,False,0
+alliaceous,sulfur atom,CS(C)=O,0.32954255,0.25,True,False,0
+alliaceous,sulfur atom,CSSCc1ccccc1,0.50498563,0.2,True,False,0
+alliaceous,sulfur atom,CCCSC,0.7240939,0.2,True,False,0
+alliaceous,sulfur atom,CC1(C)CSSSS1,0.3561029,0.5,False,True,0
+alliaceous,sulfur atom,CC(C)C(C)S,0.42728737,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,CC(C)(C)S,0.33593908,0.2,True,False,0
+alliaceous,sulfur atom,CC=CSC=CC,0.5632054,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CCC(S)SC(S)CC,0.5116878,0.3333333333333333,False,False,0
+alliaceous,sulfur atom,CCCSSSC,0.8847157,0.42857142857142855,True,False,0
+alliaceous,sulfur atom,CCCCCS,0.5429832,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,C1SSCSSS1,0.42339918,0.7142857142857143,False,True,0
+alliaceous,sulfur atom,CCCSSc1ccoc1C,0.31098825,0.18181818181818182,True,False,0
+alliaceous,sulfur atom,CSSC,0.833258,0.5,True,False,0
+alliaceous,sulfur atom,C1CSCCS1,0.49464294,0.3333333333333333,False,False,0
+alliaceous,sulfur atom,CCCS(=O)OC,0.3214774,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,C=CCSSCCC,0.89027375,0.25,True,False,0
+alliaceous,sulfur atom,CCSCc1ccco1,0.53681093,0.1111111111111111,True,False,0
+alliaceous,sulfur atom,CCCC(C)S,0.55367047,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,CCCC(CCO)SC,0.25537023,0.1111111111111111,True,False,0
+alliaceous,sulfur atom,CC1CSSS1,0.27944443,0.5,False,False,0
+alliaceous,sulfur atom,CCSCC,0.7825685,0.2,True,False,0
+alliaceous,sulfur atom,CCCSSSSC,0.87788224,0.5,True,False,0
+alliaceous,sulfur atom,CSCC(C)=O,0.37342936,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,CCCSC(C)=O,0.4354659,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CCCC(=O)SC,0.32745034,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CSCSSC,0.8648907,0.5,True,False,0
+alliaceous,sulfur atom,CSC(C)CC(C)=O,0.2703077,0.125,True,False,0
+alliaceous,sulfur atom,CSCCSC,0.7736662,0.3333333333333333,False,False,0
+alliaceous,sulfur atom,CCCCS,0.6008009,0.2,True,False,0
+alliaceous,sulfur atom,C=CCSC(=O)CCC,0.38057348,0.1111111111111111,True,False,0
+alliaceous,sulfur atom,CCCC(C)(C)S,0.37761799,0.14285714285714285,True,False,0
+alliaceous,sulfur atom,CCSCCO,0.47487924,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,CC(S)c1ccccc1,0.26712534,0.1111111111111111,True,False,0
+alliaceous,sulfur atom,CC=CSSC,0.794733,0.3333333333333333,True,False,0
+alliaceous,sulfur atom,SCCS,0.47758403,0.5,False,True,0
+alliaceous,sulfur atom,CC1SC(C)SC(C)S1,0.25268635,0.3333333333333333,False,False,0
+alliaceous,sulfur atom,C=CCSC,0.7577624,0.2,True,False,0
+alliaceous,sulfur atom,CCCCSCCCC,0.71981543,0.1111111111111111,True,False,0
+alliaceous,sulfur atom,CSC,0.66314846,0.3333333333333333,True,False,0
+alliaceous,sulfur atom,CC(C)CCSSCCC(C)C,0.71532714,0.16666666666666666,True,False,0
+alliaceous,sulfur atom,CSCCCOC(C)=O,0.27824107,0.1111111111111111,True,False,0
+fruity,ester group,CC(C)COC(=O)C(C)C,0.9947461,0.4,True,False,0
+fruity,ester group,CCOC(=O)C1C(C)=CC=CC1(C)C,0.9021906,0.2857142857142857,True,False,0
+fruity,ester group,CC(=O)OC1=C(C)OC(C)C1=O,0.8674528,0.3333333333333333,True,True,0
+fruity,ester group,O=C1CCCCCCCCCOCCCCCO1,0.34666723,0.2222222222222222,True,False,0
+fruity,ester group,CCCCCCCCOC(=O)C(C)CC,0.93382335,0.26666666666666666,True,True,0
+fruity,ester group,CCOC(=O)C1CCCCC1,0.9745948,0.36363636363636365,True,False,0
+fruity,ester group,C=C(C)CCCC(C)CCOC(=O)CC,0.87480617,0.26666666666666666,True,True,0
+fruity,ester group,CC(C)C1CCC2(CCC(=O)O2)CC1,0.28549108,0.2857142857142857,True,False,0
+fruity,ester group,CCC(=O)OCc1ccc(OC)cc1,0.9065051,0.2857142857142857,True,True,0
+fruity,ester group,COC(=O)CCCSC,0.7311211,0.4444444444444444,True,False,0
+fruity,ester group,CCCCOC(=O)CCC(C)=O,0.9792225,0.3333333333333333,True,False,0
+fruity,ester group,CC(=O)OC(C)C1CC=C(C)C1(C)C,0.6483038,0.2857142857142857,True,True,0
+fruity,ester group,CCC(C)OC=O,0.96676004,0.5714285714285714,True,True,0
+fruity,ester group,CCOC(=O)C(=Cc1ccccc1)C(C)=O,0.7986261,0.25,False,False,0
+fruity,ester group,O=CCC1CCOC1=O,0.30121636,0.4444444444444444,False,False,0
+fruity,ester group,CCOC(=O)c1ccccc1N,0.69458115,0.3333333333333333,True,False,0
+fruity,ester group,CCCCCCOC(=O)C(C)O,0.8693449,0.3333333333333333,True,True,0
+fruity,ester group,CCC=CCCOC(=O)CCCCCC,0.9538297,0.26666666666666666,True,False,0
+fruity,ester group,CCCCCCCCC(C(C)=O)C(=O)OCC,0.82004994,0.23529411764705882,True,False,0
+fruity,ester group,CCOC(=O)c1ccco1,0.87660825,0.4,True,True,0
+fruity,ester group,C=CCc1ccc(OC(=O)CC(C)C)c(OC)c1,0.48004016,0.2222222222222222,True,False,0
+fruity,ester group,C=CC(C)(C)OC(C)=O,0.9542967,0.4444444444444444,True,True,0
+fruity,ester group,CCCC=CCOC(=O)CCCCC,0.97708595,0.2857142857142857,True,False,0
+fruity,ester group,CCOC(=O)C1OC1c1ccc(C)cc1,0.9176585,0.26666666666666666,True,False,0
+fruity,ester group,C=C(C)C1CCC(C)(OC(C)=O)C1C,0.6606685,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCOC(=O)CC,0.99102235,0.4,True,True,0
+fruity,ester group,CCCCCCCC(=O)COC(C)=O,0.7471253,0.2857142857142857,True,False,0
+fruity,ester group,CCC=CCCC1CCC(=O)O1,0.7658845,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCC=CCOC(C)=O,0.93781173,0.3076923076923077,True,True,0
+fruity,ester group,CCCCCCCCC#CC(=O)OC,0.2616656,0.2857142857142857,True,True,0
+fruity,ester group,CC(C)C(=O)OC1CC2CC1C1C=CCC21,0.85850316,0.25,True,True,0
+fruity,ester group,CCCCCCCCCCCC(=O)OCCCC,0.5590597,0.2222222222222222,True,True,0
+fruity,ester group,CCC(=O)OC(C)c1ccccc1,0.95033336,0.3076923076923077,True,True,0
+fruity,ester group,CCCCC(=O)OCCC(C)CCC=C(C)C,0.8641181,0.23529411764705882,True,True,0
+fruity,ester group,C=CCc1ccc(OC(C)=O)c(OC)c1,0.27503043,0.26666666666666666,True,True,0
+fruity,ester group,CCCCCCOC(=O)c1ccccc1,0.60493815,0.26666666666666666,True,True,0
+fruity,ester group,CCCCCOC(=O)c1ccccc1N,0.6940465,0.26666666666666666,True,False,0
+fruity,ester group,CCOC(=O)C(C)(C)C,0.9843672,0.4444444444444444,True,False,0
+fruity,ester group,C=C1CCCC(C)(C)C1C(=O)OC,0.8475192,0.3076923076923077,True,False,0
+fruity,ester group,CCC(C)C(=O)OCCc1ccccc1,0.90424883,0.26666666666666666,True,True,0
+fruity,ester group,COC(=O)n1ccc2ccccc21,0.44139653,0.3076923076923077,True,False,0
+fruity,ester group,Cc1ccccc1OC(=O)C(C)C,0.85025525,0.3076923076923077,True,False,0
+fruity,ester group,CC(C)OC(=O)CCCCC(=O)OC(C)C,0.9032448,0.5,True,True,0
+fruity,ester group,CC=C(C)C(=O)OCCC(C)CCC=C(C)C,0.6953011,0.23529411764705882,True,True,0
+fruity,ester group,CCCCCOC(=O)C(C)C,0.9939857,0.36363636363636365,True,False,0
+fruity,ester group,CCCCCCCCCC(=O)OCCC(C)CCC=C(C)C,0.39106384,0.18181818181818182,True,True,0
+fruity,ester group,CC=CC(=O)OC(C)C1CCCCC1,0.90704316,0.2857142857142857,True,True,0
+fruity,ester group,CCCCCCOC(=O)C(C)CC,0.9852188,0.3076923076923077,True,True,0
+fruity,ester group,COC(=O)C1C(C)C=CCC1(C)C,0.8225263,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCC=CC(=O)OCCCC,0.94194746,0.2857142857142857,True,True,0
+fruity,ester group,CCC(=O)COC(C)=O,0.92532575,0.4444444444444444,True,False,0
+fruity,ester group,CCCCC(C)OC(C)=O,0.9723786,0.4,True,True,0
+fruity,ester group,CC(OC=O)C1CCCC(C)(C)C1,0.5775867,0.3076923076923077,True,True,0
+fruity,ester group,CC1(C)C2CCC1(C)C(OC(=O)c1ccccc1O)C2,0.25086182,0.2,True,False,0
+fruity,ester group,CCCCCCC(=O)OCC,0.98462313,0.36363636363636365,True,False,0
+fruity,ester group,CCCCOC(=O)C=CSC,0.79276836,0.36363636363636365,True,True,0
+fruity,ester group,CC(C)C(=O)OCc1ccco1,0.971458,0.3333333333333333,True,False,0
+fruity,ester group,O=C1C=CCCCCCCCCCCCCO1,0.25704312,0.23529411764705882,True,True,0
+fruity,ester group,CC(C)=CCCC(C)CCOC=O,0.64425445,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCCCCC(=O)OCc1ccccc1,0.73299736,0.2222222222222222,True,False,0
+fruity,ester group,CCCCCCCCCC(=O)OCC,0.8673787,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCC(C)OC(C)=O,0.9188114,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCCCC(O)C(=O)OC,0.49181026,0.2857142857142857,True,True,0
+fruity,ester group,CCCC(=O)OCC(C)C,0.9949019,0.4,True,False,0
+fruity,ester group,CC(=O)OC1CCC2CCCCC2C1,0.68377835,0.2857142857142857,True,True,0
+fruity,ester group,CC(=O)OC12CCCC(C)(CCC3C1CC3(C)C)C2,0.27695677,0.21052631578947367,True,False,0
+fruity,ester group,CC(=O)OCCC(C)CC(C)(C)C,0.83424973,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCCC(=O)OCCc1ccccc1,0.74940354,0.23529411764705882,True,False,0
+fruity,ester group,COC(=O)c1ccccc1NC=O,0.3665882,0.3076923076923077,True,False,0
+fruity,ester group,CC1CCCC(=O)O1,0.5031313,0.5,True,True,0
+fruity,ester group,CCCCCCCCOC(=O)CCCCC(=O)OCCCCCCCC,0.2507275,0.3076923076923077,True,False,0
+fruity,ester group,CC=C(C)C(=O)OCCC(C)CC,0.9410197,0.3076923076923077,True,True,0
+fruity,ester group,CCCCCCC(=O)OCc1ccccc1,0.90003306,0.25,True,False,0
+fruity,ester group,O=COC1CCCCC1,0.92579037,0.4444444444444444,True,True,0
+fruity,ester group,CCC(=O)OCCc1ccccc1,0.8919575,0.3076923076923077,True,True,0
+fruity,ester group,CCCCCCCCCCCCCCC(=O)OCC,0.25504553,0.21052631578947367,True,False,0
+fruity,ester group,CC(C)=CCOC(=O)c1ccccc1,0.6231818,0.2857142857142857,True,True,0
+fruity,ester group,CCCCC(CC)COC(=O)CCS,0.8640408,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCC1C(=O)CCC1C(=O)OC,0.6517584,0.25,True,False,0
+fruity,ester group,CCCCCCCCOC(=O)CCCCCCCC,0.5274001,0.21052631578947367,True,False,0
+fruity,ester group,CCOC(=O)C(CC)Cc1ccccc1,0.89328814,0.26666666666666666,True,False,0
+fruity,ester group,CCOC(=O)C1(c2ccccc2)OC1CC,0.9190835,0.25,True,False,0
+fruity,ester group,CCC(=O)OCCC1CCCCC1,0.952429,0.3076923076923077,True,True,0
+fruity,ester group,CC(C)=CCCC(C)CCOC(=O)C(C)O,0.46665385,0.25,True,True,0
+fruity,ester group,CCCCCC#CC(=O)OCCC(C)C,0.467071,0.26666666666666666,True,True,0
+fruity,ester group,C#CC1(OC(C)=O)CCCCC1,0.5500062,0.3333333333333333,True,True,0
+fruity,ester group,CC(=O)OCCCC1CCCCC1,0.7819564,0.3076923076923077,True,True,0
+fruity,ester group,CCC=CCC(=O)OC,0.9903149,0.4444444444444444,True,True,0
+fruity,ester group,C=CCCCCCCCCC(=O)OC,0.7367311,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCCCCCCCOC(C)=O,0.4871637,0.25,True,True,0
+fruity,ester group,CCCC(=O)OCCC(S)CCC,0.9323652,0.3076923076923077,True,True,0
+fruity,ester group,CCC=CCCOC(=O)Cc1ccccc1,0.6448452,0.25,True,True,0
+fruity,ester group,CCCC(=O)OC1=C(C)OC(C)C1=O,0.91949904,0.2857142857142857,True,True,0
+fruity,ester group,CCC(CC)C(=O)OC,0.9887644,0.4444444444444444,True,False,0
+fruity,ester group,CC(=O)OCCC1CCCCC1,0.92615694,0.3333333333333333,True,True,0
+fruity,ester group,CC1CCCCCCCCCCCCC(=O)O1,0.2799829,0.23529411764705882,True,False,0
+fruity,ester group,CCOC(=O)c1ccc(OC)cc1,0.46791166,0.3076923076923077,True,False,0
+fruity,ester group,CC(C)=CCCC(C)=CC(=O)OCCC(C)C,0.75274384,0.23529411764705882,True,True,0
+fruity,ester group,CC(=O)OC1C=C(C)CCC1C(C)C,0.8078469,0.2857142857142857,True,True,0
+fruity,ester group,CCC(=O)Oc1ccc(C)cc1,0.6183918,0.3333333333333333,True,True,0
+fruity,ester group,CC=CC(=O)OCC=C(C)CCC=C(C)C,0.8174181,0.25,True,False,0
+fruity,ester group,CCCCCCCCC(=O)OC,0.91660166,0.3333333333333333,True,False,0
+fruity,ester group,CCC1CCCC(=O)O1,0.5549,0.4444444444444444,True,True,0
+fruity,ester group,COC(=O)c1ccoc1,0.43789998,0.4444444444444444,True,True,0
+fruity,ester group,CCCOC(C)=O,0.9854248,0.5714285714285714,True,True,0
+fruity,ester group,CC=CC(=O)OCCCCC,0.97490036,0.36363636363636365,True,True,0
+fruity,ester group,CC(C)=CCOC(=O)C(C)C,0.9916441,0.36363636363636365,True,True,0
+fruity,ester group,CCCCCOC(=O)CCCC,0.98690075,0.3333333333333333,True,True,0
+fruity,ester group,CCCOC(=O)CC(C)C,0.9952596,0.4,True,False,0
+fruity,ester group,COC(=O)CC1CCCCC1,0.9289526,0.36363636363636365,True,False,0
+fruity,ester group,CCCCC(=O)OCCC1CCCCC1,0.93759835,0.26666666666666666,True,False,0
+fruity,ester group,CC=C(C)C(=O)OC1CC(C)CCC1C(C)C,0.6658845,0.23529411764705882,True,True,0
+fruity,ester group,CC(C)COC=O,0.96127397,0.5714285714285714,True,False,0
+fruity,ester group,CCCCC(=O)OCC=C(C)CCC=C(C)C,0.8916872,0.23529411764705882,True,False,0
+fruity,ester group,CCCCC=COC(=O)CCCCCCCCC,0.8117718,0.2222222222222222,True,True,0
+fruity,ester group,CCCOC(=O)C(C)(C)C,0.9790092,0.4,True,False,0
+fruity,ester group,CCOC(=O)C(C)(C)S,0.86435074,0.4444444444444444,True,False,0
+fruity,ester group,CCOC(=O)CCSCc1ccco1,0.24964972,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCCC(=O)OC(C)CCC,0.9334851,0.26666666666666666,True,True,0
+fruity,ester group,CCC(C)COC=O,0.9631115,0.5,True,False,0
+fruity,ester group,CC=CC(=O)OCCCCCCCC,0.8692328,0.2857142857142857,True,True,0
+fruity,ester group,CCCCCCC(=O)OC(C)CCC,0.96455604,0.2857142857142857,True,True,0
+fruity,ester group,CCCC(=O)OC(C)(C)Cc1ccccc1,0.7696348,0.25,True,False,0
+fruity,ester group,O=COCc1ccco1,0.54129744,0.4444444444444444,True,False,0
+fruity,ester group,CCCCC(=O)Oc1ccccc1,0.6250082,0.3076923076923077,True,False,0
+fruity,ester group,CCCOC(=O)C(C)S,0.7746645,0.4444444444444444,True,False,0
+fruity,ester group,CCCCCC=CC=CC(=O)OC,0.884794,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCCOC(=O)CCCC,0.9789448,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCCCCOC(=O)CCC(C)C,0.8841633,0.25,True,False,0
+fruity,ester group,CCC(=O)OC(C)C,0.99416935,0.5,True,True,0
+fruity,ester group,CC(C)CCOC=O,0.95931935,0.5,True,False,0
+fruity,ester group,C=CCC(C=CCCC)OC(C)=O,0.87343377,0.3076923076923077,True,True,0
+fruity,ester group,CC(C)CCOC(=O)C(C)O,0.92147833,0.36363636363636365,True,True,0
+fruity,ester group,CC=C(C)C(=O)OCCC(C)C,0.96609795,0.3333333333333333,True,True,0
+fruity,ester group,C=CCOC(=O)c1ccccc1O,0.28175834,0.3076923076923077,True,False,0
+fruity,ester group,CCC(=O)OC1C=C(C)C2CC(=C(C)C)CC2C(C)C1,0.36947027,0.2,True,False,0
+fruity,ester group,CCCC(C)=CCOC(C)=O,0.9792923,0.36363636363636365,True,True,0
+fruity,ester group,CCC=CCCOC(=O)OC,0.9466492,0.5454545454545454,True,True,0
+fruity,ester group,C=CC(C)(CCC=C(C)C)OC(=O)Cc1ccccc1,0.55851847,0.2,True,False,0
+fruity,ester group,COC(=O)OC1CCC=CCCC1,0.8228096,0.46153846153846156,True,True,0
+fruity,ester group,CCCC(=O)OCC1CCCO1,0.970759,0.3333333333333333,True,False,0
+fruity,ester group,C=CCCCC1CCCC(=O)O1,0.69504994,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCC#CC(=O)OCC,0.61978215,0.3333333333333333,True,True,0
+fruity,ester group,Cc1ccc(OC(=O)c2ccccc2)cc1,0.30577168,0.25,True,False,0
+fruity,ester group,COC(=O)c1ccco1,0.6253593,0.4444444444444444,True,True,0
+fruity,ester group,CCC(CC)C(=O)OCC=C(C)CCC=C(C)C,0.8754678,0.2222222222222222,True,False,0
+fruity,ester group,CC(C)CC(=O)OC1C2(C)CCC(C2)C1(C)C,0.7170285,0.23529411764705882,True,False,0
+fruity,ester group,CCOC(=O)CCCO,0.95700943,0.4444444444444444,True,False,0
+fruity,ester group,CC=CC(=O)OCCc1ccccc1,0.7035103,0.2857142857142857,True,True,0
+fruity,ester group,CCC(C)C(=O)OC(C)CO,0.9300543,0.36363636363636365,True,True,0
+fruity,ester group,COC(=O)C(C)=O,0.6779116,0.5714285714285714,True,True,0
+fruity,ester group,CCOC(=O)c1ccccc1NC(C)=O,0.60287786,0.26666666666666666,True,False,0
+fruity,ester group,CCCCCC=CC=CC(=O)OCCC,0.8857802,0.26666666666666666,True,True,0
+fruity,ester group,C=C(C)CCCC(C)CCOC=O,0.68164057,0.3076923076923077,True,False,0
+fruity,ester group,O=C(Cc1ccccc1)OCc1ccccc1,0.54169595,0.23529411764705882,True,True,0
+fruity,ester group,CCC=CCOC(=O)CCCCC,0.98605436,0.3076923076923077,True,False,0
+fruity,ester group,CC1C=CC(=O)O1,0.24007607,0.5714285714285714,True,True,0
+fruity,ester group,O=C1CCCCCCCCCCC(=O)OCCO1,0.3071491,0.4444444444444444,True,True,0
+fruity,ester group,CCOC(=O)c1ccccc1O,0.37968457,0.3333333333333333,True,False,0
+fruity,ester group,COc1ccc(COC=O)cc1,0.41005075,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCC1=CCC(=O)O1,0.6582055,0.3333333333333333,False,True,0
+fruity,ester group,CC=C(C)COC(=O)C(C)=CC,0.93675715,0.3333333333333333,True,True,0
+fruity,ester group,CC(=O)OC1=C(C(C)C)CCC(C)=C1,0.80667263,0.2857142857142857,True,True,0
+fruity,ester group,CC(=O)OCC(C)O,0.908707,0.5,True,False,0
+fruity,ester group,CCCCCCCC(=O)OCCC,0.9631904,0.3076923076923077,True,False,0
+fruity,ester group,CCCCC(C)OC(=O)CCC,0.9854659,0.3333333333333333,True,True,0
+fruity,ester group,C=C(OC(C)=O)c1ccccc1,0.78030175,0.3333333333333333,True,True,0
+fruity,ester group,C=C(C)COC(=O)C(C)C,0.99116486,0.4,True,False,0
+fruity,ester group,CC1CCC(C(C)C)OC(=O)C1,0.50196004,0.3333333333333333,True,False,0
+fruity,ester group,CC(=O)OC1CC2CCC1(C)OC2(C)C,0.59021235,0.26666666666666666,True,True,0
+fruity,ester group,CCCCCC=CC(=O)OCCCCCC,0.8606756,0.25,True,True,0
+fruity,ester group,CCC(=O)OC1CCC(C(C)(C)C)CC1,0.83484256,0.26666666666666666,True,True,0
+fruity,ester group,CCC(C)OC(C)=O,0.9870384,0.5,True,True,0
+fruity,ester group,CCCCC(=O)OCC(C)O,0.94800144,0.36363636363636365,True,False,0
+fruity,ester group,CC(=O)OCC(C)c1ccccc1,0.7914661,0.3076923076923077,True,False,0
+fruity,ester group,CC(=O)OC1(C(C)C)C=CC(C)CC1,0.7088349,0.2857142857142857,True,False,0
+fruity,ester group,CC=CC=CCOC(C)=O,0.97656584,0.4,True,False,0
+fruity,ester group,CCCCCC1C(=O)CCC1CC(=O)OC,0.6346755,0.25,True,False,0
+fruity,ester group,CC(=O)OC(C)C=CC1=C(C)CCCC1(C)C,0.81655836,0.23529411764705882,True,True,0
+fruity,ester group,CC(=O)CC(=O)OC(C)C,0.9849895,0.4,True,True,0
+fruity,ester group,CCCCC=COC(=O)C=CCCCCC,0.88354355,0.25,True,True,0
+fruity,ester group,CCCCCCCCCOC=O,0.7636594,0.3333333333333333,True,False,0
+fruity,ester group,CCCCCCCOC(=O)CC,0.9712832,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCCCCCOC(=O)CCCCCCC,0.44009307,0.2,True,False,0
+fruity,ester group,CC=C(C)C(=O)OC(CC)CCCCC,0.8588813,0.26666666666666666,True,True,0
+fruity,ester group,CCOC(=O)CC(=O)c1ccccc1,0.6889019,0.2857142857142857,True,False,0
+fruity,ester group,CC(=O)OCCCC(C)c1ccccc1,0.49343255,0.26666666666666666,True,True,0
+fruity,ester group,CCCCCCCCCCCC(=O)OC(C)C,0.6240352,0.23529411764705882,True,True,0
+fruity,ester group,CCCCC=COC(=O)CCC,0.9903233,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCCC(=O)OC1CC(C)CCC1C(C)C,0.6093119,0.2,True,True,0
+fruity,ester group,CCCCCCC(=O)OCC(C)C,0.98012906,0.3076923076923077,True,False,0
+fruity,ester group,CC=CCC(=O)OCCCC,0.99344593,0.36363636363636365,True,True,0
+fruity,ester group,CCC=C(C)C(=O)OCC,0.9860372,0.4,True,True,0
+fruity,ester group,CCCCCCCC=CC(=O)OC,0.87449956,0.3076923076923077,True,False,0
+fruity,ester group,CCCC=CCOC(=O)CC,0.9900855,0.36363636363636365,True,False,0
+fruity,ester group,CC(=O)OCC1C=CC(C(C)C)CC1,0.6197658,0.2857142857142857,True,True,0
+fruity,ester group,CCC(=O)OC1=C(C)CCC1=O,0.8920748,0.3333333333333333,True,True,0
+fruity,ester group,CC(=O)OCCCCCCSC(C)=O,0.6322475,0.2857142857142857,True,False,0
+fruity,ester group,CC(=O)OC(C)(C)C1CCC(C)CC1,0.6896006,0.2857142857142857,True,True,0
+fruity,ester group,CC=CC(=O)OC1CC(C)CCC1C(C)C,0.77784306,0.25,True,True,0
+fruity,ester group,CCC(=O)OC1(C)CCCCC1(C)C,0.86561674,0.2857142857142857,True,True,0
+fruity,ester group,CCOC(=O)C(C)SC,0.93946576,0.4444444444444444,True,False,0
+fruity,ester group,CC(C)OC(=O)CC1=CCCCC1,0.9448972,0.3076923076923077,True,True,0
+fruity,ester group,CCCC(=O)OCC(C)c1ccccc1,0.87106323,0.26666666666666666,True,False,0
+fruity,ester group,CCCC=CCOC(=O)CCCC,0.98768413,0.3076923076923077,True,False,0
+fruity,ester group,CCCCCCCCCCC(=O)OCCCC,0.7167768,0.23529411764705882,True,True,0
+fruity,ester group,CCOC(=O)CCC1(C)OCC(C)O1,0.88403565,0.2857142857142857,True,False,0
+fruity,ester group,CC12CCC(C1)C(C)(C)C2OC=O,0.34490404,0.3076923076923077,True,True,0
+fruity,ester group,CCCCCCCCC1CCCC(=O)O1,0.60950744,0.26666666666666666,True,False,0
+fruity,ester group,CCCCCCCCCCOC(=O)CC(C)C,0.8061001,0.23529411764705882,True,False,0
+fruity,ester group,COC(=O)C1OC1(C)C1CC2C=CC1C2,0.8133605,0.26666666666666666,True,False,0
+fruity,ester group,CCOC(=O)CC(C)CCC=C(C)C,0.898374,0.2857142857142857,True,False,0
+fruity,ester group,CC(C)=CC(=O)C=C1COC1=O,0.35060945,0.3333333333333333,False,False,0
+fruity,ester group,CCOC(=O)C1C(C)=C(C)CCC1(C)C,0.8663773,0.26666666666666666,True,False,0
+fruity,ester group,C=C(C)CCOC(=O)C(C)CC,0.9862281,0.3333333333333333,True,True,0
+fruity,ester group,C=CCCCCCCCC(=O)OCC,0.86647207,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCCCCCCC(=O)OCCC,0.56916,0.23529411764705882,True,False,0
+fruity,ester group,CC=C(C)C(=O)OCc1ccccc1,0.85995275,0.2857142857142857,True,True,0
+fruity,ester group,CCCOC(=O)CCC(=O)OCCC,0.96769696,0.5714285714285714,True,False,0
+fruity,ester group,CCC=CCC(C)OC(C)=O,0.952438,0.36363636363636365,True,True,0
+fruity,ester group,CCCCCC(=O)OCC,0.99277276,0.4,True,False,0
+fruity,ester group,COC(=O)CC(C)C,0.9926934,0.5,True,False,0
+fruity,ester group,CCCCCCCCCC(=O)OCC(C)C,0.8204628,0.25,True,False,0
+fruity,ester group,CCCCCCC1(C)CCC(=O)O1,0.6653337,0.3076923076923077,True,True,0
+fruity,ester group,CC(C)C(=O)OC(C)(C)CCc1ccccc1,0.8788197,0.23529411764705882,True,False,0
+fruity,ester group,CCCCCCCC(=O)OCC,0.96940315,0.3333333333333333,True,False,0
+fruity,ester group,CCC(=O)OC1CC2(C)CCC1C2(C)C,0.7821069,0.26666666666666666,True,True,0
+fruity,ester group,CC1CCC(C(C)C)C(OC=O)C1,0.53367877,0.3076923076923077,True,True,0
+fruity,ester group,C=CCOC(=O)CCCC1CCCCC1,0.919353,0.26666666666666666,True,True,0
+fruity,ester group,CC1CCC(=O)O1,0.38309848,0.5714285714285714,True,True,0
+fruity,ester group,CCCCOC(=O)c1ccco1,0.92402893,0.3333333333333333,True,False,0
+fruity,ester group,CCOC(=O)CCCCCCCCC(=O)OCC,0.8303604,0.4444444444444444,True,False,0
+fruity,ester group,CC1=CCC(C(C)(C)OC(=O)C=Cc2ccccc2)CC1,0.4199921,0.19047619047619047,True,False,0
+fruity,ester group,COC(=O)CO,0.53494215,0.6666666666666666,True,False,0
+fruity,ester group,CCCCCCC(OC(C)=O)C(=O)OCC,0.86063117,0.5,True,True,0
+fruity,ester group,CCCCC(=O)OCCC(C)C,0.9920839,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCC(CCCC(=O)OCC)OC=O,0.83892775,0.47058823529411764,True,False,0
+fruity,ester group,CCCCCCCOC(=O)CCC,0.9692491,0.3076923076923077,True,False,0
+fruity,ester group,CCCCOC(=O)Cc1ccccc1,0.78583443,0.2857142857142857,True,True,0
+fruity,ester group,CCC(=O)OC1CCCCCCCCCCC1,0.77267545,0.23529411764705882,True,True,0
+fruity,ester group,C=CC(C)(CCC=C(C)C)OC(C)=O,0.85037196,0.2857142857142857,True,True,0
+fruity,ester group,CC=CCCCOC(C)=O,0.9747693,0.4,True,False,0
+fruity,ester group,CCCCCCC(=O)OCCCCC,0.9549686,0.2857142857142857,True,False,0
+fruity,ester group,C=CC(=C)CCCC(C)(C)OC(C)=O,0.77844924,0.2857142857142857,True,False,0
+fruity,ester group,CC(C)C(=O)OC(C)c1ccccc1,0.95488626,0.2857142857142857,True,True,0
+fruity,ester group,CCCCC(=O)Oc1ccc(C)cc1,0.5220806,0.2857142857142857,True,False,0
+fruity,ester group,CCCC(=O)OC(C)CC,0.99369687,0.4,True,True,0
+fruity,ester group,CCCCCC=COC(=O)CC(C)C,0.981361,0.2857142857142857,True,False,0
+fruity,ester group,O=C(OC1CCCCC1)c1ccccc1,0.71839714,0.26666666666666666,True,True,0
+fruity,ester group,CCCCCC(C)OC(C)=O,0.9575114,0.36363636363636365,True,True,0
+fruity,ester group,CCC=CCCOC(=O)C(C)CC,0.98716193,0.3076923076923077,True,True,0
+fruity,ester group,C=CC(CCCCC)OC(C)=O,0.9222961,0.3333333333333333,True,True,0
+fruity,ester group,CC(C)OC(=O)c1ccccc1N,0.77829117,0.3076923076923077,True,False,0
+fruity,ester group,C=CCOC(=O)COc1ccccc1,0.632734,0.2857142857142857,True,False,0
+fruity,ester group,C=CC(C)(CCC1OC1(C)C)OC(C)=O,0.8179392,0.26666666666666666,True,False,0
+fruity,ester group,CCOC(=O)c1ccccc1CO,0.5566679,0.3076923076923077,True,False,0
+fruity,ester group,CC(=O)OCC(OC(C)=O)c1ccccc1,0.75108993,0.5,True,True,0
+fruity,ester group,CC(C)=CCC=C(C)CCOC(=O)CC(C)C,0.87066424,0.23529411764705882,True,True,0
+fruity,ester group,C=CC(CCCCC)OC(=O)CCC,0.9447515,0.2857142857142857,True,True,0
+fruity,ester group,CCOC(=O)OC1CCCCC1C(C)(C)C,0.76873124,0.375,True,True,0
+fruity,ester group,CCCC(=O)OCCCCO,0.96413165,0.36363636363636365,True,True,0
+fruity,ester group,CC(=O)OCC1CCCO1,0.9264351,0.4,True,False,0
+fruity,ester group,CCCCCCCCOC=O,0.8551919,0.36363636363636365,True,False,0
+fruity,ester group,CCCCCCCCC(OC(C)=O)C(=O)OCC,0.6624839,0.4444444444444444,True,True,0
+fruity,ester group,CCCCCCCCCCCC(=O)OC(C)CCC,0.50884664,0.21052631578947367,True,True,0
+fruity,ester group,CC=CC(=O)OCC,0.97306484,0.5,True,True,0
+fruity,ester group,CCCCC(CC)OC(C)=O,0.9601851,0.36363636363636365,True,True,0
+fruity,ester group,CCCCCCCCCCOC(=O)C(C)C,0.85058486,0.25,True,True,0
+fruity,ester group,CCC(=O)OCC(C)(C)OC(C)C1CCCC(C)(C)C1,0.40872324,0.2,True,False,0
+fruity,ester group,CCOC(=O)OC1=C(C)OC(C)C1=O,0.8166488,0.42857142857142855,True,True,0
+fruity,ester group,COC(=O)C=Cc1ccccc1,0.67834616,0.3333333333333333,True,False,0
+fruity,ester group,CCCC(C)COC(=O)C(C)CCC,0.96374786,0.2857142857142857,True,False,0
+fruity,ester group,CCCC(=O)OC(C)c1ccccc1,0.94193614,0.2857142857142857,True,True,0
+fruity,ester group,CCCCCCCC=CC(=O)OCC(C)C,0.8675993,0.25,True,True,0
+fruity,ester group,CCCCCOC(=O)c1ccccc1O,0.33771625,0.26666666666666666,True,True,0
+fruity,ester group,O=COCc1ccccc1,0.7084508,0.4,True,True,0
+fruity,ester group,CCC=CCC=CCC1CCC(=O)O1,0.6647966,0.2857142857142857,True,True,0
+fruity,ester group,CC(=O)Oc1c(C)occc1=O,0.89082485,0.3333333333333333,True,True,0
+fruity,ester group,O=COCCc1ccccc1,0.5097541,0.36363636363636365,True,True,0
+fruity,ester group,CC(C)C(=O)OCCCc1ccccc1,0.9040915,0.26666666666666666,True,True,0
+fruity,ester group,CCC(=O)OCCOc1ccccc1,0.7814928,0.2857142857142857,True,True,0
+fruity,ester group,CC(C)CCOC(=O)c1ccco1,0.9218132,0.3076923076923077,True,False,0
+fruity,ester group,CCCC(O)CCCC(=O)OCC,0.92534024,0.3076923076923077,True,False,0
+fruity,ester group,CC=CC(=O)OC(CC)C(C)C,0.9605334,0.3333333333333333,True,True,0
+fruity,ester group,CCCCCCCCCCCC(=O)OCC(C)C,0.53357136,0.2222222222222222,True,False,0
+fruity,ester group,CCCCCC(=O)OCCC(S)CCC,0.90239364,0.26666666666666666,True,False,0
+fruity,ester group,CCOC(=O)C1C(C)CCCC1(C)C,0.91550833,0.2857142857142857,True,False,0
+fruity,ester group,CCCCC=CCC(=O)OCC,0.9801468,0.3333333333333333,True,False,0
+fruity,ester group,COC(=O)CCc1ccccc1,0.89020896,0.3333333333333333,True,False,0
+fruity,ester group,CC1(C)C2CCC1(C)C(OC=O)C2,0.34505484,0.3076923076923077,True,True,0
+fruity,ester group,C=CCOC(=O)CC(C)C,0.99515283,0.4,True,False,0
+fruity,ester group,CC(C)OC(=O)C(C)O,0.94136214,0.4444444444444444,True,False,0
+fruity,ester group,CCOC(=O)CC(O)(CC(=O)OCC)C(=O)OCC,0.7847071,0.631578947368421,True,False,0
+fruity,ester group,CCCCCCCCCOC(=O)C(C)C,0.91333765,0.26666666666666666,True,True,0
+fruity,ester group,CCOC(=O)C(=O)OCCC(C)CCC=C(C)C,0.5973417,0.4444444444444444,True,True,0
+fruity,ester group,CCCOC(=O)CCC(C)C,0.9911117,0.36363636363636365,True,False,0
+fruity,ester group,CCCCCC=CCCC(=O)OC,0.92867345,0.3076923076923077,True,False,0
+fruity,ester group,CC(=O)OC1CC2CC1C1CCCC21,0.63571167,0.2857142857142857,True,True,0
+fruity,ester group,CCCCCC(CC(=O)OCC)OC(C)=O,0.9610889,0.5,True,True,0
+fruity,ester group,CCCCCCCCCCCC(=O)OCC,0.6154192,0.25,True,False,0
+fruity,ester group,CCCCCCCOC(=O)CCCCCC,0.87330425,0.25,True,False,0
+fruity,ester group,CC(C)CCCOC(=O)CCC(C)C,0.9503772,0.2857142857142857,True,True,0
+fruity,ester group,O=C(OCCCc1ccccc1)c1ccccc1,0.2685723,0.2222222222222222,True,True,0
+fruity,ester group,COC(=O)c1ccccc1NC=C1CCC(C)=CC1C,0.28493118,0.2,True,True,0
+fruity,ester group,C=C(C)C1CC=C(COC(C)=O)CC1,0.76285195,0.2857142857142857,True,True,0
+fruity,ester group,CCCCCCCCOC(=O)c1ccccc1,0.33851722,0.23529411764705882,True,True,0
+fruity,ester group,CCOC(=O)CC(CC(=O)OCC)(OC(C)=O)C(=O)OCC,0.9063734,0.7272727272727273,True,True,0
+fruity,ester group,CCCCCC(C)OC(=O)CC(C)C,0.9656601,0.2857142857142857,True,False,0
+fruity,ester group,CC(C)=CCCC(C)=CCOC(=O)Cc1ccccc1,0.45789194,0.2,True,True,0
+fruity,ester group,CCCC=CC(=O)OCC(C)C,0.98495597,0.3333333333333333,True,False,0
+fruity,ester group,CSCCCOC(C)=O,0.7091156,0.4444444444444444,True,False,0
+fruity,ester group,CCCCCCCCC(OC(C)=O)C(=O)OC,0.6503767,0.47058823529411764,True,True,0
+fruity,ester group,CCCCC=CCOC(C)=O,0.97806054,0.36363636363636365,True,False,0
+fruity,ester group,CCOC(=O)C(O)CC(C)C,0.9556963,0.36363636363636365,True,False,0
+fruity,ester group,CCCCCCCC(=O)OC(C)C,0.9675625,0.3076923076923077,True,True,0
+fruity,ester group,COC(=O)C1CC2(C(C)C)C=CC1(C)CC2,0.5329983,0.25,True,False,0
+fruity,ester group,CCOC(=O)CCCSC,0.84187376,0.4,True,False,0
+fruity,ester group,CC(=O)CCC(=O)OCCC(C)C,0.9732686,0.3076923076923077,True,False,0
+fruity,ester group,CCCC(=O)OCCc1ccccc1,0.8979582,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCOC(=O)CCC,0.9862803,0.3333333333333333,True,False,0
+fruity,ester group,CC=CC(=O)OCCC,0.98248404,0.4444444444444444,True,True,0
+fruity,ester group,CCCCCC=CCOC(=O)CCC,0.9666959,0.2857142857142857,True,False,0
+fruity,ester group,CCCCCCCCCCCCCC(=O)OCC(C)CC,0.2869664,0.19047619047619047,True,False,0
+fruity,ester group,C=CC(C)(CCC=C(C)C)OC(=O)CCC,0.8955872,0.25,True,False,0
+fruity,ester group,CCC(=O)OCC=Cc1ccccc1,0.9216545,0.2857142857142857,True,False,0
+fruity,ester group,CCC=CCCCC(=O)OC,0.9614089,0.36363636363636365,True,False,0
+fruity,ester group,CC(=O)OC1C2(C)CCC(C2)C1(C)C,0.61449456,0.2857142857142857,True,True,0
+fruity,ester group,CCCCC=CCOC(=O)CC(C)C,0.98023224,0.2857142857142857,True,False,0
+fruity,ester group,CCCCOCCOC(C)=O,0.9416519,0.36363636363636365,True,True,0
+fruity,ester group,CCCCCC1CCCC(=O)O1,0.76439464,0.3333333333333333,True,True,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",c1cnc2c(n1)CCCC2,0.7891438,0.2,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc(C)c(C)o1,0.72712207,0.125,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",SCc1cnccn1,0.6178069,0.25,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc2ccccc2nc1C,0.6019214,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(C)c1cnccn1,0.7756357,0.2222222222222222,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cccn1C,0.5540334,0.1111111111111111,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ncc2c(n1)C(C)OC2C,0.31749222,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1nccnc1CC(C)C,0.24408183,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nccs1,0.7874777,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",C=C(C)c1cnccn1,0.73331803,0.2222222222222222,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1cnc(C)s1,0.75796723,0.125,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cnc(C)c(C)n1,0.6887054,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1nc(C(C)C)oc1C,0.4509657,0.1,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ncc(CC(C)C)nc1C,0.46912026,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCC(=O)OCCc1scnc1C,0.6088222,0.07142857142857142,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1csc(CC(C)C)n1,0.41880283,0.1,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1ccc[nH]1,0.5311419,0.125,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cncs1,0.75973576,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cnc(C)cn1,0.81922,0.2,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC1CCc2nccnc21,0.69488424,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)[n+]1cc(C)nc(C)c1,0.58234715,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC(=O)OCCc1scnc1C,0.67278403,0.07692307692307693,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cscn1,0.7165283,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",COc1nccnc1C(C)C,0.5310973,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)c1cccnc1C(C)C,0.2767207,0.08333333333333333,True,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",C=Cc1cnc(C)cn1,0.72028714,0.2222222222222222,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",c1ccc2nccnc2c1,0.79458255,0.2,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1ccccn1,0.47285742,0.14285714285714285,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCc1sc(C)nc1C,0.5270712,0.09090909090909091,True,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCCc1nc(C)cs1,0.50130725,0.09090909090909091,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCOc1cncc(C)n1,0.41288006,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCCCCCc1nccnc1OC,0.30263624,0.14285714285714285,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC1CC(C)c2nccnc21,0.730717,0.18181818181818182,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CCC(C)c1nccnc1OC,0.31854567,0.16666666666666666,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",CC(=O)Cc1cnccn1,0.7655227,0.2,False,False,0
+nutty,"aromatic ring nitrogen (pyrazine, pyridine, thiazole...)",Cc1cncc(C)c1,0.353443,0.125,True,False,0
+phenolic,phenol OH,COc1ccc(C2CCc3ccc(O)cc3O2)cc1O,0.29311776,0.2,False,False,0
+phenolic,phenol OH,C=CCc1cccc(OC)c1O,0.8224695,0.16666666666666666,True,False,0
+phenolic,phenol OH,COc1ccc(C=O)c(O)c1,0.61534613,0.18181818181818182,False,False,0
+phenolic,phenol OH,C=CCc1ccc(O)c(OC)c1,0.81880206,0.16666666666666666,False,False,0
+phenolic,phenol OH,COc1ccc(C=O)cc1O,0.66702104,0.18181818181818182,False,False,0
+phenolic,phenol OH,COc1cc(C=O)ccc1O,0.67853963,0.18181818181818182,False,False,0
+phenolic,phenol OH,COc1cccc(O)c1,0.9476353,0.2222222222222222,False,False,0
+phenolic,phenol OH,Cc1cccc(O)c1,0.95104545,0.25,False,False,0
+phenolic,phenol OH,COc1cc(CC=O)ccc1O,0.51571035,0.16666666666666666,False,False,0
+phenolic,phenol OH,CCOC(=O)c1ccc(O)cc1,0.43116772,0.16666666666666666,False,False,0
+phenolic,phenol OH,Oc1ccccc1O,0.9873761,0.5,True,False,0
+phenolic,phenol OH,CCOc1cc(C=O)ccc1O,0.47419295,0.16666666666666666,False,False,0
+phenolic,phenol OH,Cc1cc(C)c(O)cc1C,0.94557786,0.2,True,False,0
+phenolic,phenol OH,CCSc1ccccc1O,0.39018312,0.2,True,False,0
+phenolic,phenol OH,CCOC(=O)c1ccccc1O,0.28466934,0.16666666666666666,False,False,0
+phenolic,phenol OH,COC(=O)c1ccc(O)c(OC)c1,0.5575955,0.15384615384615385,False,False,0
+phenolic,phenol OH,Cc1cccc(C(C)(C)C)c1O,0.78250813,0.16666666666666666,True,False,0
+phenolic,phenol OH,OCCc1ccc(O)cc1,0.69104016,0.2,False,False,0
+phenolic,phenol OH,CC(=O)CCc1ccc(O)cc1,0.26853552,0.16666666666666666,False,False,0
+phenolic,phenol OH,Cc1ccc(C=O)c(O)c1,0.7660693,0.2,False,False,0
+phenolic,phenol OH,COc1cc(C)cc(O)c1,0.9183995,0.2,False,False,0
+phenolic,phenol OH,Oc1ccc2c(c1)OCO2,0.8803281,0.2,False,False,0
+phenolic,phenol OH,OCc1ccc(O)cc1,0.8502997,0.2222222222222222,False,False,0
+phenolic,phenol OH,C=CCc1ccc(O)cc1,0.83448184,0.2,False,False,0
+phenolic,phenol OH,CC=Cc1cc(OC)c(O)c(OC)c1,0.6936655,0.14285714285714285,False,False,0
+fishy,amine nitrogen,NCCCCN,0.9863014,0.3333333333333333,False,True,0
+fishy,amine nitrogen,C1CCNC1,0.96259993,0.2,True,True,0
+fishy,amine nitrogen,CC(C)CCN,0.93201846,0.16666666666666666,True,True,0
+fishy,amine nitrogen,CCN,0.9583793,0.3333333333333333,False,False,0
+fishy,amine nitrogen,CC1CCC2=C1N=CCN2,0.3088564,0.1,True,False,0
+fishy,amine nitrogen,CCCN,0.95582324,0.25,False,False,0
+fishy,amine nitrogen,CCN(CC)CC,0.56517357,0.14285714285714285,True,False,0
+fishy,amine nitrogen,CCCN(CCC)CCC,0.47672924,0.1,True,False,0
+fishy,amine nitrogen,CC1NC(C)SC(C)N1,0.65520656,0.2222222222222222,True,False,0
+fishy,amine nitrogen,CN(C)C,0.54701084,0.25,True,False,0
+fishy,amine nitrogen,NCCc1ccccc1,0.73082316,0.1111111111111111,True,True,0
+aldehydic,aldehyde group,CCCC=CCC=O,0.36831343,0.375,True,False,0
+aldehydic,aldehyde group,CCCCCCCCC(C)C=O,0.56217736,0.25,True,False,0
+aldehydic,aldehyde group,CCCCCC=O,0.44739968,0.42857142857142855,True,True,0
+aldehydic,aldehyde group,CC(C)C1=CC=C(C=O)CC1,0.26617217,0.2727272727272727,True,False,0
+aldehydic,aldehyde group,CC=CCCCCCCCC=O,0.6203952,0.25,True,False,0
+aldehydic,aldehyde group,CC(C)CCCCCCC=O,0.58921516,0.2727272727272727,True,False,0
+aldehydic,aldehyde group,CCCCCCCC=CCCC=O,0.4458478,0.23076923076923078,True,False,0
+aldehydic,aldehyde group,CC(C)Cc1ccc(CC(C)C=O)cc1,0.34535995,0.2,True,False,0
+aldehydic,aldehyde group,CCCC1C2C=CC(C2)C1C=O,0.37288845,0.25,True,False,0
+aldehydic,aldehyde group,CC(C)=CCCC1=CCCC(C=O)C1,0.57164305,0.21428571428571427,True,False,0
+aldehydic,aldehyde group,CC1=CCC(C)C(C=O)C1,0.31076863,0.3,True,False,0
+aldehydic,aldehyde group,Cc1ccc(CCC=O)cc1,0.30798152,0.2727272727272727,True,True,0
+aldehydic,aldehyde group,CCCCCCCC1OC1C=O,0.3320592,0.25,True,False,0
+aldehydic,aldehyde group,CCCCC=CC=CC=O,0.34172684,0.3,True,False,0
+aldehydic,aldehyde group,CCC=CCCCCC=O,0.5302866,0.3,True,False,0
+aldehydic,aldehyde group,Cc1ccc(CC(C)C=O)cc1,0.35575405,0.25,True,False,0
+aldehydic,aldehyde group,C=C(C)C1CCC(C=O)CC1,0.47242346,0.2727272727272727,True,False,0
+aldehydic,aldehyde group,CC(CC=O)CCCC(C)(C)O,0.28086457,0.25,False,False,0
+aldehydic,aldehyde group,CC(C)CCCCCCCCCC=O,0.36198518,0.21428571428571427,True,False,0
+aldehydic,aldehyde group,CC(C)c1ccc(CC=O)cc1,0.2752888,0.25,True,True,0
+aldehydic,aldehyde group,CC(C=O)C1CCCCC1,0.37249285,0.3,True,False,0
+aldehydic,aldehyde group,CCCCCCCCCC(C)C=O,0.4748466,0.23076923076923078,True,False,0
+aldehydic,aldehyde group,CC1=CC(C)C(C=O)CC1,0.3049637,0.3,True,False,0
+aldehydic,aldehyde group,CCC(C)=CCCC(C)=CC=O,0.34899977,0.25,True,False,0
+aldehydic,aldehyde group,CC(C)CCCCC=O,0.5005051,0.3333333333333333,True,True,0
+aldehydic,aldehyde group,CC(C=O)Cc1ccc(C(C)(C)C)cc1,0.2629644,0.2,True,False,0
+aldehydic,aldehyde group,CCCCC(C=O)CC,0.27175656,0.3333333333333333,True,False,0
+aldehydic,aldehyde group,CCCC(C)CC=O,0.36346057,0.375,True,False,0
+aldehydic,aldehyde group,CC(C)(O)CCCC1=CCC(C=O)CC1,0.34118867,0.2,False,False,0
+cheesy,carboxylic acid,CSC(C)CC(=O)O,0.83042467,0.375,False,False,0
+cheesy,carboxylic acid,CC(C)CC(N)C(=O)O,0.45149747,0.3333333333333333,False,False,0
+cheesy,carboxylic acid,CCCCC=CCC(=O)O,0.39926687,0.3,True,False,0
+cheesy,carboxylic acid,C[S+](C)CCC(N)C(=O)O,0.25391957,0.3,False,False,0
+cheesy,carboxylic acid,O=C(O)CCS,0.36913183,0.5,False,False,0
+cheesy,carboxylic acid,CC(C)C(N)C(=O)O,0.41816118,0.375,False,False,0
+cheesy,carboxylic acid,C=CCCCCCCCC(=O)O,0.2457358,0.25,True,False,0
+cheesy,carboxylic acid,CCCCCC=CC(=O)O,0.40068966,0.3,True,False,0
+cheesy,carboxylic acid,CCCCCC(C)CCC(=O)O,0.35152593,0.25,True,False,0
+cheesy,carboxylic acid,CCCC(=O)O,0.81680137,0.5,False,False,0
+cheesy,carboxylic acid,CSCCC(N)C(=O)O,0.48056465,0.3333333333333333,False,False,0
+cheesy,carboxylic acid,NCCCC(=O)O,0.5647943,0.42857142857142855,False,False,0
+cheesy,carboxylic acid,CCCC=CCC(=O)O,0.62300223,0.3333333333333333,True,False,0
+cheesy,carboxylic acid,CCSCCC(=O)O,0.7834042,0.375,True,False,0
+cheesy,carboxylic acid,O=C(O)CCCCCCCC(=O)O,0.2552224,0.46153846153846156,True,False,0
+cheesy,carboxylic acid,C=CCC(C)C(=O)O,0.6463973,0.375,False,False,0
+nutty ,whole aromatic ring that contains the nitrogen,c1cnc2c(n1)CCCC2,0.7891438,0.6,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1nc(C)c(C)o1,0.72712207,0.625,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,SCc1cnccn1,0.6178069,0.75,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1nc2ccccc2nc1C,0.6019214,0.8333333333333334,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(C)c1cnccn1,0.7756357,0.6666666666666666,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cccn1C,0.5540334,0.5555555555555556,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1ncc2c(n1)C(C)OC2C,0.31749222,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,COc1nccnc1CC(C)C,0.24408183,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1nccs1,0.7874777,0.8333333333333334,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,C=C(C)c1cnccn1,0.73331803,0.6666666666666666,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,COc1cnc(C)s1,0.75796723,0.625,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cnc(C)c(C)n1,0.6887054,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1nc(C(C)C)oc1C,0.4509657,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1ncc(CC(C)C)nc1C,0.46912026,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCCC(=O)OCCc1scnc1C,0.6088222,0.35714285714285715,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1csc(CC(C)C)n1,0.41880283,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1ccc[nH]1,0.5311419,0.625,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1cncs1,0.75973576,0.8333333333333334,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cnc(C)cn1,0.81922,0.6,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCC1CCc2nccnc21,0.69488424,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)[n+]1cc(C)nc(C)c1,0.58234715,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCC(=O)OCCc1scnc1C,0.67278403,0.38461538461538464,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1cscn1,0.7165283,0.8333333333333334,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,COc1nccnc1C(C)C,0.5310973,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)c1cccnc1C(C)C,0.2767207,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,C=Cc1cnc(C)cn1,0.72028714,0.6666666666666666,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,c1ccc2nccnc2c1,0.79458255,0.6,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1ccccn1,0.47285742,0.8571428571428571,True,True,0
+nutty ,whole aromatic ring that contains the nitrogen,CCCCc1sc(C)nc1C,0.5270712,0.45454545454545453,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCCCCc1nc(C)cs1,0.50130725,0.45454545454545453,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCCOc1cncc(C)n1,0.41288006,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCCCCCc1nccnc1OC,0.30263624,0.42857142857142855,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC1CC(C)c2nccnc21,0.730717,0.5454545454545454,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CCC(C)c1nccnc1OC,0.31854567,0.5,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,CC(=O)Cc1cnccn1,0.7655227,0.6,True,False,0
+nutty ,whole aromatic ring that contains the nitrogen,Cc1cncc(C)c1,0.353443,0.75,True,True,0
+phenolic ,phenol OH or its ring,COc1ccc(C2CCc3ccc(O)cc3O2)cc1O,0.29311776,0.7,True,False,0
+phenolic ,phenol OH or its ring,C=CCc1cccc(OC)c1O,0.8224695,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,COc1ccc(C=O)c(O)c1,0.61534613,0.6363636363636364,True,False,0
+phenolic ,phenol OH or its ring,C=CCc1ccc(O)c(OC)c1,0.81880206,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,COc1ccc(C=O)cc1O,0.66702104,0.6363636363636364,True,False,0
+phenolic ,phenol OH or its ring,COc1cc(C=O)ccc1O,0.67853963,0.6363636363636364,True,False,0
+phenolic ,phenol OH or its ring,COc1cccc(O)c1,0.9476353,0.7777777777777778,True,False,0
+phenolic ,phenol OH or its ring,Cc1cccc(O)c1,0.95104545,0.875,True,False,0
+phenolic ,phenol OH or its ring,COc1cc(CC=O)ccc1O,0.51571035,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,CCOC(=O)c1ccc(O)cc1,0.43116772,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,CCOc1cc(C=O)ccc1O,0.47419295,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,Cc1cc(C)c(O)cc1C,0.94557786,0.7,True,False,0
+phenolic ,phenol OH or its ring,CCSc1ccccc1O,0.39018312,0.7,True,False,0
+phenolic ,phenol OH or its ring,CCOC(=O)c1ccccc1O,0.28466934,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,COC(=O)c1ccc(O)c(OC)c1,0.5575955,0.5384615384615384,True,False,0
+phenolic ,phenol OH or its ring,Cc1cccc(C(C)(C)C)c1O,0.78250813,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,OCCc1ccc(O)cc1,0.69104016,0.7,True,True,0
+phenolic ,phenol OH or its ring,CC(=O)CCc1ccc(O)cc1,0.26853552,0.5833333333333334,True,False,0
+phenolic ,phenol OH or its ring,Cc1ccc(C=O)c(O)c1,0.7660693,0.7,True,False,0
+phenolic ,phenol OH or its ring,COc1cc(C)cc(O)c1,0.9183995,0.7,True,False,0
+phenolic ,phenol OH or its ring,Oc1ccc2c(c1)OCO2,0.8803281,0.7,True,False,0
+phenolic ,phenol OH or its ring,OCc1ccc(O)cc1,0.8502997,0.7777777777777778,True,True,0
+phenolic ,phenol OH or its ring,C=CCc1ccc(O)cc1,0.83448184,0.7,True,False,0
+phenolic ,phenol OH or its ring,CC=Cc1cc(OC)c(O)c(OC)c1,0.6936655,0.5,True,False,0
