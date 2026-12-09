@@ -2,7 +2,7 @@
   "model": "served_shape",
   "split": "random",
   "seed": 0,
-  "macro_roc_auc": 0.8716836988859544,
-  "macro_pr_auc": 0.3551131284798503,
+  "macro_roc_auc": 0.8724532436723365,
+  "macro_pr_auc": 0.3563314479895433,
   "labels_scored": 136
 }
