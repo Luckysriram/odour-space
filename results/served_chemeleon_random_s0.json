@@ -2,7 +2,7 @@
   "model": "served_chemeleon",
   "split": "random",
   "seed": 0,
-  "macro_roc_auc": 0.8734938393549674,
-  "macro_pr_auc": 0.3635248648780673,
+  "macro_roc_auc": 0.8784500914645138,
+  "macro_pr_auc": 0.3761576644227984,
   "labels_scored": 136
 }

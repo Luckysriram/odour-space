@@ -337,12 +337,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
   try {
     const h = await api("/health");
     $("model").textContent = `Model ${h.model}, ${h.metrics}.`;
-    const both = h.model.startsWith("chemprop+openpom");
-    $("modeldesc").textContent = both ? "average of a 5-model Chemprop and a 5-model OpenPOM ensemble, calibrated on validation data"
+    const blend = h.model.startsWith("blend4"), both = h.model.startsWith("chemprop+openpom");
+    $("modeldesc").textContent = blend ? "weighted blend of four 5-model ensembles (Chemprop, Chemprop with 3D shape, CheMeleon, OpenPOM), calibrated on validation data"
+                                      : both ? "average of a 5-model Chemprop and a 5-model OpenPOM ensemble, calibrated on validation data"
                                       : h.model.startsWith("chemprop") ? "ensemble of 5 Chemprop models" : "logistic regression";
-    $("footmodel").textContent = both ? "50/50 average of Chemprop D-MPNN + RDKit 2D descriptors and OpenPOM's MPNN (rebuilt in PyTorch)"
+    $("footmodel").textContent = blend ? "a validation-weighted blend of Chemprop D-MPNN + RDKit 2D descriptors, Chemprop with 3D shape descriptors, CheMeleon (foundation-model fine-tune) and OpenPOM's MPNN (rebuilt in PyTorch)"
+                                      : both ? "50/50 average of Chemprop D-MPNN + RDKit 2D descriptors and OpenPOM's MPNN (rebuilt in PyTorch)"
                                       : h.model.startsWith("chemprop") ? "Chemprop D-MPNN + RDKit 2D descriptors" : "logistic regression on Morgan fingerprints";
-    CUT = h.likely_threshold; EXPLAIN = h.model.startsWith("chemprop"); SEARCH = h.search;
+    CUT = h.likely_threshold; EXPLAIN = blend || h.model.startsWith("chemprop"); SEARCH = h.search;
     if (SEARCH) {
       $("subs-card").hidden = false; $("search-card").hidden = false;
       $("labs").innerHTML = h.label_names.map(l => `<option value="${l}">`).join("");

@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 from api.app import app, predictor
 
 client = TestClient(app)
-CHEMPROP = predictor.name.startswith("chemprop")
+CHEMPROP = predictor.name.startswith(("chemprop", "blend4"))  # any served neural model (logreg is the fallback)
 
 def top(smiles, k=5):
     return [x["label"] for x in client.post("/predict", json={"smiles": smiles, "top_k": k}).json()["labels"]]
@@ -134,3 +134,15 @@ def test_perception_estimates():
     for q in (thiol, vanillin):
         assert 0 <= q["intensity"]["value"] <= 100 and 0 <= q["pleasantness"]["value"] <= 100 and q["intensity"]["cv_r"] > 0.5
     assert vanillin["pleasantness"]["value"] > thiol["pleasantness"]["value"] + 20
+
+def test_blend_is_weighted_parts():
+    if not predictor.name.startswith("blend4"): return
+    import numpy as np
+    smi = ["CCOC(=O)C", "CCCS", "COc1cc(C=O)ccc1O"]
+    parts = predictor.predict_parts(smi)
+    assert set(parts) == {"chemprop", "shape", "chemeleon", "openpom"}
+    raw = sum(predictor.weights[k] * v for k, v in parts.items())
+    blend = predictor.predict_many(smi)
+    # Platt is increasing, so per molecule the label order of the blend equals that of the weighted sum
+    for r, b in zip(raw, blend):
+        assert (np.argsort(r) == np.argsort(b)).mean() > 0.95

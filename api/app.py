@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src")); sys.path.insert(0, str(HERE.parent))
 from baseline import featurize
 RDLogger.DisableLog("rdApp.*")
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 class LogregPredictor:
     """Baseline: logistic regression on Morgan counts; neighbours by cosine similarity of predicted label profiles."""
@@ -159,7 +159,7 @@ def predict(body: PredictIn):
     return {"smiles": smi, "model": predictor.name,
             "labels": [{"label": predictor.labels[j], "probability": round(float(p[j]), 4)} for j in top],
             "likely_labels": [predictor.labels[j] for j in np.flatnonzero(p >= confidence.threshold)[np.argsort(-p[p >= confidence.threshold])]]
-                             if confidence and predictor.name.startswith("chemprop") else None,
+                             if confidence and predictor.name.startswith(("chemprop", "blend4")) else None,
             "confidence": confidence(smi) if confidence else None,
             "perception": perception(smi) if perception else None,
             "families": [{"family": f, "probability": round(float(p[j]), 4), "top_label": predictor.labels[j]} for f, j in fams],
