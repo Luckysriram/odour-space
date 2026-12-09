@@ -1,0 +1,11 @@
+{
+  "model": "chemprop_shape",
+  "split": "random",
+  "seed": 2,
+  "macro_roc_auc": 0.8817917265395067,
+  "macro_pr_auc": 0.36021316600083053,
+  "labels_scored": 137,
+  "val_roc": 0.8787380385193024,
+  "val_pr": 0.33198139183218606,
+  "note": "chemprop_tuned recipe + 23 3D shape descriptors (--descriptors-columns); Kaggle T4 (colab/phase7_kaggle.ipynb); rescored here and matches"
+}

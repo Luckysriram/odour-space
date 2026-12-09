@@ -1,0 +1,11 @@
+{
+  "model": "openpom_torch_r2",
+  "split": "scaffold",
+  "seed": 2,
+  "macro_roc_auc": 0.7838281951460453,
+  "macro_pr_auc": 0.18729549460643757,
+  "labels_scored": 125,
+  "val_roc": 0.810044730990853,
+  "val_pr": 0.2173311104873577,
+  "note": "OpenPOM (rebuilt) rerun with validation predictions; Kaggle T4; rescored here and matches"
+}

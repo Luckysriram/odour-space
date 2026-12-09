@@ -1,0 +1,11 @@
+{
+  "model": "chemeleon_r2",
+  "split": "random",
+  "seed": 1,
+  "macro_roc_auc": 0.8842714142316928,
+  "macro_pr_auc": 0.35857177008400065,
+  "labels_scored": 137,
+  "val_roc": 0.8812630049069816,
+  "val_pr": 0.3688762294520476,
+  "note": "CheMeleon rerun with validation predictions; Kaggle T4; rescored here and matches"
+}

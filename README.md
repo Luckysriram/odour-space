@@ -56,7 +56,8 @@ Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt str
 | **Same, descriptor inputs clipped to ±5 SD at prediction time** (served) | 0.879 ± 0.006 / 0.361 | **0.798 ± 0.004** / 0.188 |
 | CheMeleon (pretrained foundation model, fine-tuned, 5-model ensemble) | 0.884 ± 0.004 / 0.372 | 0.777 ± 0.007 / **0.206** |
 | OpenPOM's model (rebuilt in PyTorch, verified against the original; 5-model ensemble) | 0.886 ± 0.006 / 0.372 | 0.786 ± 0.005 / 0.191 |
-| **50/50 average of OpenPOM and served Chemprop** | **0.889 ± 0.006 / 0.384** | **0.798 ± 0.004 / 0.205** |
+| 50/50 average of OpenPOM and served Chemprop (served) | 0.889 ± 0.006 / 0.384 | 0.798 ± 0.004 / 0.205 |
+| **Blend chosen on validation: Chemprop 0.1, Chemprop + 3D shape 0.3, CheMeleon 0.5, OpenPOM 0.1** | **0.891 ± 0.006 / 0.387** | **0.807 ± 0.004 / 0.215** |
 
 Chemprop beats the descriptor baseline on ROC-AUC on every seed of both splits (+0.005 random, +0.019 scaffold; +0.008 and +0.026 with clipping). PR-AUC ties on the random split. Clipping needs no retraining; it stops unusual molecules (e.g. perfluorinated ones, with descriptors over 100 SD from the training mean) from getting confident nonsense. Without the descriptors, Chemprop (0.848 / 0.761) and a hand-written GINE MPNN (0.875 / 0.765) don't beat the baseline on scaffold.
 

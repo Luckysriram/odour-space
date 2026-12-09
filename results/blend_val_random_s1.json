@@ -1,0 +1,8 @@
+{
+  "model": "blend_val",
+  "split": "random",
+  "seed": 1,
+  "macro_roc_auc": 0.8940802625347016,
+  "macro_pr_auc": 0.37734256548985573,
+  "note": "weights chosen on pooled validation: chemprop=0.1 shape=0.3 chemeleon=0.5 openpom=0.1 (src/blend.py)"
+}
