@@ -38,11 +38,11 @@ class LogregPredictor:
         return None, smiles in self.index
 
 def load_predictor():
-    """MODEL_KIND: auto (default: the Chemprop + OpenPOM average if both are present, else Chemprop, else logreg),
-    combined, chemprop or logreg."""
+    """MODEL_KIND: auto (default: the four-model blend if its files are present, else the Chemprop + OpenPOM average,
+    else Chemprop, else logreg), blend, combined, chemprop or logreg."""
     kind = os.environ.get("MODEL_KIND", "auto")
     cdir, assets, pdir = HERE / "models/chemprop", HERE / "chemprop_assets.npz", HERE / "models/openpom"
-    if kind in ("auto", "combined", "chemprop"):
+    if kind in ("auto", "blend", "combined", "chemprop"):
         try:
             from api.chemprop_predictor import ChempropPredictor
             cp = ChempropPredictor(cdir, assets)
@@ -51,6 +51,13 @@ def load_predictor():
             print(f"Chemprop model unavailable ({e}); falling back to logistic regression", file=sys.stderr)
             return LogregPredictor(os.environ.get("MODEL_PATH", str(HERE / "model.joblib")))
         if kind == "chemprop": return cp
+        if kind in ("auto", "blend"):
+            try:
+                from api.blend_predictor import BlendPredictor
+                return BlendPredictor(cp, HERE / "models")
+            except (ImportError, FileNotFoundError) as e:
+                if kind == "blend": raise
+                print(f"Blend models unavailable ({e}); trying the Chemprop + OpenPOM average", file=sys.stderr)
         try:
             import json
             from api.combined_predictor import CombinedPredictor

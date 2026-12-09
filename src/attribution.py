@@ -38,10 +38,7 @@ def group_atoms(m, spec):
 
 if __name__ == "__main__":
     pr = ChempropPredictor(ROOT / "api/models/chemprop", ROOT / "api/chemprop_assets.npz"); L = pr.labels
-    served = pr
-    if (ROOT / "api/models/openpom").exists():  # the served model (Chemprop + OpenPOM average): occlusion runs on it
-        from api.combined_predictor import CombinedPredictor
-        served = CombinedPredictor(pr, ROOT / "api/models/openpom")
+    from api.app import predictor as served   # occlusion runs on whatever the API serves
     print("occlusion on", type(served).__name__, "| integrated gradients on the Chemprop half")
     thr = json.load(open(ROOT / "api/confidence.json"))["threshold"]
     unseen = pd.concat([pd.read_csv(ROOT / f"data/splits/random_s0_{p}.csv") for p in ("val", "test")]).reset_index(drop=True)

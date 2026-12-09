@@ -184,7 +184,7 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
      - **+ shape (23: PMI/NPR, radius of gyration, asphericity, spherocity, PBF, USR): chosen.** Scaffold test +0.005 ROC and +0.004 PR, better on all 3 seeds (0.772 → 0.777 / 0.177 → 0.181); random neutral (−0.001 / +0.000).
      - + full3d (651: also WHIM, 3D autocorrelation, RDF, MoRSE): worse everywhere (random 0.865, scaffold 0.770): too many noisy features for 4k molecules.
      - Fits the musk observation: shape matters most for unfamiliar chemistry.
-   - Chemprop + shape: `src/chemprop_members.sh` takes `SPLITDIR=data/splits_shape DESC_PREFIX=shp_` (shape as extra descriptor columns, after the RDKit 2D set), plus `PARALLEL` and `VAL_PREDS`.
+   - Chemprop + shape: `src/chemprop_members.sh` takes `SPLITDIR=data/splits_shape DESC_PREFIX=shp_` (shape as extra descriptor columns; Chemprop puts them before the RDKit 2D set in x_d), plus `PARALLEL` and `VAL_PREDS`.
    - ✅ Run on Kaggle (2 × T4, `colab/phase7_kaggle.ipynb`, all 18 prediction files rescored here): `chemprop_shape` random 0.876 / 0.359, scaffold **0.793 / 0.189**, against the same recipe without shape (unclipped) 0.876 / 0.357 and 0.790 / 0.184. Scaffold ROC +0.002, +0.003, +0.003 by seed: small, consistent, same direction as the baseline. Clipping (step 20) was worth more (+0.008).
 27. ✅ Blend with weights chosen on validation (`src/blend.py` → `results/blend.md`), done 2026-12-09.
    - Reruns on Kaggle kept validation predictions: `chemeleon_r2` is identical to the Colab run to every decimal (same seeds, different machine); `openpom_torch_r2` random 0.884 / 0.371, scaffold 0.781 / 0.193 (first run 0.887 / 0.372 and 0.786 / 0.191).

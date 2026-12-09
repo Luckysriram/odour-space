@@ -7,13 +7,9 @@ import sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-from api.chemprop_predictor import ChempropPredictor
-pr = ChempropPredictor(ROOT / "api/models/chemprop", ROOT / "api/chemprop_assets.npz")
-if (ROOT / "api/models/openpom").exists():  # served model: the Chemprop + OpenPOM average
-    from api.combined_predictor import CombinedPredictor
-    pr = CombinedPredictor(pr, ROOT / "api/models/openpom")
+from api.app import predictor as pr   # whatever the API serves (MODEL_KIND, default auto)
 print("profiles from", type(pr).__name__)
-P = np.concatenate([pr.predict_many(pr.smiles[i:i + 256]) for i in range(0, len(pr.smiles), 256)])
+P = np.concatenate([pr.predict_many(pr.smiles[i:i + 64]) for i in range(0, len(pr.smiles), 64)])
 train = np.isin(pr.smiles, pd.read_csv(ROOT / "data/splits/random_s0_train.csv").smiles)
 np.savez_compressed(ROOT / "api/search_assets.npz", P=P.astype(np.float16), train=train)
 print(P.shape, train.sum(), "training molecules", (ROOT / "api/search_assets.npz").stat().st_size / 1e6, "MB")
