@@ -24,12 +24,12 @@ SPACE = {
                 "steps": [3, 5, 7], "ffn_hidden": [[256, 256], [392, 392], [512, 512], [768, 384]],
                 "ffn_emb": [128, 256, 384], "weight_decay": [1e-6, 1e-5, 1e-4], "batch": [64, 128, 256]},
     "chemeleon": {"max_lr": [3e-4, 5e-4, 1e-3, 2e-3], "ffn_hidden_dim": [300, 600, 1200, 2048], "ffn_num_layers": [1, 2, 3],
-                  "dropout": [0.0, 0.1, 0.2, 0.3], "batch_size": [32, 64, 128], "epochs": [30, 40, 60],
-                  "freeze_encoder": [False, False, False, True]},
+                  "dropout": [0.0, 0.1, 0.2, 0.3], "batch_size": [32, 64, 128], "epochs": [30, 40, 60]},
+    # no --freeze-encoder: Chemprop 2.3.1 allows it only with --checkpoint, not --from-foundation
 }
 DEFAULT = {"openpom": {},  # DEFAULT_HP in src/pom_torch.py
            "chemeleon": {"max_lr": 1e-3, "ffn_hidden_dim": 300, "ffn_num_layers": 1, "dropout": 0.0, "batch_size": 64,
-                         "epochs": 40, "freeze_encoder": False}}  # Chemprop's defaults, as run in phase 6 (40 epochs)
+                         "epochs": 40}}  # Chemprop's defaults, as run in phase 6 (40 epochs)
 POM_EPOCHS = 62
 ALONE = threading.Lock()  # a run that failed (usually out of memory beside others) is retried once with the GPU to itself
 BUSY = threading.Semaphore(64)
@@ -49,7 +49,7 @@ def chemprop_args(c):
          "--final-lr", str(c["max_lr"] / 10), "--ffn-hidden-dim", str(c["ffn_hidden_dim"]),
          "--ffn-num-layers", str(c["ffn_num_layers"]), "--dropout", str(c["dropout"]), "--batch-size", str(c["batch_size"]),
          "--from-foundation", "CHEMELEON", "--multi-hot-atom-featurizer-mode", "V2"]
-    return a + (["--freeze-encoder"] if c["freeze_encoder"] else [])
+    return a
 
 def out_path(model, i, split, seed): return f"results/tuning/{model}_c{i}_{split}_s{seed}.json"
 
