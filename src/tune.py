@@ -31,6 +31,8 @@ DEFAULT = {"openpom": {},  # DEFAULT_HP in src/pom_torch.py
            "chemeleon": {"max_lr": 1e-3, "ffn_hidden_dim": 300, "ffn_num_layers": 1, "dropout": 0.0, "batch_size": 64,
                          "epochs": 40}}  # Chemprop's defaults, as run in phase 6 (40 epochs)
 POM_EPOCHS = 62
+# find the chemprop CLI next to this Python (a venv that is not activated, or a notebook kernel)
+os.environ["PATH"] = os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")
 ALONE = threading.Lock()  # a run that failed (usually out of memory beside others) is retried once with the GPU to itself
 BUSY = threading.Semaphore(64)
 
