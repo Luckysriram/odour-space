@@ -14,12 +14,13 @@ Usage: python src/tune.py {openpom,chemeleon} {search,confirm,final,summary} [--
 Set CUDA_VISIBLE_DEVICES to pick the GPU."""
 import argparse, glob, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
+import threading
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from score_preds import macro
 
 SPACE = {
-    "openpom": {"lr": [3e-4, 5e-4, 1e-3, 2e-3], "p": [0.05, 0.12, 0.2, 0.3], "d": [64, 100, 150, 200],
+    "openpom": {"lr": [3e-4, 5e-4, 1e-3, 2e-3], "p": [0.05, 0.12, 0.2, 0.3], "d": [64, 100, 150],
                 "steps": [3, 5, 7], "ffn_hidden": [[256, 256], [392, 392], [512, 512], [768, 384]],
                 "ffn_emb": [128, 256, 384], "weight_decay": [1e-6, 1e-5, 1e-4], "batch": [64, 128, 256]},
     "chemeleon": {"max_lr": [3e-4, 5e-4, 1e-3, 2e-3], "ffn_hidden_dim": [300, 600, 1200, 2048], "ffn_num_layers": [1, 2, 3],
@@ -30,6 +31,8 @@ DEFAULT = {"openpom": {},  # DEFAULT_HP in src/pom_torch.py
            "chemeleon": {"max_lr": 1e-3, "ffn_hidden_dim": 300, "ffn_num_layers": 1, "dropout": 0.0, "batch_size": 64,
                          "epochs": 40, "freeze_encoder": False}}  # Chemprop's defaults, as run in phase 6 (40 epochs)
 POM_EPOCHS = 62
+ALONE = threading.Lock()  # a run that failed (usually out of memory beside others) is retried once with the GPU to itself
+BUSY = threading.Semaphore(64)
 
 def configs(model, n):
     rng = np.random.default_rng(28); out = [dict(DEFAULT[model])]; seen = {json.dumps(out[0], sort_keys=True)}
@@ -50,10 +53,21 @@ def chemprop_args(c):
 
 def out_path(model, i, split, seed): return f"results/tuning/{model}_c{i}_{split}_s{seed}.json"
 
-def run_one(model, i, c, split, seed):
-    """One model trained on <split>_s<seed> train, scored on its validation set only."""
+def run_one(model, i, c, split, seed, parallel=1):
+    """One model trained on <split>_s<seed> train, scored on its validation set only; retried once alone if it fails."""
     dst = out_path(model, i, split, seed)
     if os.path.exists(dst): return
+    with BUSY: _run_one(model, i, c, split, seed)
+    if os.path.exists(dst): return
+    print(f"{model} c{i} {split}_s{seed}: retrying alone", flush=True)
+    with ALONE:
+        for _ in range(parallel): BUSY.acquire()   # wait until the other runs have finished
+        try: _run_one(model, i, c, split, seed)
+        finally:
+            for _ in range(parallel): BUSY.release()
+
+def _run_one(model, i, c, split, seed):
+    dst = out_path(model, i, split, seed)
     t0 = time.time(); os.makedirs("logs/tuning", exist_ok=True); log = open(f"logs/tuning/{model}_c{i}_{split}_s{seed}.log", "w")
     if model == "openpom":
         name = f"tune_openpom_c{i}"
@@ -157,7 +171,8 @@ def main():
         jobs = [(i, hp[i], split, 1) for i in top for split in ("random", "scaffold")]
     elif a.stage == "final": return final(a.model, a.parallel)
     else: return summary(a.model)
-    with ThreadPoolExecutor(a.parallel) as ex: list(ex.map(lambda j: run_one(a.model, *j), jobs))
+    global BUSY; BUSY = threading.Semaphore(a.parallel)
+    with ThreadPoolExecutor(a.parallel) as ex: list(ex.map(lambda j: run_one(a.model, *j, parallel=a.parallel), jobs))
     summary(a.model)
 
 if __name__ == "__main__":
