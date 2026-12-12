@@ -11,13 +11,24 @@ so a state_dict from the original loads unchanged; src/pom_equivalence.py checks
     non-bias parameters. Adam, lr 1e-3, batch 128, shuffled.
 Inputs are OpenPOM's own features (data/openpom_features.npz, from src/openpom_features.py).
 Training: like src/openpom_run.py, EPOCHS epochs per model, the epoch with the best validation macro ROC-AUC is kept.
-Usage: python src/pom_torch.py SPLIT SEED [--models 5] [--epochs 62] [--device cuda] [--parallel 5]"""
+Usage: python src/pom_torch.py SPLIT SEED [--models 5] [--epochs 62] [--device cuda] [--parallel 5]
+       [--hparams '{"lr": 5e-4, "p": 0.2}'] (any of DEFAULT_HP; the rest keep OpenPOM's values)
+       [--val-only]  (tuning, step 28: test data is never loaded; writes results/tuning/<name>_<split>_s<seed>.json)"""
 import argparse, json, os, sys, time
 import numpy as np, pandas as pd, torch
 import torch.nn as nn
 import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(__file__))
 from score_preds import macro
+
+# OpenPOM's example configuration; --hparams overrides any of these (phase 7, step 28)
+DEFAULT_HP = {"d": 100, "edge_hidden": 75, "edge_out": 100, "steps": 5, "ffn_hidden": [392, 392], "ffn_emb": 256, "p": 0.12,
+              "lr": 1e-3, "weight_decay": 1e-5, "batch": 128}
+MODEL_KEYS = ("d", "edge_hidden", "edge_out", "steps", "ffn_hidden", "ffn_emb", "p")
+
+def build_model(n_tasks, hp=None):
+    hp = {**DEFAULT_HP, **(hp or {})}
+    return MPNNPOM(n_tasks, **{k: (tuple(hp[k]) if k == "ffn_hidden" else hp[k]) for k in MODEL_KEYS})
 
 # ---------------- graphs ----------------
 class Graphs:
@@ -152,7 +163,13 @@ def main():
     ap.add_argument("--parallel", type=int, default=1, help="train this many ensemble members at once, each in its own process (same recipe, more GPU memory)")
     ap.add_argument("--member", type=int, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--save-models", action="store_true", help="also keep each member's best-epoch weights (m<k>.pt) and validation predictions")
+    ap.add_argument("--hparams", default="{}", help="JSON overriding DEFAULT_HP")
+    ap.add_argument("--val-only", action="store_true", help="tuning: never load test; score the best epoch on validation only")
     a = ap.parse_args(); dev = torch.device(a.device)
+    hp = {**DEFAULT_HP, **json.loads(a.hparams)}
+    unknown = set(hp) - set(DEFAULT_HP)
+    if unknown: sys.exit(f"unknown hyperparameters: {sorted(unknown)}")
+    if a.val_only and (a.parallel > 1 or a.models != 1): sys.exit("--val-only trains one model (--models 1, --parallel 1)")
     if a.member is not None and a.parallel > 1: torch.set_num_threads(1)  # parallel members share Colab's 2 CPU cores
     root = f"runs/{a.name}_{a.split}_s{a.seed}"; os.makedirs(root, exist_ok=True)
     if a.parallel > 1 and a.member is None:
@@ -160,11 +177,12 @@ def main():
         todo = [k for k in range(a.models) if not os.path.exists(f"{root}/m{k}_test_preds.npy")]
         for i in range(0, len(todo), a.parallel):
             procs = [subprocess.Popen([sys.executable, __file__, a.split, str(a.seed), "--models", str(a.models), "--epochs", str(a.epochs),
-                                       "--device", a.device, "--name", a.name, "--parallel", str(a.parallel), "--member", str(k)]
+                                       "--device", a.device, "--name", a.name, "--parallel", str(a.parallel), "--member", str(k),
+                                       "--hparams", a.hparams]
                                       + (["--save-models"] if a.save_models else [])) for k in todo[i:i + a.parallel]]
             codes = [p.wait() for p in procs]
             if any(codes): sys.exit(f"member process failed: exit codes {codes}")
-    parts = {p: pd.read_csv(f"data/splits/{a.split}_s{a.seed}_{p}.csv") for p in ("train", "val", "test")}
+    parts = {p: pd.read_csv(f"data/splits/{a.split}_s{a.seed}_{p}.csv") for p in (("train", "val") if a.val_only else ("train", "val", "test"))}
     labels = [c for c in parts["train"].columns if c != "smiles"]
     G = {p: Graphs(df.smiles.tolist(), device=dev) for p, df in parts.items()}
     Y = {p: df[labels].values.astype(np.float32) for p, df in parts.items()}
@@ -172,29 +190,36 @@ def main():
     preds = []
     for k in ([a.member] if a.member is not None else range(a.models)):
         done = f"{root}/m{k}_test_preds.npy"
-        if os.path.exists(done): preds.append(np.load(done)); print(f"model {k} already trained", flush=True); continue
+        if os.path.exists(done) and not a.val_only: preds.append(np.load(done)); print(f"model {k} already trained", flush=True); continue
         torch.manual_seed(100 * a.seed + k); rng = np.random.default_rng(100 * a.seed + k)
         Ytr = torch.from_numpy(Y["train"]).to(dev)
-        model = MPNNPOM(len(labels)).to(dev); opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+        model = build_model(len(labels), hp).to(dev); opt = torch.optim.Adam(model.parameters(), lr=hp["lr"])
         best, best_ep, best_test, t0 = -1, 0, None, time.time()
         for ep in range(1, a.epochs + 1):
             model.train(); order = rng.permutation(len(G["train"]))
-            for i in range(0, len(order), 128):
-                idx = order[i:i + 128]
+            for i in range(0, len(order), hp["batch"]):
+                idx = order[i:i + hp["batch"]]
                 if len(idx) < 2: continue  # batch norm needs 2+
                 _, logits, _ = model(*G["train"].batch(idx, dev))
-                loss = pom_loss(model, logits, Ytr[torch.as_tensor(idx, device=dev)], w)
+                loss = pom_loss(model, logits, Ytr[torch.as_tensor(idx, device=dev)], w, hp["weight_decay"])
                 opt.zero_grad(); loss.backward(); opt.step()
-            v = macro(Y["val"], predict(model, G["val"], dev))[0]
+            pv = predict(model, G["val"], dev); v = macro(Y["val"], pv)[0]
             if v > best:
-                best, best_ep, best_test = v, ep, predict(model, G["test"], dev)
+                best, best_ep, best_pv = v, ep, pv
+                if not a.val_only: best_test = predict(model, G["test"], dev)
                 if a.save_models:
                     best_state = {n: t.detach().cpu().clone() for n, t in model.state_dict().items()}
-                    best_val = predict(model, G["val"], dev)
+                    best_val = pv
             if ep == 1: print(f"model {k}: epoch 1 took {time.time() - t0:.1f}s", flush=True)
+        if a.val_only:
+            roc, pr, n = macro(Y["val"], best_pv); os.makedirs("results/tuning", exist_ok=True)
+            out = {"model": a.name, "split": a.split, "seed": a.seed, "val_macro_roc_auc": roc, "val_macro_pr_auc": pr,
+                   "labels_scored": n, "best_epoch": best_ep, "epochs": a.epochs, "seconds": round(time.time() - t0), "hparams": hp}
+            json.dump(out, open(f"results/tuning/{a.name}_{a.split}_s{a.seed}.json", "w"), indent=2); print(json.dumps(out)); return
         if a.save_models:
             torch.save({"state_dict": best_state, "labels": labels, "epoch": best_ep, "val_roc": best,
-                        "config": "OpenPOM example configuration (MPNNPOM defaults in src/pom_torch.py)"}, f"{root}/m{k}.pt")
+                        "hparams": hp, "config": "OpenPOM example configuration (DEFAULT_HP in src/pom_torch.py) unless hparams says otherwise"},
+                       f"{root}/m{k}.pt")
             np.save(f"{root}/m{k}_val_preds.npy", best_val)
         np.save(done, best_test); preds.append(best_test)
         print(f"model {k} done: best val ROC {best:.4f} at epoch {best_ep}, {time.time() - t0:.0f}s", flush=True)
@@ -208,7 +233,7 @@ def main():
         f"results/{a.name}_{a.split}_s{a.seed}_preds.csv", index=False)
     roc, pr, n = macro(Y["test"], P)
     out = {"model": a.name, "split": a.split, "seed": a.seed, "macro_roc_auc": roc, "macro_pr_auc": pr, "labels_scored": n,
-           "ensemble": len(preds), "epochs": a.epochs,
+           "ensemble": len(preds), "epochs": a.epochs, "hparams": hp,
            "note": "OpenPOM's model rebuilt in plain PyTorch (src/pom_torch.py), checked against the DGL original by src/pom_equivalence.py"}
     json.dump(out, open(f"results/{a.name}_{a.split}_s{a.seed}.json", "w"), indent=2); print(json.dumps(out))
 

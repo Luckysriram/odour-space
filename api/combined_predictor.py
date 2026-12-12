@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np, torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pom_torch import MPNNPOM
+from pom_torch import build_model
 from api.pom_features import featurize
 
 class OpenPOMEnsemble:
@@ -21,7 +21,7 @@ class OpenPOMEnsemble:
         for p in paths:
             d = torch.load(p, map_location="cpu", weights_only=False)
             if list(d["labels"]) != list(labels): raise ValueError(f"{p}: label order differs from the Chemprop model")
-            m = MPNNPOM(len(labels)); m.load_state_dict(d["state_dict"]); self.models.append(m.eval())
+            m = build_model(len(labels), d.get("hparams")); m.load_state_dict(d["state_dict"]); self.models.append(m.eval())
 
     @staticmethod
     def _batch(smiles_list):
