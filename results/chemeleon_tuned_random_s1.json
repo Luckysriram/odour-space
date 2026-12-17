@@ -1,0 +1,8 @@
+{
+  "model": "chemeleon_tuned",
+  "split": "random",
+  "seed": 1,
+  "macro_roc_auc": 0.887604884376226,
+  "macro_pr_auc": 0.3694862708693664,
+  "labels_scored": 137
+}

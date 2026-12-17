@@ -1,0 +1,17 @@
+{
+  "model": "chemeleon",
+  "config": 16,
+  "split": "scaffold",
+  "seed": 0,
+  "val_macro_roc_auc": 0.7652595689280628,
+  "val_macro_pr_auc": 0.15459927368801105,
+  "seconds": 1370,
+  "hparams": {
+    "max_lr": 0.0003,
+    "ffn_hidden_dim": 2048,
+    "ffn_num_layers": 3,
+    "dropout": 0.3,
+    "batch_size": 128,
+    "epochs": 60
+  }
+}

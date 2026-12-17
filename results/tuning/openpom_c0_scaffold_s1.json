@@ -1,0 +1,11 @@
+{
+  "model": "openpom",
+  "config": 0,
+  "split": "scaffold",
+  "seed": 1,
+  "val_macro_roc_auc": 0.7859995120632925,
+  "val_macro_pr_auc": 0.1944784036925773,
+  "seconds": 321,
+  "hparams": {},
+  "best_epoch": 25
+}

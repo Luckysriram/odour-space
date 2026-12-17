@@ -1,0 +1,24 @@
+{
+  "model": "openpom",
+  "config": 7,
+  "split": "scaffold",
+  "seed": 0,
+  "val_macro_roc_auc": 0.7655967992228732,
+  "val_macro_pr_auc": 0.18234353367712441,
+  "seconds": 294,
+  "hparams": {
+    "lr": 0.0005,
+    "p": 0.05,
+    "d": 64,
+    "steps": 7,
+    "ffn_hidden": [
+      392,
+      392
+    ],
+    "ffn_emb": 256,
+    "weight_decay": 0.0001,
+    "batch": 64,
+    "edge_out": 64
+  },
+  "best_epoch": 61
+}

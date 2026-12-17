@@ -1,0 +1,11 @@
+{
+  "config": 5,
+  "hparams": {
+    "max_lr": 0.001,
+    "ffn_hidden_dim": 2048,
+    "ffn_num_layers": 1,
+    "dropout": 0.0,
+    "batch_size": 32,
+    "epochs": 60
+  }
+}
