@@ -55,6 +55,7 @@ Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt str
 | Chemprop D-MPNN + RDKit descriptors (depth 5, hidden 600, dropout 0.2, 5-model ensemble) | 0.876 ± 0.007 / 0.357 | 0.790 ± 0.002 / 0.184 |
 | **Same, descriptor inputs clipped to ±5 SD at prediction time** (served) | 0.879 ± 0.006 / 0.361 | **0.798 ± 0.004** / 0.188 |
 | CheMeleon (pretrained foundation model, fine-tuned, 5-model ensemble) | 0.884 ± 0.004 / 0.372 | 0.777 ± 0.007 / **0.206** |
+| CheMeleon, tuned on validation (FFN 2048, batch 32, 60 epochs) | 0.887 ± 0.010 / 0.386 | 0.787 ± 0.004 / 0.211 |
 | OpenPOM's model (rebuilt in PyTorch, verified against the original; 5-model ensemble) | 0.886 ± 0.006 / 0.372 | 0.786 ± 0.005 / 0.191 |
 | 50/50 average of OpenPOM and served Chemprop (served until 0.10) | 0.889 ± 0.006 / 0.384 | 0.798 ± 0.004 / 0.205 |
 | **Blend chosen on validation: Chemprop 0.1, Chemprop + 3D shape 0.3, CheMeleon 0.5, OpenPOM 0.1** (served) | **0.891 ± 0.006 / 0.387** | **0.807 ± 0.004 / 0.215** |
@@ -70,6 +71,8 @@ Smell search on molecules the model never trained on: precision@10 0.45 for one 
 A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it doesn't pass the gate and isn't served. OpenPOM's architecture (rebuilt without DGL; its weights reproduce the original's outputs to 1e-7) does the same on random but passes the gate; averaged with Chemprop it matches Chemprop on scaffold ROC and beats everything else (`results/combine_models.md`).
 
 Against an independent trained panel (Dravnieks 1985, 87 matched descriptors), predictions from a model that never saw those molecules correlate with the panel's ratings (Spearman 0.31 on average; floral 0.68, sweet 0.62) better than our own recorded labels do (0.23) (`results/dravnieks_eval.md`).
+
+Hyperparameter tuning on validation only (`results/tuning/`): OpenPOM's recipe was already the best of 17; CheMeleon gained from a wider head and longer training (above), which lifts the blend by about 0.001–0.003 ROC and 0.007 random PR. The served blend still uses the untuned CheMeleon.
 
 Full table: `results/results_table.md`. The scaffold split puts the 45% of molecules with no ring (one shared empty scaffold) in training, so its test set is ring-containing molecules only.
 
