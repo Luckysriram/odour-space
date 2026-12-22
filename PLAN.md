@@ -217,6 +217,21 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Best: floral 0.68, sweet 0.62, citrus 0.62, fruity 0.58, herbal 0.56, camphor 0.52, rose 0.52, vanilla 0.51. Cheesy, bitter, apple and cognac are around 0 or negative even for recorded labels: the two panels use these words differently.
    - Caveat on "model beats labels": a graded probability can correlate better with a graded rating than any 0/1 label can, so this shows the probabilities carry real 'how much' information, not that the model corrects the labels.
 
+## Phase 8 (proposed, not yet agreed): from a good model to something people can use
+
+Drafted 2026-12-22 as options to choose from, in rough order of usefulness; none of it is started. Still open from phase 7: serving the tuned CheMeleon (step 28) needs a Kaggle run of `colab/serve_chemeleon_kaggle.ipynb`.
+
+Gate for every step: the served blend's test numbers must not drop, and `pytest tests` must pass.
+
+31. Installable package + command line. `pip install -e .`, then `smell predict "CCOC(=O)C"`, `smell predict molecules.csv -o out.csv`, `smell similar "..."`. Wraps the existing predictors; no server needed. Exit codes and a stable CSV schema so it can be scripted.
+32. ONNX export of the served blend (`src/export_onnx.py`). Gate: max |ONNX - PyTorch| < 1e-3 on the random_s0 test set; record size and load time against the current checkpoints.
+33. Demo page: name or drawn structure as input (PubChem name lookup, server-side, cached), 2-3 molecules side by side, and a downloadable PNG/PDF report of a prediction.
+34. Mixtures. Pyrfume mixture datasets; a simple baseline (weighted average of component profiles) against a model that sees the mixture. Honest reporting if the baseline wins.
+35. Directed edits ("more fruity, less green"): enumerate small, chemically sane edits of a query molecule, score each with the served blend, rank by the requested profile change. Builds on src/smell_search.py and the attribution code.
+36. Ingredient context: mark whether a molecule appears on public flavour/fragrance reference lists. Public lists only; licence-restricted sources stay out of the repo as before.
+37. Per-molecule uncertainty note in plain language: nearest training molecules, whether the four models disagree, and what that means for trust. Extends the existing novelty bins.
+38. Feedback: a `/feedback` endpoint and a demo control to flag a wrong prediction. Stored for review, never trusted automatically; a documented path from flags to a retrain.
+
 **Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 
 ## 5. Decisions needed from you
