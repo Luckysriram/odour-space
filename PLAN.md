@@ -217,22 +217,35 @@ Takeaways: descriptors are what close the gap. The graph alone doesn't beat desc
    - Best: floral 0.68, sweet 0.62, citrus 0.62, fruity 0.58, herbal 0.56, camphor 0.52, rose 0.52, vanilla 0.51. Cheesy, bitter, apple and cognac are around 0 or negative even for recorded labels: the two panels use these words differently.
    - Caveat on "model beats labels": a graded probability can correlate better with a graded rating than any 0/1 label can, so this shows the probabilities carry real 'how much' information, not that the model corrects the labels.
 
-## Phase 8 (proposed, not yet agreed): from a good model to something people can use
-
-Drafted 2026-12-22 as options to choose from, in rough order of usefulness; none of it is started. Still open from phase 7: serving the tuned CheMeleon (step 28) needs a Kaggle run of `colab/serve_chemeleon_kaggle.ipynb`.
+## Phase 8: from a good model to something people can use (added 2026-12-22)
 
 Gate for every step: the served blend's test numbers must not drop, and `pytest tests` must pass.
 
-31. Installable package + command line. `pip install -e .`, then `smell predict "CCOC(=O)C"`, `smell predict molecules.csv -o out.csv`, `smell similar "..."`. Wraps the existing predictors; no server needed. Exit codes and a stable CSV schema so it can be scripted.
-32. ONNX export of the served blend (`src/export_onnx.py`). Gate: max |ONNX - PyTorch| < 1e-3 on the random_s0 test set; record size and load time against the current checkpoints.
-33. Demo page: name or drawn structure as input (PubChem name lookup, server-side, cached), 2-3 molecules side by side, and a downloadable PNG/PDF report of a prediction.
-34. Mixtures. Pyrfume mixture datasets; a simple baseline (weighted average of component profiles) against a model that sees the mixture. Honest reporting if the baseline wins.
-35. Directed edits ("more fruity, less green"): enumerate small, chemically sane edits of a query molecule, score each with the served blend, rank by the requested profile change. Builds on src/smell_search.py and the attribution code.
+31. [x] Installable package + command line. `pip install -e .`, then `smell predict "CCOC(=O)C"`, `smell predict molecules.csv -o out.csv`, `smell similar "..."`. Wraps the existing predictors; no server needed. Exit codes and a stable CSV schema so it can be scripted.
+32. [x] ONNX export of the served blend (`src/export_onnx.py`). Gate: max |ONNX - PyTorch| < 1e-3 on the random_s0 test set; record size and load time against the current checkpoints.
+   - [Verification](results/phase8/onnx.json) passed on all 67,896 outputs. Maximum absolute error 1.79e-7. Both fresh runs scored 0.886095 ROC and 0.394245 AP. The historical 0.394659 AP differs slightly from both reruns. Cause unverified.
+   - CPU load 0.566 s PyTorch vs 1.273 s ONNX. Checkpoints 180.0 MB vs graph 273.8 MB. Warm single 298 vs 61 ms, batch of 16 1,684 vs 826 ms. [Portable CPU inference](docs/onnx.md).
+33. [x] Demo page: name or drawn structure as input (PubChem name lookup, server-side, cached), 2-3 molecules side by side, and a downloadable PNG/PDF report of a prediction.
+34. [x] Mixtures. Pyrfume mixture datasets; a simple baseline (weighted average of component profiles) against a model that sees the mixture. Honest reporting if the baseline wins.
+   - [Offline benchmark](results/phase8/mixtures/README.md) on 151,022 Sisson pairs, 198 Ma panel pairs and 235 Snitz comparisons. Averaging beats full pair ridge on AP for 67 of 78 labels. Pair ridge improves top-1 accuracy, but most of the gain comes from fitting the average alone. No model promoted.
+35. [x] Directed edits ("more fruity, less green"): enumerate small, chemically sane edits of a query molecule, score each with the served blend, rank by the requested profile change. Builds on src/smell_search.py and the attribution code.
+   - [Results](results/phase8/edits.md). Served-blend scoring via POST /edits and demo controls. Top-ranked edit had the requested recorded label in 98/148 eligible held-out catalog cases, against 46.8% for uniform selection. No retraining.
 36. Ingredient context: mark whether a molecule appears on public flavour/fragrance reference lists. Public lists only; licence-restricted sources stay out of the repo as before.
 37. Per-molecule uncertainty note in plain language: nearest training molecules, whether the four models disagree, and what that means for trust. Extends the existing novelty bins.
 38. Feedback: a `/feedback` endpoint and a demo control to flag a wrong prediction. Stored for review, never trusted automatically; a documented path from flags to a retrain.
 
-**Stretch:** ONNX export, GraphNOSE comparison, Pyrfume mixtures, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
+**Stretch:** GraphNOSE comparison, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
+
+### Supporting scientific validation (in progress)
+
+- [x] Freeze whole-scaffold cross-validation folds and test identity separation.
+- [x] Run fingerprint baselines, select blend weights within each fold and evaluate source-aware missing-label masking.
+- [x] Audit the deployed model per descriptor and bootstrap Dravnieks correlations by molecule.
+- [x] Freeze a small Keller descriptor reserve. Only eight molecules survive both exclusions.
+- [ ] Train fresh neural ensembles on the five folds. Fit calibration and blend weights separately per fold.
+- [ ] Expand the independent descriptor cohort before final evaluation.
+
+[Protocol, files and results](results/phase8/README.md)
 
 ## 5. Decisions needed from you
 - ~~Scaffold-split handling (issue C)~~: kept as-is. ~~README numbers~~: replaced with the fixed-split results.

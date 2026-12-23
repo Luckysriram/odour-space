@@ -4,16 +4,60 @@ Predict what a molecule smells like from its structure: SMILES in, probabilities
 
 ![Demo: predicting odour descriptors, nearest-smelling molecules and the odour map](docs/demo.gif)
 
+## Command line
+
+Install from this directory in a virtual environment. The commands use local checkpoints and require no server.
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e .
+smell predict "CCOC(=O)C" -k 5
+smell similar "CCCS" -k 3
+smell predict molecules.csv -o out.csv
+smell predict molecules.csv --probabilities -o full.csv
+```
+
+Single-molecule output is JSON. Similarity uses the learned embedding. Batch input accepts a UTF-8 .csv file with a smiles column or - for stdin, up to 5,000 rows and 2 MB. By default output goes to stdout. The -o option creates a new file and refuses overwrites.
+
+CSV columns in order are `input,smiles,error,in_dataset,known_labels,likely_labels,top_5,top_families,max_train_similarity,novelty`. The --probabilities flag appends all 138 descriptor columns. Invalid molecules retain their rows with an error message. Exit status 0 indicates successful processing including row-level errors, 1 indicates a file or runtime failure, and 2 indicates invalid arguments, an invalid single SMILES or a rejected batch.
+
+## Standalone ONNX inference
+
+The [ONNX guide](docs/onnx.md) covers CPU inference, export and the full 492-molecule parity check. The optional standalone runner returns calibrated odour probabilities. The web API and the `smell` command continue to use the original models.
+
+## Directed molecular edits
+
+After a prediction, open **Explore molecular edits**. Choose a descriptor under **More**, **Less** or both and press **Find edits**. For example, select ethyl butyrate and request more fruity and less green. Select **View prediction** on a result to inspect the whole profile. Add the original to comparison first if you want to see them side by side.
+
+```bash
+curl -X POST http://localhost:8000/edits -H "Content-Type: application/json" -d '{"smiles":"CCCC(=O)OCC","more":["fruity"],"less":["green"],"k":5}'
+```
+
+The API accepts up to three descriptor names per direction and 1–10 results. It requires the four-ensemble blend. Each target must improve by at least 0.1 percentage point. Values in the API are fractions, so a delta of -0.05 means a decrease of five percentage points. The edit site is a zero-based atom index in the returned SMILES. Use it with `/depict?smiles=...&site=...` to see the change.
+
+[Method, limits and catalog evaluation](results/phase8/edits.md)
+
 ## Run the demo
+
+Choose **SMILES**, **Name** or **Draw**. Name queries go to PubChem through the server. Successful lookups are cached in memory (512 entries per process). Check the returned structure and CID for ambiguous names. The other input modes work offline.
+
+The sketcher supports neutral C, N, O, S, P, F, Cl, Br and I with implicit hydrogens and single, double or triple bonds. Tap to extend a chain, select an atom to branch, or drag between existing atoms to close a ring. Benzene starts a new ring template. Undo restores the previous sketch. Use SMILES for charged atoms. The predictor ignores stereochemistry.
+
+Choose **Add to comparison** on each result to compare up to three distinct canonical structures. The table shows the union of their top five descriptors, using all 138 probabilities to fill the rows. Comparisons last until removed or the page reloads. **Download PDF** and **Download PNG** export the displayed molecule, including its structure, ten leading descriptors, family scores and available confidence and perception estimates.
+
 ```bash
 docker build -t smell-api . && docker run -p 8000:8000 smell-api
 # open http://localhost:8000 (demo page) or http://localhost:8000/docs (API)
 ```
 Without Docker: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-api.txt`, then `uvicorn api.app:app`.
-The image is CPU-only (about 520 MB compressed). The model files ship in the repo (`api/models/chemprop/`, `api/chemprop_assets.npz`, about 24 MB), so nothing is trained at build time.
+The image is CPU-only (about 520 MB compressed). The model files ship in the repo (`api/models/` contains about 180 MB of weights and metadata), so nothing is trained at build time.
 
 | Endpoint | What it returns |
 |---|---|
+| `POST /edits` | Single-edit neighbours ranked by predicted descriptor changes |
+| `GET /resolve?name=vanillin` | PubChem title, CID and SMILES |
+| `POST /sketch` | atoms and indexed bonds, e.g. `{"atoms":["C","O"],"bonds":[[0,1,1]]}`, to validated canonical SMILES |
+| `GET /report/pdf?smiles=CCO` or `/report/png?smiles=CCO` | downloadable single-molecule profile |
 | `GET /` | demo page: SMILES box, example molecules, label bars, neighbours, 2D odour map |
 | `POST /predict` `{"smiles", "top_k"}` | top-k descriptor probabilities; `likely_labels` (above a cut-off chosen on validation); all 20 odour families (`data/label_taxonomy.csv`) ranked; `confidence` (similarity to the training set and how often confident predictions were right at that similarity in testing); `perception` (estimated intensity and pleasantness on the Keller 2016 panel's 0–100 scale; rough, cross-validated r ≈ 0.6); for molecules in the training data, their known labels |
 | `GET /neighbours?smiles=&k=` | nearest known molecules in the model's learned embedding, with their labels and map position |
@@ -45,7 +89,18 @@ The first build takes a few minutes. The tunnel only starts once the API is heal
 
 Both containers restart on reboot (`restart: unless-stopped`). The API isn't published on any host port; only the tunnel reaches it. The first build downloads about 520 MB.
 
-## Results
+## Phase 8 evaluation
+
+The [five-fold scaffold benchmark and calibration audit](results/phase8/README.md) cover 2,728 distinct ring-containing test molecules. The radius-2 Morgan baseline scores 0.773 macro ROC-AUC and 0.190 macro average precision. Neural retraining on these folds is pending.
+
+### Mixture experiments
+
+[Step 34 results and reproduction](results/phase8/mixtures/README.md) compare equal-weight profiles with learned mixture models. Across 151,022 binary pairs, averaging wins on macro average precision (0.184 vs 0.142), while pair ridge more often places a recorded descriptor first (58.7% vs 48.4%). Separate human-panel tests cover intensity, pleasantness and similarity. The live predictor still accepts individual molecules only.
+
+## Historical results through Phase 7
+
+The three historical scaffold tests share 480 of 492 molecules pairwise. For the four-model blend, prefer the [per-run validation choices](results/blend.md) for comparison. They score 0.8903 / 0.3886 random and 0.8053 / 0.2120 scaffold. The deployed weights used pooled validation across runs, where some molecules are test examples in other runs. The tables below describe the original experiments.
+
 Macro ROC-AUC / PR-AUC, mean ± sd of 3 seeds, 492 test molecules after salt stripping and deduplication:
 
 | Model | Random split | Scaffold split |
@@ -68,7 +123,7 @@ Atom maps: on molecules the model never trained on, the atom whose deletion most
 
 Smell search on molecules the model never trained on: precision@10 0.45 for one descriptor (base rate 0.04). Substitutes ranked by recorded labels against the query's predicted profile share 0.29 label Jaccard with it at Tanimoto < 0.4, against 0.15 for the most similar structure, and cross musk classes (`results/smell_search.md`).
 
-A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it doesn't pass the gate and isn't served. OpenPOM's architecture (rebuilt without DGL; its weights reproduce the original's outputs to 1e-7) does the same on random but passes the gate; averaged with Chemprop it matches Chemprop on scaffold ROC and beats everything else (`results/combine_models.md`).
+A pretrained foundation model (CheMeleon) is the best on the random split and has the best PR-AUC on both, but ranks new ring systems worse (scaffold ROC 0.777, below the baseline on one seed), so it failed the original standalone selection criterion. It now contributes 50% of the served blend. OpenPOM's architecture (rebuilt without DGL; its weights reproduce the original's outputs to 1e-7) does the same on random but passes the gate; averaged with Chemprop it matches Chemprop on scaffold ROC and beats everything else (`results/combine_models.md`).
 
 Against an independent trained panel (Dravnieks 1985, 87 matched descriptors), predictions from a model that never saw those molecules correlate with the panel's ratings (Spearman 0.31 on average; floral 0.68, sweet 0.62) better than our own recorded labels do (0.23) (`results/dravnieks_eval.md`).
 

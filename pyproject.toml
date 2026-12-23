@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odour-space"
+version = "0.10.0"
+description = "Predict odour descriptors and find neighbouring molecules locally"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+smell = "api.cli:main"
+
+[tool.setuptools]
+packages = ["api", "src", "data"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-api.txt"]}
+
+[tool.setuptools.package-data]
+api = ["*.json", "*.joblib", "*.npz", "models/*.json", "models/*/*.json", "models/*/*.pt", "static/*.html", "static/*.js", "static/*.css"]
+data = ["label_taxonomy.csv"]

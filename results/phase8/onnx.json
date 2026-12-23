@@ -1,0 +1,33 @@
+{
+  "split": "random_s0",
+  "molecules": 492,
+  "labels": 138,
+  "max_abs_error": 1.7881393432617188e-07,
+  "mean_abs_error": 2.3672182436484945e-08,
+  "tolerance": 0.001,
+  "threads": 2,
+  "batch_size": 16,
+  "provider": "CPUExecutionProvider",
+  "sha256": "b42c8d842ac7a6414ad0f10881ea317fe3b13c67806b0263c36641e079ab89c4",
+  "rdkit": "2026.09.2",
+  "pytorch": {
+    "version": "2.8.0+cpu",
+    "load_s": 0.5657493999460712,
+    "bytes": 179982945,
+    "roc_auc": 0.8860948491159387,
+    "average_precision": 0.39424524625760615,
+    "labels_scored": 136,
+    "warm_1_ms": 297.95269994065166,
+    "warm_16_ms": 1683.9157999493182
+  },
+  "onnx": {
+    "version": "1.22.1",
+    "load_s": 1.2731257999548689,
+    "bytes": 273783780,
+    "roc_auc": 0.8860948491159387,
+    "average_precision": 0.39424524625760615,
+    "labels_scored": 136,
+    "warm_1_ms": 60.70030003320426,
+    "warm_16_ms": 826.0561999632046
+  }
+}

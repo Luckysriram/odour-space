@@ -1,0 +1,14 @@
+{
+  "heldout": 984,
+  "generated": 14310,
+  "capped_queries": 20,
+  "no_edits": 1,
+  "unsupported": 29,
+  "unique_pairs": 119,
+  "differing_labels": 897,
+  "correct": 558,
+  "ties": 1,
+  "ranking_queries": 148,
+  "top_hit": 0.6621621621621622,
+  "random_hit": 0.4679054054054053
+}

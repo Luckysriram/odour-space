@@ -49,5 +49,5 @@ if [ "${VAL_PREDS:-0}" = 1 ]; then
   chemprop predict --test-path ${P}_val.csv --smiles-columns smiles \
     --model-paths $OUT --preds-path results/${NAME}_${KIND}_s${SEED}_val_preds.csv "${FEAT[@]}" "${DESC[@]}" ${PREDICT_EXTRA:-}
 fi
-python src/score_preds.py data/splits/${KIND}_s${SEED}_test.csv results/${NAME}_${KIND}_s${SEED}_preds.csv \
+python src/score_preds.py ${P}_test.csv results/${NAME}_${KIND}_s${SEED}_preds.csv --descriptor-prefix "${DESC_PREFIX:-}" \
   --name $NAME --split $KIND --seed $SEED

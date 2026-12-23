@@ -8,3 +8,7 @@ data
 colab
 **/__pycache__
 api/model.joblib
+
+build
+dist
+*.egg-info

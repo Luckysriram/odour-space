@@ -1,0 +1,22 @@
+{
+  "behavior.csv": {
+    "url": "https://raw.githubusercontent.com/pyrfume/pyrfume-data/8054ea98ed675005ec10e67359902f500e4911b0/ma_2021/behavior.csv",
+    "sha256": "d052a4865e467670373825dd7bea616c7f4ea5c0c32946eebe490cad16e13a71"
+  },
+  "molecules.csv": {
+    "url": "https://raw.githubusercontent.com/pyrfume/pyrfume-data/8054ea98ed675005ec10e67359902f500e4911b0/ma_2021/molecules.csv",
+    "sha256": "265712175aca46d117c593680f0f526b4653c53a0d9a8027f8f84c187c3ded6b"
+  },
+  "snitz_behavior.csv": {
+    "url": "https://raw.githubusercontent.com/pyrfume/pyrfume-data/8054ea98ed675005ec10e67359902f500e4911b0/snitz_2013/behavior.csv",
+    "sha256": "24b2006a0541c6b7ddd77e503136785dbdcfdfd7ac13b3d427871292e3dc5904"
+  },
+  "snitz_molecules.csv": {
+    "url": "https://raw.githubusercontent.com/pyrfume/pyrfume-data/8054ea98ed675005ec10e67359902f500e4911b0/snitz_2013/molecules.csv",
+    "sha256": "9c329c4ea67093b0f24c45bfce9653eedcd83565f6624ae8e61e759b7358d08e"
+  },
+  "full.json": {
+    "url": "https://raw.githubusercontent.com/odor-pair/odor-pair/6e2b4967eaeb7a9fd268a86e9c6e3ad3a704b12a/dataset/full.json",
+    "sha256": "0593387aa13e861b1497676fe7f9b7e83b7202c52006955edce59b542dcf366d"
+  }
+}

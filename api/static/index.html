@@ -100,16 +100,38 @@ canvas { width: 100%; height: 520px; display: block; border-radius: 8px; }
 footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
+<link rel="stylesheet" href="/static/studio.css">
 </head>
 <body>
 <div class="viz-root">
 <main>
   <header>
     <h1>Smell predictor</h1>
-    <p class="sub">Type a molecule as SMILES and get probabilities for 138 odour descriptors, the most similar-smelling known molecules, and its place on an odour map. <span id="model"></span></p>
+    <p class="sub">Explore 138 odour descriptors, compare molecules and find similar scents. <span id="model"></span></p>
   </header>
 
   <section class="card" aria-label="Input">
+    <div class="modes" role="group" aria-label="Input method">
+      <button data-mode="f" aria-pressed="true">SMILES</button>
+      <button data-mode="byname" aria-pressed="false">Name</button>
+      <button data-mode="sketch" aria-pressed="false">Draw</button>
+    </div>
+    <form id="byname" hidden>
+      <input type="text" id="query" placeholder="e.g. vanillin or caffeine" aria-label="Molecule name" maxlength="160" required>
+      <button class="primary">Find &amp; predict</button>
+      <span class="sub">Name searches are sent to PubChem. Check the returned structure for ambiguous names.</span>
+    </form>
+    <div id="sketch" hidden>
+      <div class="tools">
+        <label>Atom <select id="element"><option>C</option><option>N</option><option>O</option><option>S</option><option>P</option><option>F</option><option>Cl</option><option>Br</option><option>I</option></select></label>
+        <label>Bond <select id="order"><option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option></select></label>
+        <button id="ring">Benzene</button><button id="erase" aria-pressed="false">Erase</button>
+        <button id="undo">Undo</button><button id="clear">Clear</button>
+        <button class="primary" id="useSketch">Predict drawing</button>
+      </div>
+      <svg id="board" viewBox="0 0 700 260" aria-label="Molecule drawing area"></svg>
+      <p class="sub">Tap to place atoms. Each new atom bonds to the highlighted one. Select an atom to branch, drag between atoms to connect them, or tap a bond to change its order. Hydrogens are implicit.</p>
+    </div>
     <form id="f">
       <label class="sr-only" for="smiles">SMILES</label>
       <input id="smiles" type="text" value="COc1cc(C=O)ccc1O" autocomplete="off" spellcheck="false" placeholder="e.g. COc1cc(C=O)ccc1O">
@@ -119,15 +141,38 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
     <div class="batch"><label for="csv">Or predict a whole CSV (a <code>smiles</code> column, up to 5,000 rows):</label>
       <input id="csv" type="file" accept=".csv,text/csv"> <span id="csvmsg" class="sub"></span></div>
     <div class="notice" id="stereo"><b>Stereo is ignored.</b> The model was trained without stereochemistry, so mirror-image molecules such as (R)-carvone (spearmint) and (S)-carvone (caraway) get the same prediction.</div>
+    <div class="sub" role="status" id="progress"></div>
     <div class="error" id="err" role="alert"></div>
   </section>
 
-  <section class="card grid2" aria-label="Prediction">
+  <section class="card" aria-label="Prediction">
+    <div class="resultHead"><strong id="identity">Prediction</strong>
+      <div class="tools"><button id="pin" disabled>Add to comparison</button>
+      <button data-report="png" disabled>Download PNG</button><button data-report="pdf" disabled>Download PDF</button></div>
+    </div>
+    <div class="grid2">
     <div class="mol"><img id="depict" alt="2D structure of the molecule"><div class="svgwrap" id="explsvg" hidden></div><div class="expl" id="expl" hidden></div><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
     <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="fams" id="fams" aria-label="Top odour families"></div><div class="perc" id="perc"></div><div class="bars" id="bars"><p class="empty">Loading…</p></div>
-      <p class="legend-note">Bar = predicted probability (<span id="modeldesc">model ensemble</span>). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div>
+      <p class="legend-note">Bar = predicted probability (<span id="modeldesc">model ensemble</span>). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div></div>
   </section>
 
+  <section id="comparison" class="card" hidden>
+    <div class="maphead"><h2>Compare odours</h2><button id="resetCompare">Clear comparison</button></div>
+    <p class="sub" id="compareNote"></p>
+    <div class="scroll"><table id="matrix"></table></div>
+  </section>
+  <section class="card" aria-label="Directed edits" id="edit-card" hidden>
+    <h2>Explore molecular edits</h2>
+    <p class="sub">Change one part of <strong id="edit-source"></strong> and see how the predicted odour shifts. Choose one or both directions.</p>
+    <form id="edit-form">
+      <label>More<select id="more"></select></label>
+      <label>Less<select id="less"></select></label>
+      <button class="primary" id="find-edits">Find edits</button>
+    </form>
+    <p class="sub" id="edit-status" role="status"></p>
+    <div id="edit-results"></div>
+    <p class="legend-note">The highlighted atom marks the edit or the attachment site of a removed group. Predictions ignore stereo. Small shifts may be noise. Structural validity does not establish feasibility or safety.</p>
+  </section>
   <section class="card" aria-label="Nearest neighbours">
     <h2>Smells most like <span class="sub">(nearest known molecules in the model's learned odour space; click one to predict it)</span></h2>
     <div class="neigh" id="neigh"></div>
@@ -175,24 +220,12 @@ for (const [name, smi] of EXAMPLES) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = name;
   b.onclick = () => { $("smiles").value = smi; run(smi); }; $("examples").appendChild(b);
 }
-$("f").onsubmit = e => { e.preventDefault(); run($("smiles").value.trim()); };
+
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
   if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail; } catch (_) {} throw new Error(d); }
   return r.json();
-}
-
-async function run(smi) {
-  $("err").textContent = "";
-  $("stereo").classList.toggle("show", /[@\/\\]/.test(smi));
-  try {
-    const [p, n, sub] = await Promise.all([
-      api("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({smiles: smi, top_k: 10})}),
-      api("/neighbours?" + new URLSearchParams({smiles: smi, k: 8})),
-      SEARCH ? api("/substitutes?" + new URLSearchParams({smiles: smi, k: 8})) : null]);
-    current = {p, n, sub}; render(); drawMap();
-  } catch (e) { $("err").textContent = "Couldn't predict: " + e.message; }
 }
 
 async function explainLabel(label) {
@@ -246,10 +279,11 @@ $("sf").addEventListener("submit", e => { e.preventDefault(); searchSmell(); });
 
 function render() {
   const {p, n} = current;
+  renderTools();
   $("depict").src = "/depict?" + new URLSearchParams({smiles: p.smiles, size: 260, dark: isDark()});
   $("canon").textContent = p.smiles;
-  $("known").innerHTML = p.in_dataset ? `<b>In the training data.</b> Known labels: ${p.known_labels.join(", ")}`
-                                      : "Not in the training data: this is a genuine prediction.";
+  $("known").innerHTML = p.in_dataset ? `<b>In the reference catalog.</b> Known labels: ${p.known_labels.join(", ")}`
+                                      : "Outside the reference catalog.";
   $("top-k").textContent = "(top 10 of 138)";
   $("fams").innerHTML = p.families.slice(0, 4).map(f => `<span title="highest member: ${f.top_label}"><b>${f.family}</b> ${(f.probability * 100).toFixed(0)}%</span>`).join("");
   const q = p.perception;
@@ -262,7 +296,7 @@ function render() {
   const cut = p.likely_labels ? CUT : null;
   const known = new Set(p.known_labels || []);
   $("depict").hidden = false; $("explsvg").hidden = true; $("expl").hidden = true; selected = null;
-  $("bars").innerHTML = p.labels.map(l => `<div class="bar" data-l="${l.label}"><span>${EXPLAIN ? `<button type="button" class="lab" title="Show which atoms drive this">${l.label}</button>` : l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
+  $("bars").innerHTML = p.labels.slice(0,10).map(l => `<div class="bar" data-l="${l.label}"><span>${EXPLAIN ? `<button type="button" class="lab" title="Show which atoms drive this">${l.label}</button>` : l.label} ${known.has(l.label) ? '<span class="known-mark" title="known label">✓</span>' : ""}</span>
     <div class="track"><div class="fill" style="width:${(l.probability * 100).toFixed(1)}%"></div>${cut ? `<div class="cut" style="left:${cut * 100}%"></div>` : ""}</div>
     <span class="val">${(l.probability * 100).toFixed(0)}%</span></div>`).join("");
   for (const b of document.querySelectorAll(".bar .lab")) b.onclick = () => explainLabel(b.closest(".bar").dataset.l);
@@ -333,6 +367,10 @@ cv.addEventListener("click", () => { if (hoverIdx >= 0) { const s = MAP.smiles[h
 window.addEventListener("resize", drawMap);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (current) render(); drawMap(); });
 
+</script>
+<script src="/static/studio.js"></script>
+<script src="/static/edits.js"></script>
+<script>
 (async () => {
   try {
     const h = await api("/health");
@@ -345,6 +383,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
                                       : both ? "50/50 average of Chemprop D-MPNN + RDKit 2D descriptors and OpenPOM's MPNN (rebuilt in PyTorch)"
                                       : h.model.startsWith("chemprop") ? "Chemprop D-MPNN + RDKit 2D descriptors" : "logistic regression on Morgan fingerprints";
     CUT = h.likely_threshold; EXPLAIN = blend || h.model.startsWith("chemprop"); SEARCH = h.search;
+    if (h.edits) setupEdits(h.label_names);
     if (SEARCH) {
       $("subs-card").hidden = false; $("search-card").hidden = false;
       $("labs").innerHTML = h.label_names.map(l => `<option value="${l}">`).join("");
@@ -359,7 +398,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
       $("mapnote").textContent = "Hover a point to see the molecule and its labels; click to predict it. 80% of these molecules trained the model, so clusters look tighter than they would for new molecules.";
     } else { document.querySelector('[aria-label="Odour map"]').style.display = "none"; }
   } catch (e) { $("err").textContent = "API not reachable: " + e.message; }
-  run($("smiles").value);
+  if (!generation) run($("smiles").value);
 })();
 </script>
 </body>

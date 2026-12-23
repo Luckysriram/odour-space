@@ -6,6 +6,10 @@ Falls back to the logistic-regression baseline (api/model.joblib, api/train_and_
 are missing, or when MODEL_KIND=logreg. Endpoints and response shapes are the same for both."""
 import os, sys
 from pathlib import Path
+from typing import Literal
+from fastapi.staticfiles import StaticFiles
+from api.demo_inputs import lookup, Sketch
+from api.edits import EditRequest, directed_edits
 import joblib, numpy as np
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
@@ -129,6 +133,32 @@ CONF_PATH = HERE / "confidence.json"
 confidence = Confidence(CONF_PATH) if CONF_PATH.exists() else None
 app = FastAPI(title="Smell predictor", version=VERSION)
 
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+
+
+@app.get("/resolve")
+def resolve(name: str = Query(min_length=1, max_length=160)):
+    key = " ".join(name.split()).lower()
+    if not key or key in (".", ".."):
+        raise HTTPException(422, "Enter a molecule name.")
+    result = lookup(key)
+    canonical(result["smiles"])
+    return result
+
+
+@app.post("/sketch")
+def sketch(body: Sketch):
+    return {"smiles": canonical(body.to_smiles())}
+
+
+@app.get("/report/{fmt}")
+def report(fmt: Literal["pdf", "png"], smiles: str):
+    from api.report import render_report
+    result = predict(PredictIn(smiles=smiles, top_k=10))
+    return Response(render_report(result, fmt), media_type="application/pdf" if fmt == "pdf" else "image/png",
+                    headers={"Content-Disposition": f'attachment; filename="odour-profile.{fmt}"'})
+
+
 class PredictIn(BaseModel):
     smiles: str = Field(..., examples=["COc1cc(C=O)ccc1O"])
     top_k: int = Field(8, ge=1, le=138)
@@ -147,7 +177,19 @@ def health():
     return {"status": "ok", "version": VERSION, "model": predictor.name, "labels": len(predictor.labels),
             "metrics": predictor.metrics, "map": predictor.xy is not None,
             "likely_threshold": confidence.threshold if confidence else None,
+            "edits": predictor.name.startswith("blend4"),
             "search": smell_index is not None, "label_names": predictor.labels}
+
+
+@app.post("/edits")
+def edit_search(body: EditRequest):
+    """Rank single edits improving every target by at least 0.1 percentage point."""
+    if not predictor.name.startswith("blend4"):
+        raise HTTPException(503, "Directed edits require the four-ensemble blend.")
+    try:
+        return directed_edits(predictor, canonical(body.smiles), body.more, body.less, body.k, confidence)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 @app.post("/predict")
 def predict(body: PredictIn):
@@ -182,12 +224,17 @@ def odour_map():
             "labels": {l: np.flatnonzero(predictor.true[:, j]).tolist() for j, l in enumerate(predictor.labels)}}
 
 @app.get("/depict")
-def depict(smiles: str, size: int = Query(240, ge=80, le=600), dark: bool = False):
+def depict(smiles: str, size: int = Query(240, ge=80, le=600), dark: bool = False,
+           site: int | None = Query(None, ge=0)):
     smi = canonical(smiles)
     d = rdMolDraw2D.MolDraw2DSVG(size, size)
     if dark: rdMolDraw2D.SetDarkMode(d.drawOptions())
     d.drawOptions().clearBackground = False
-    d.DrawMolecule(Chem.MolFromSmiles(smi)); d.FinishDrawing()
+    mol = Chem.MolFromSmiles(smi)
+    if site is not None and site >= mol.GetNumAtoms():
+        raise HTTPException(422, "Invalid atom index")
+    d.DrawMolecule(mol, highlightAtoms=[] if site is None else [site])
+    d.FinishDrawing()
     return Response(d.GetDrawingText(), media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
 @app.get("/explain")
@@ -235,8 +282,15 @@ async def predict_csv(request: Request, probabilities: bool = False):
     first column is used), up to 5,000 rows. Returns a CSV, one row per input row in the same order: canonical SMILES,
     an error message for unparseable rows, likely labels, top 5, families, similarity to the training set and, with
     probabilities=true, all 138 probabilities.  curl -X POST --data-binary @mols.csv -H 'Content-Type: text/csv' .../predict_csv"""
-    import csv, io
     body = await request.body()
+    from starlette.concurrency import run_in_threadpool
+    output = await run_in_threadpool(predict_csv_bytes, body, probabilities)
+    return Response(output, media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="smell_predictions.csv"'})
+
+
+def predict_csv_bytes(body: bytes, probabilities: bool = False) -> bytes:
+    """Shared by the CLI and the API. Preserve row order and individual errors."""
+    import csv, io
     if len(body) > MAX_CSV_BYTES: raise HTTPException(status_code=413, detail=f"CSV larger than {MAX_CSV_BYTES // 1_000_000} MB")
     try: rows = list(csv.reader(io.StringIO(body.decode("utf-8-sig"))))
     except (UnicodeDecodeError, csv.Error) as e: raise HTTPException(status_code=422, detail=f"couldn't read CSV: {e}")
@@ -271,7 +325,7 @@ async def predict_csv(request: Request, probabilities: bool = False):
                     ";".join(predictor.labels[j] for j in order if p[j] >= thr), ";".join(f"{predictor.labels[j]}:{p[j]:.2f}" for j in order[:5]),
                     ";".join(f"{f}:{v:.2f}" for f, v in fams), conf["max_train_similarity"] if conf else "", conf["level"] if conf else ""]
                    + ([f"{v:.4f}" for v in p] if probabilities else []))
-    return Response(out.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="smell_predictions.csv"'})
+    return out.getvalue().encode("utf-8")
 
 @app.get("/", include_in_schema=False)
 def demo():

@@ -1,0 +1,21 @@
+{
+  "source": "Pyrfume keller_2016",
+  "n": 8,
+  "smiles_sha256": "b8b1b4fa0d56d2e5f7715fe7ddfd80c0c434609bc7bf013425776378c3f99187",
+  "task": "descriptor ratings only, higher concentration, mean among subjects who smelled it",
+  "metric": "macro Spearman across variable mapped labels",
+  "mapping": {
+    "SWEET": "sweet",
+    "FRUIT": "fruity",
+    "FISH": "fishy",
+    "GARLIC": "garlic",
+    "SPICES": "spicy",
+    "SOUR": "sour",
+    "BURNT": "burnt",
+    "WARM": "warm",
+    "MUSKY": "musk",
+    "SWEATY": "sweaty",
+    "WOOD": "woody",
+    "GRASS": "grassy"
+  }
+}

@@ -14,9 +14,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for a in ("test", "preds"): ap.add_argument(a)
     ap.add_argument("--name"); ap.add_argument("--split"); ap.add_argument("--seed", type=int)
+    ap.add_argument("--descriptor-prefix", default="")
     a = ap.parse_args()
     t, p = pd.read_csv(a.test), pd.read_csv(a.preds)
-    labels = [c for c in t.columns if c != "smiles"]
+    if not t.smiles.equals(p.smiles):
+        raise ValueError("Prediction SMILES must match the test rows in order")
+    labels = [c for c in t.columns if c != "smiles" and
+              not (a.descriptor_prefix and c.startswith(a.descriptor_prefix))]
     roc, pr, n = macro(t[labels].values, p[labels].values)
     out = {"model": a.name, "split": a.split, "seed": a.seed, "macro_roc_auc": roc, "macro_pr_auc": pr, "labels_scored": n}
     json.dump(out, open(f"results/{a.name}_{a.split}_s{a.seed}.json", "w"), indent=2)
