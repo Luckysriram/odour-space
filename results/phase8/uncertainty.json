@@ -1,0 +1,28 @@
+{
+  "split": "random_s0",
+  "molecules": 492,
+  "roc_auc": 0.8860948491159387,
+  "pr_auc": 0.39424524625760615,
+  "first_choice_votes": {
+    "0": {
+      "molecules": 8,
+      "recorded": 4
+    },
+    "1": {
+      "molecules": 36,
+      "recorded": 18
+    },
+    "2": {
+      "molecules": 81,
+      "recorded": 53
+    },
+    "3": {
+      "molecules": 100,
+      "recorded": 66
+    },
+    "4": {
+      "molecules": 267,
+      "recorded": 211
+    }
+  }
+}

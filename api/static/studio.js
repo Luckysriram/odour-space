@@ -46,7 +46,8 @@ async function run(smi, source="f") {
     ]);
     if (id !== generation) return;
     const example = EXAMPLES.find(pair => pair[1] === smi);
-    current = {p,n,sub,hit,title: hit?.title || example?.[0] || p.smiles};
+    current = {p,n,sub,hit,smi,title: hit?.title || example?.[0] || p.smiles};
+    resetFeedback(p.labels);
     render();
     drawMap();
   } catch (e) {
@@ -56,8 +57,106 @@ async function run(smi, source="f") {
   }
 }
 
+function resetFeedback(labels) {
+  $("feedback").hidden = false;
+  $("feedback").open = false;
+  $("flagLabel").replaceChildren(...labels.map(({label, probability}) =>
+    new Option(label + " · " + (probability * 100).toFixed(1) + "%", label)));
+  $("flagIssue").value = "";
+  $("flagStatus").textContent = "";
+  for (const field of $("flagForm").elements) field.disabled = false;
+}
+
+$("flagForm").onchange = () => { $("flagStatus").textContent = ""; };
+$("flagForm").onsubmit = async event => {
+  event.preventDefault();
+  const target = current;
+  const label = $("flagLabel").value;
+  const issue = $("flagIssue").value;
+  for (const field of $("flagForm").elements) field.disabled = true;
+  $("flagStatus").textContent = "Sending…";
+  try {
+    await api("/feedback", post({smiles:target.smi, model:target.p.model, label, issue}));
+    if (current === target) {
+      $("flagStatus").textContent = "Flag received for " + label + ". The prediction is unchanged.";
+      $("flagIssue").value = "";
+    }
+  } catch (err) {
+    if (current === target) $("flagStatus").textContent = "Flag could not be confirmed. " + err.message;
+  } finally {
+    if (current === target) {
+      for (const field of $("flagForm").elements) field.disabled = false;
+    }
+  }
+};
+
+function renderConfidence(c) {
+  const box = $("conf");
+  box.replaceChildren();
+  if (!c) return;
+  box.classList.toggle("warn", c.level === "unlike the training data");
+  const heading = document.createElement("b");
+  heading.textContent = "How much to trust this prediction";
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Training matches" + (c.agreement ? " and model votes" : "");
+  details.append(summary);
+  if (c.agreement) {
+    const names = {chemprop:"Chemprop", shape:"Chemprop + shape", chemeleon:"CheMeleon", openpom:"OpenPOM"};
+    for (const [id, label] of Object.entries(c.agreement.first_choices)) {
+      const row = document.createElement("div");
+      row.textContent = names[id] + " · " + label;
+      details.append(row);
+    }
+  }
+  const title = document.createElement("p");
+  title.textContent = "Closest " + (c.in_training ? "other " : "") + "training structures by Tanimoto similarity";
+  details.append(title);
+  for (const neighbour of c.neighbours) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = neighbour.similarity.toFixed(3) + " · " + neighbour.smiles;
+    button.title = "Predict this training molecule";
+    button.onclick = () => run(neighbour.smiles);
+    details.append(button);
+  }
+  const history = document.createElement("p");
+  history.textContent = c.note;
+  details.append(history);
+  box.append(heading, document.createElement("br"), c.summary, details);
+}
+
+function renderIngredients(info) {
+  const box = $("ingredients");
+  const heading = document.createElement("b");
+  heading.textContent = "Ingredient references";
+  box.replaceChildren(heading, document.createElement("br"));
+  function link(label, url) {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  if (info.record) {
+    const roles = info.roles.map(r => r === "flavouring" ? "Flavouring agent" : "Fragrance");
+    box.append(link(info.record.name, info.record.url), " · " + roles.join(" · "),
+               document.createElement("br"), "A listed role does not establish safety or approval.");
+  } else if (info.status === "related") {
+    box.append("A related structure is listed, but the full InChIKey differs. No role assigned.");
+  } else if (info.status === "unavailable") {
+    box.append("Could not generate an InChIKey for this input.");
+  } else {
+    box.append("No flavouring or fragrance match in this snapshot. Coverage is incomplete.");
+  }
+  box.append(document.createElement("br"), info.source + " · Release " + info.release + " · ",
+             link("CC BY 4.0", info.license));
+}
+
 function renderTools() {
   const {title, hit, p} = current;
+  renderIngredients(p.ingredients);
   $("identity").textContent = title;
   if (hit) {
     const link = document.createElement("a");

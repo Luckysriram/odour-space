@@ -18,7 +18,7 @@ From the repository root, run
 
 ```bash
 docker build -t odour-space .
-docker run --rm -p 127.0.0.1:8000:8000 odour-space
+docker run --rm -v odour-feedback:/var/lib/odour-space -p 127.0.0.1:8000:8000 odour-space
 ```
 
 Open the [interactive demo](http://127.0.0.1:8000/) or the [API documentation](http://127.0.0.1:8000/docs).
@@ -42,12 +42,17 @@ For standalone CPU inference without PyTorch, see the [ONNX guide](docs/onnx.md)
 | --- | --- |
 | Identify a scent | Paste a SMILES string, search by name, or draw a molecule. Inspect the predicted descriptors, odour families and estimated intensity and pleasantness. |
 | Explain a prediction | Click a descriptor to see how removing individual atoms changes its score. |
+| Assess uncertainty | Expand **Training matches and model votes** to see each model’s first choice and inspect the three closest other training structures. |
 | Find alternatives | Explore the map of 4,919 molecules. Compare nearest neighbours with structurally different candidates that share odour labels. |
 | Search by smell | Include `woody, amber` and exclude `smoky`. Recorded matches appear before model suggestions. |
 | Compare molecules | Add up to three structures to the comparison table. Download a PDF or PNG report for the selected molecule. |
 | Explore edits | Select ethyl butyrate, choose **More** fruity and **Less** green, then click **Find edits**. Inspect the highlighted atom and the change in each probability. |
+| Check ingredient references | Try vanillin or benzaldehyde. Follow the compound link under **Ingredient references** to see its ChEBI record. |
+| Flag a wrong prediction | Choose a descriptor and indicate whether its predicted probability is too high or too low. All 138 descriptors are available. |
 
 **Privacy.** Name searches send the entered name to [PubChem](https://pubchem.ncbi.nlm.nih.gov/) through the server. Check the returned structure and compound ID for ambiguous names. SMILES and drawing inputs work offline with a local installation.
+
+**Feedback.** Selecting **Send for review** stores the structure and flag on the server. Avoid submitting confidential structures to a shared server. Operators can inspect pending flags with `python -m api.feedback list`. The model never learns from submissions automatically. See the [review and retraining guide](results/phase8/feedback.md).
 
 <details>
 <summary>Drawing, comparisons and edit controls</summary>
@@ -121,6 +126,8 @@ The response includes descriptor probabilities, ranked [odour families](data/lab
 | GET | `/` | Interactive demo |
 | GET | `/health` | Active model, version, metrics, label vocabulary and available features |
 | POST | `/predict` | Predict a single molecule from `smiles` and optional `top_k` |
+| POST | `/feedback` | Submit `smiles`, `model`, `label` and `issue` (`too_high` or `too_low`) for manual review |
+| GET | `/ingredients` | Look up ChEBI flavouring and fragrance roles for `smiles` without running a prediction |
 | POST | `/predict_csv` | Score a CSV body, optionally with `?probabilities=true` |
 | GET | `/resolve` | Resolve a name to a PubChem title, CID and SMILES |
 | POST | `/sketch` | Validate a drawing and return canonical SMILES |
@@ -143,6 +150,10 @@ curl -s http://127.0.0.1:8000/edits \
 curl -s 'http://127.0.0.1:8000/predict_csv?probabilities=true' \
   -H "Content-Type: text/csv" --data-binary @molecules.csv -o predictions.csv
 ```
+
+In `/predict`, read `confidence.summary` for a plain-language assessment. The `confidence.neighbours` list uses structural similarity to training examples. The separate `/neighbours` endpoint searches the full catalogue by predicted odour representation. On the 492-molecule test set, the leading descriptor matched a recorded label in 79% of unanimous cases and 63% of other cases. [How to interpret the votes](results/phase8/uncertainty.md)
+
+The `ingredients` field in `/predict` uses the same offline lookup as `/ingredients`. Only a full Standard InChIKey match on the submitted structure returns roles. The [ChEBI snapshot](results/phase8/ingredients.md) is incomplete and does not establish safety or regulatory approval.
 
 The edits endpoint accepts up to three descriptors per direction and returns up to ten candidates. A delta of `-0.05` means a decrease of five percentage points. Pass the returned zero-based `site` and product SMILES to `/depict` to highlight the change.
 

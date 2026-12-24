@@ -12,3 +12,4 @@ api/model.joblib
 build
 dist
 *.egg-info
+**/*.sqlite3*

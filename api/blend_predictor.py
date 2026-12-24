@@ -72,7 +72,10 @@ class BlendPredictor:
         return {k: p.predict_many(smiles_list) for k, p in self.parts.items() if self.weights.get(k, 0) > 0}
 
     def predict_many(self, smiles_list):
-        parts = self.predict_parts(smiles_list)
+        return self.combine(self.predict_parts(smiles_list))
+
+    def combine(self, parts):
+        """Reuse component predictions for diagnostics without a second inference pass."""
         p = sum(self.weights[k] * v for k, v in parts.items())
         if self.calib is None: return p
         p = np.clip(p, 1e-7, 1 - 1e-7); a, b = self.calib

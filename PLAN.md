@@ -230,9 +230,12 @@ Gate for every step: the served blend's test numbers must not drop, and `pytest 
    - [Offline benchmark](results/phase8/mixtures/README.md) on 151,022 Sisson pairs, 198 Ma panel pairs and 235 Snitz comparisons. Averaging beats full pair ridge on AP for 67 of 78 labels. Pair ridge improves top-1 accuracy, but most of the gain comes from fitting the average alone. No model promoted.
 35. [x] Directed edits ("more fruity, less green"): enumerate small, chemically sane edits of a query molecule, score each with the served blend, rank by the requested profile change. Builds on src/smell_search.py and the attribution code.
    - [Results](results/phase8/edits.md). Served-blend scoring via POST /edits and demo controls. Top-ranked edit had the requested recorded label in 98/148 eligible held-out catalog cases, against 46.8% for uniform selection. No retraining.
-36. Ingredient context: mark whether a molecule appears on public flavour/fragrance reference lists. Public lists only; licence-restricted sources stay out of the repo as before.
-37. Per-molecule uncertainty note in plain language: nearest training molecules, whether the four models disagree, and what that means for trust. Extends the existing novelty bins.
-38. Feedback: a `/feedback` endpoint and a demo control to flag a wrong prediction. Stored for review, never trusted automatically; a documented path from flags to a retrain.
+36. [x] Ingredient context: mark whether a molecule appears on public flavour/fragrance reference lists. Public lists only; licence-restricted sources stay out of the repo as before.
+   - [Coverage and attribution](results/phase8/ingredients.md). The demo, GET /ingredients and POST /predict use an offline ChEBI snapshot. Full Standard InChIKeys matched 154 of 4,919 catalogue entries.
+37. [x] Per-molecule uncertainty note in plain language: nearest training molecules, whether the four models disagree, and what that means for trust. Extends the existing novelty bins.
+   - [Agreement audit](results/phase8/uncertainty.md). The demo and POST /predict show training membership, three nearby training structures and each ensemble’s first choice. Unanimous predictions matched a recorded label in 211/267 cases. The served scores match step 32.
+38. [x] Feedback: a `/feedback` endpoint and a demo control to flag a wrong prediction. Stored for review, never trusted automatically; a documented path from flags to a retrain.
+   - [Review and retraining guide](results/phase8/feedback.md). POST /feedback writes to a private SQLite queue. Operators can inspect and resolve reports locally. The training data and model remain unchanged.
 
 **Stretch:** GraphNOSE comparison, OpenPOM reproduction (needs a GPU and the CUDA build of DGL, which isn't possible here).
 

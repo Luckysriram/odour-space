@@ -1,0 +1,2054 @@
+{
+  "source": "ChEBI, EMBL-EBI",
+  "release": 257,
+  "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel257/ontology/chebi_core.obo.gz",
+  "sha256": "68bccfe3865a260cd94bbc2ba6f8fabe7175191bee7a1ce7676a8a6e02c03ea3",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Selected direct flavouring agent and fragrance role records with standard InChIKeys.",
+  "roles": {
+    "flavouring": 35617,
+    "fragrance": 48318
+  },
+  "skipped": [
+    83163
+  ],
+  "entries": [
+    {
+      "id": 149,
+      "name": "(-)-dihydrocarveol",
+      "key": "KRCZYMFUWVJCLI-OPRDCNLKSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 1895,
+      "name": "4-methylbenzyl alcohol",
+      "key": "KMTDMTZBNYGUNX-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 2091,
+      "name": "5-methyl-2-furaldehyde",
+      "key": "OUDFNZMQXZILJD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 3440,
+      "name": "carvacrol",
+      "key": "RECUKUPTGUEGMW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 3830,
+      "name": "camphene",
+      "key": "CRPUJAZIXJMDBK-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 3962,
+      "name": "curcumin",
+      "key": "VFLDPWHFBUODDF-FCXRPNKRSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 4867,
+      "name": "estragole",
+      "key": "ZFMSMUAANRJZFM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 4893,
+      "name": "ethyl acetoacetate",
+      "key": "XYIBRDXRRQCHLP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 4896,
+      "name": "ethyl (2E,4Z)-deca-2,4-dienoate",
+      "key": "OPCRGEVPIBLWAY-QNRZBPGKSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 4917,
+      "name": "eugenol",
+      "key": "RRAFCDWBNXTKKO-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 6469,
+      "name": "linalyl acetate",
+      "key": "UWKAYLJWKGQEPM-LBPRGKRZSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 6857,
+      "name": "methyl cinnamate",
+      "key": "CCRCUPLGCSFEDV-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 7524,
+      "name": "nerolidol",
+      "key": "FQTLCLSUCSAZDY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 8240,
+      "name": "piperonal",
+      "key": "SATCULPHIDQDRE-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 8994,
+      "name": "safrole",
+      "key": "ZMQAAUBTXCXRIC-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 9053,
+      "name": "sclareol",
+      "key": "XVULBTBTFGYVRC-HHUCQEJWSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 10357,
+      "name": "(-)-beta-caryophyllene",
+      "key": "NPNUFJAVOOONJE-GFUGXAQUSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 16125,
+      "name": "hexadecan-1-ol",
+      "key": "BXWNKGSJHAJOGX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 16638,
+      "name": "3-methylbutanal",
+      "key": "YGHRJJRRZDOVPD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 16731,
+      "name": "(E)-cinnamaldehyde",
+      "key": "KJPRLNWUNMBNBZ-QPJJXVBHSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 17169,
+      "name": "benzaldehyde",
+      "key": "HUMNYLRZRPPJDN-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 17221,
+      "name": "beta-myrcene",
+      "key": "UAHWPYUMFXYFJY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 17447,
+      "name": "geraniol",
+      "key": "GLZPCOQZEFWAFX-JXMROGBWSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 17580,
+      "name": "linalool",
+      "key": "CDOSHBSSFJOMGT-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 17987,
+      "name": "benzyl alcohol",
+      "key": "WVDDGKGOMKODPV-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 18346,
+      "name": "vanillin",
+      "key": "MWOOGOJBHIARFG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 23292,
+      "name": "cis-3-hexenal",
+      "key": "GXANMBISFKBPEX-ARJAWSKDSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 23316,
+      "name": "citral",
+      "key": "WTEVQBCEXWBHNA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 27628,
+      "name": "4-isopropylbenzyl alcohol",
+      "key": "OIGWAXDAPKFNCQ-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 27961,
+      "name": "1,8-cineole",
+      "key": "WEEGYLXZBRQIMU-WAAGHKOSSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 28857,
+      "name": "(Z)-hex-3-en-1-ol",
+      "key": "UFLHIIWVXFIJGU-ARJAWSKDSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 28913,
+      "name": "(2E)-hexenal",
+      "key": "MBDOYVRWFFCFHM-SNAWJCMRSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 29060,
+      "name": "alpha-pinene oxide",
+      "key": "NQFUSWIGRKFAHK-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 29452,
+      "name": "nerol",
+      "key": "GLZPCOQZEFWAFX-YFHOEESVSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 31402,
+      "name": "cinnamyl acetate",
+      "key": "WJSDHUCWMSHDCR-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 31457,
+      "name": "decanal",
+      "key": "KSMVZQYAVGTKIV-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 31832,
+      "name": "methyl salicylate",
+      "key": "OSWPMRLSEDHDFF-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 32325,
+      "name": "beta-ionone",
+      "key": "PSQYTAPXSHCGMF-BQYQJAHWSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 35616,
+      "name": "trans-anethole",
+      "key": "RUVINXPYWBROJD-ONEGZZNKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 35986,
+      "name": "nonan-1-ol",
+      "key": "ZWRUINPWMLAQRD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 39932,
+      "name": "(R)-oct-1-en-3-ol",
+      "key": "VSMOENVRRABVKN-QMMMGPOBSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 39940,
+      "name": "3-phenylpropanal",
+      "key": "YGCZTXZTJXYWCO-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 40116,
+      "name": "propyl acetate",
+      "key": "YKYONYBAUNKHLG-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 42094,
+      "name": "2,4-dihydroxybenzoic acid",
+      "key": "UIAFKZKHHVMJGS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 42438,
+      "name": "2-methoxy-4-vinylphenol",
+      "key": "YOMSJEATGXXYPX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 43003,
+      "name": "heptan-1-ol",
+      "key": "BBMCTIGTTCKYKF-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 44499,
+      "name": "methyl nonanoate",
+      "key": "IJXHLVMUNBOGRR-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 46099,
+      "name": "(S,S)-trans-1-isopropyl-2,3,3,5-tetramethyl-6-succinylindane",
+      "key": "YUTXECPABXNXPU-DJJJIMSYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48317,
+      "name": "6-methoxy-2,6-dimethyloctanal",
+      "key": "XMLIBBMPASIZBW-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48321,
+      "name": "5-(1-hydroxypropan-2-yl)isolongifol-5-ene",
+      "key": "MNHPIPXJWPEIDB-UAGUUWOPSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48325,
+      "name": "5-(1-hydroxybutan-2-yl)isolongifol-5-ene",
+      "key": "VTDPAWJRKGTFMY-YYVQVQHNSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48326,
+      "name": "5-(2-hydroxyethyl)isolongifol-5-ene",
+      "key": "NFXJQOBAEPGJFX-GUYCJALGSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48327,
+      "name": "5-(3-hydroxybutan-2-yl)isolongifol-5-ene",
+      "key": "FUGCDICKIUVODR-LQEHGROVSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48328,
+      "name": "5-(1-hydroxypropan-2-yl)isolongifolane",
+      "key": "NEAZCCULCHXYSI-MWTYEHBWSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48329,
+      "name": "5-(1-oxopropan-2-yl)isolongifol-5-ene",
+      "key": "UZEYTOTWRRZDNB-UAGUUWOPSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48330,
+      "name": "4,5-(methanoxyethano)isolongifol-4-ene",
+      "key": "OPHJYEFTOHTQHT-LWSHRDBSSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48331,
+      "name": "4,5-(methanoxy-2-methylethano)isolongifol-4-ene",
+      "key": "WORODHPCRUJQIA-UJZFSRJTSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48332,
+      "name": "5-(1-methoxybutan-2-yl)isolongifol-5-ene",
+      "key": "VLTVWKKPNYFSMO-NEYBVYDXSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48334,
+      "name": "5-(2-methoxyethyl)isolongifol-5-ene",
+      "key": "MNCVNIHMEDMSII-KSSFIOAISA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48408,
+      "name": "ethyl vanillin",
+      "key": "CBOQJANXLMLOSS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 48569,
+      "name": "gamma-valerolactone",
+      "key": "GAEKPEKOJKCEMS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 48682,
+      "name": "1-[4-(2,2,3-trimethylcyclopent-3-enyl)cyclohex-3-enyl]ethanol",
+      "key": "SPPFYUIXLQODFZ-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48685,
+      "name": "1-[3-(2,2,3-trimethylcyclopent-3-enyl)cyclohex-3-enyl]ethanol",
+      "key": "KKFBUXJYSHZSPC-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48692,
+      "name": "[4-(2,2,3-trimethylcyclopent-3-enyl)cyclohex-3-enyl]methanol",
+      "key": "XQIOPWXEFQXMSF-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48693,
+      "name": "[3-(2,2,3-trimethylcyclopent-3-enyl)cyclohex-3-enyl]methanol",
+      "key": "WFCYPFZTEOKUDV-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48697,
+      "name": "alpha-campholenaldehyde",
+      "key": "OGCGGWYLHSJRFY-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 48699,
+      "name": "2-[3-(2,2,3-trimethylcyclopent-3-enyl)cyclohex-3-enyl]propan-2-ol",
+      "key": "OKPMYXNNCIXWPF-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 49000,
+      "name": "2-phenylethanol",
+      "key": "WRMNZCZEMHIOCP-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 49237,
+      "name": "gamma-bisabolene",
+      "key": "XBGUIVFBMBVUEG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 50281,
+      "name": "lavandulol",
+      "key": "CZVXBFUKBZRMKR-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 51603,
+      "name": "2-methylbenzoxazole",
+      "key": "DQSHFKPKFISSNM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 52774,
+      "name": "pentane-2,3-dione",
+      "key": "TZMFJUDUGYTVRY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 53220,
+      "name": "1-(2,6,6-trimethylcyclohex-2-en-1-yl)but-2-enone",
+      "key": "CRIGTVCBMUKRSL-FNORWQNLSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 53258,
+      "name": "sodium citrate",
+      "key": "HRXKRNGNAMMEHJ-UHFFFAOYSA-K",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 53459,
+      "name": "hydroxycitronellal",
+      "key": "WPFVBOQKRVRMJB-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 63781,
+      "name": "traseolide",
+      "key": "IMRYETFJNLKUHK-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 64243,
+      "name": "monosodium L-glutamate",
+      "key": "LPUQAYUQRXPFSQ-DFWYDOINSA-M",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 67125,
+      "name": "2-acetyl-1-pyrroline",
+      "key": "DQBQWWSFRPLIAX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 67206,
+      "name": "geranyl acetone",
+      "key": "HNZUNIKWNYHEJJ-FMIVXFBMSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 67207,
+      "name": "pseudoionone",
+      "key": "JXJIQCXXJGRKRJ-KOOBJXAQSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 67251,
+      "name": "beta-damascenone",
+      "key": "POIARNZEYGURDG-FNORWQNLSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 68656,
+      "name": "raspberry ketone",
+      "key": "NJGBTKGETPDVIK-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 68657,
+      "name": "zingerone",
+      "key": "OJYLAHXKWMRDGS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 73232,
+      "name": "ethylpyrazine",
+      "key": "KVFIJIWMDBAGDP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 73244,
+      "name": "methyl anthranilate",
+      "key": "VAMXMNNIEUEQDV-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 74039,
+      "name": "perillene",
+      "key": "XNGKCOFXDHYSGR-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 74299,
+      "name": "geranyllinalool",
+      "key": "IQDXAJNQKSIPGB-HQSZAHFGSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 74960,
+      "name": "homoeriodictyol",
+      "key": "FTODBIPDTXRIGS-ZDUSSCGKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 76046,
+      "name": "(+)-(S)-alapyridaine",
+      "key": "IGOUMBTVEMUDSU-LURJTMIESA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 76247,
+      "name": "4-hydroxy-2,5-dimethylfuran-3-one",
+      "key": "INAXVXBDKKUCGI-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 77320,
+      "name": "musk xylene",
+      "key": "XMWRWTSZNLOZFN-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 77322,
+      "name": "methyl hexanoate",
+      "key": "NUKZAGXMHTUAFE-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 77518,
+      "name": "pentan-2-ol",
+      "key": "JYVLIDXNZAXMDK-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 77690,
+      "name": "3-mercaptohexanol",
+      "key": "TYZFMFVWHZKYSE-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 77700,
+      "name": "methyl acetate",
+      "key": "KXKVLQRXCPHEJC-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 77928,
+      "name": "tridecan-2-one",
+      "key": "CYIFVRUOHKNECG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 77930,
+      "name": "undecan-2-ol",
+      "key": "XMUJIPOFTAHSOK-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 78304,
+      "name": "nonan-2-ol",
+      "key": "NGDNVOAEIVQRFH-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 78317,
+      "name": "civetone",
+      "key": "ZKVZSBSZTMPBQR-UPHRSURJSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 78399,
+      "name": "trans-benzylideneacetone",
+      "key": "BWHOZHOGCMHOBV-BQYQJAHWSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 80507,
+      "name": "citronellic acid",
+      "key": "GJWSUKYXUMVMGX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 80945,
+      "name": "octan-3-ol",
+      "key": "NMRPBPVERJPACX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 81257,
+      "name": "3-phenylpropyl acetate",
+      "key": "JRJGKUTZNBZHNK-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 81377,
+      "name": "(+)-nootkatone",
+      "key": "WTOYNNBCKUYIKC-JMSVASOKSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 82334,
+      "name": "(E,E)-2,4-hexadienal",
+      "key": "BATOPAZDIZEVQF-MQQKCMAXSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 83784,
+      "name": "galaxolide",
+      "key": "ONKNPOPIGWHAQC-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 86192,
+      "name": "butyl anthranilate",
+      "key": "HUIYGGQINIVDNW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 87299,
+      "name": "ethyl 5-hexenoate",
+      "key": "RJLJOXJZWMGEFD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 87393,
+      "name": "hexan-1-ol",
+      "key": "ZSIAUFGUXNUGDI-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 87499,
+      "name": "undecan-1-ol",
+      "key": "KJIOQYGWTQBHNH-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 87506,
+      "name": "2-methylthiolan-3-one",
+      "key": "YMZZPMVKABUEBL-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 87528,
+      "name": "dihydromyrcenol",
+      "key": "XSNQECSCDATQEL-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 87529,
+      "name": "myrcenol",
+      "key": "DUNCVNHORHNONW-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 87542,
+      "name": "3-methylbutyl hexanoate",
+      "key": "XVSZRAWFCDHCBP-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 87592,
+      "name": "2-octylfuran",
+      "key": "RADIRWIUSSENFC-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 87683,
+      "name": "isobutyl butyrate",
+      "key": "RGFNRWTWDWVHDD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88153,
+      "name": "tripropionin",
+      "key": "YZWRNSARCRTXDS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88452,
+      "name": "ethyl 2-methylbutyrate",
+      "key": "HCRBXQFHJMCTLF-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 88458,
+      "name": "3-methoxybenzoic acid",
+      "key": "XHQZJYCNDZAGLW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88514,
+      "name": "butyl formate",
+      "key": "NMJJFJNHVMGPGM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 88549,
+      "name": "dihydrodehydro-beta-ionone",
+      "key": "SQFRYZPEWOZAKJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88590,
+      "name": "(Z)-3-dodecene",
+      "key": "WLTSXAIICPDFKI-ALCCZGGFSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88617,
+      "name": "2-ethyl-5-methylfuran",
+      "key": "NBXLPPVOZWYADY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88653,
+      "name": "hexan-3-ol",
+      "key": "ZOCHHNOQQHDWHG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88838,
+      "name": "2-ethyl-2-hexenal",
+      "key": "PYLMCYQHBRSDND-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88845,
+      "name": "methyl cyclohexanecarboxylate",
+      "key": "ZQWPRMPSCMSAJU-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88912,
+      "name": "2-methylfuran",
+      "key": "VQKFNUFAXTZWDK-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 88965,
+      "name": "ethyl cyclohexanecarboxylate",
+      "key": "JJOYCHKVKWDMEA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89015,
+      "name": "methylpyrazine",
+      "key": "CAWHJQAVHZEVTJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89197,
+      "name": "2-pentylfuran",
+      "key": "YVBAUDVGOFCUSG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89199,
+      "name": "methyl tetradecanoate",
+      "key": "ZAZKJZBWRNNLDS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 89286,
+      "name": "2-methyl-5-(methylthio)furan",
+      "key": "RESBOJMQOGJOMW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89511,
+      "name": "3,4-dimethylthiophene",
+      "key": "GPSFYJDZKSRMKZ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89526,
+      "name": "2,4-dimethylfuran",
+      "key": "AABTWRKUKUPMJG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89561,
+      "name": "butyl hexanoate",
+      "key": "RPRPDTXKGSIXMD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89598,
+      "name": "theaspirane",
+      "key": "GYUZHTWCNKINPY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 89750,
+      "name": "2-butylfuran",
+      "key": "NWZIYQNUCXUJJJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89801,
+      "name": "4-hexen-3-one",
+      "key": "FEWIGMWODIRUJM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89831,
+      "name": "butyl propionate",
+      "key": "BTMVHUNTONAYDX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89875,
+      "name": "methyl 3-phenylpropanoate",
+      "key": "RPUSRLKKXPQSGP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 89945,
+      "name": "1-penten-3-one",
+      "key": "JLIDVCMBCGBIEY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 90098,
+      "name": "(2S,4R)-rose oxide",
+      "key": "CZCBTSFUTPZVKJ-NXEZZACHSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 131456,
+      "name": "S-(4,5-dihydro-2-methyl-3-furanyl) ethanethioate",
+      "key": "YDYAMYYOQBGPRX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 132752,
+      "name": "3-hydroxy-3-methylbut-1-ene",
+      "key": "HNVRRHSXBLFLIG-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 132837,
+      "name": "(E,E)-hepta-2,4-dienal",
+      "key": "SATICYYAWWYRAM-VNKDHWASSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 132845,
+      "name": "(Z)-hex-3-en-1-yl methyl carbonate",
+      "key": "BLOXMGXSDAAJGX-PLNGDYQASA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 132899,
+      "name": "beta-terpineol",
+      "key": "RUJPNZNXGCHGID-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 132932,
+      "name": "disodium 5'-guanylate",
+      "key": "PVBRXXAAPNGWGE-LGVAUZIVSA-L",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 133679,
+      "name": "2-isopropyl-4-methylthiazole",
+      "key": "OFLXNHNYPQPQKW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 133683,
+      "name": "2-isobutylthiazole",
+      "key": "CMPVUVUNJQERIT-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 137709,
+      "name": "(2E,4E,6E)-nonatrienal",
+      "key": "XHDSWFFUGPJMMN-ARQDATDDSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 138772,
+      "name": "alpha-isomethylionyl acetate",
+      "key": "TYUPZTIJMKMYHL-ZRDIBKRKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 141209,
+      "name": "(E)-hex-2-enyl acetate",
+      "key": "HRHOWZHRCRZVCU-AATRIKPKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 141210,
+      "name": "neryl acetate",
+      "key": "HIGQPQRQIQDZMP-FLIBITNWSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 141217,
+      "name": "3,5-dimethoxytoluene",
+      "key": "RIZBLVRXRWHLFA-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 141221,
+      "name": "elemol",
+      "key": "GFJIQNADMLPFOW-VNHYZAJKSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 141542,
+      "name": "2-ethyl-5-methylpyrazine",
+      "key": "OXCKCFJIKRGXMM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 141565,
+      "name": "2-ethylfuran",
+      "key": "HLPIHRDZBHXTFJ-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 141567,
+      "name": "2-methylthiophene",
+      "key": "XQQBUAPQHNYYRS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 141701,
+      "name": "2-ethoxyphenol",
+      "key": "MOEFFSWKSMRFRQ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 141702,
+      "name": "2-methylanisole",
+      "key": "DTFKRVXLBCAIOZ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 142078,
+      "name": "(2,2,3-trimethylcyclopent-3-en-1-yl)acetonitrile",
+      "key": "YYJOTFQPYNOYAB-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 142081,
+      "name": "(5Z)-oct-5-enal",
+      "key": "ZUSUVEKHEZURSD-ARJAWSKDSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 142274,
+      "name": "(3S)-3,7-dimethyloct-7-en-1-yl phenylacetate",
+      "key": "SKZDJVXLRPCFQC-INIZCTEOSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 142603,
+      "name": "(Z)-non-6-en-1-ol",
+      "key": "XJHRZBIBSSVCEL-ARJAWSKDSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 142604,
+      "name": "(E)-non-2-en-1-ol",
+      "key": "NSSALFVIQPAIQK-BQYQJAHWSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 142615,
+      "name": "(2E,6Z)-nona-2,6-dien-1-ol",
+      "key": "AMXYRHBJZOVHOL-ODYTWBPASA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 142616,
+      "name": "(E)-oct-2-en-1-ol",
+      "key": "AYQPVPFZWIQERS-VOTSOKGWSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 142625,
+      "name": "(2E,4E)-2,4-hexadien-1-ol",
+      "key": "MEIRRNXMZYDVDW-MQQKCMAXSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 143870,
+      "name": "ethyl vanillin isobutyrate",
+      "key": "BTCQMCOBMIXUCG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 144705,
+      "name": "nerol oxide",
+      "key": "FRISMOQHTLZZRP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 144708,
+      "name": "linalool oxide pyranoside",
+      "key": "BCTBAGTXFYWYMW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145236,
+      "name": "2-acetylpyrazine",
+      "key": "DBZAKQWXICEWNW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145276,
+      "name": "(3E)-pent-3-en-2-one",
+      "key": "LABTWGUMFABVFG-ONEGZZNKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145352,
+      "name": "(Z)-2-penten-1-ol",
+      "key": "BTSIZIIPFNVMHF-ARJAWSKDSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 145716,
+      "name": "2-acetylphenol",
+      "key": "JECYUBVRTQDVAT-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145738,
+      "name": "gamma-octalactone",
+      "key": "IPBFYZQJXZJBFQ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145740,
+      "name": "gamma-decalactone",
+      "key": "IFYYFLINQYPWGJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 145958,
+      "name": "2'-methylacetophenone",
+      "key": "YXWWHNCQZBVZPV-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 146174,
+      "name": "benzyl cinnamate",
+      "key": "NGHOLYJTSCBCGC-VAWYXSNFSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 147331,
+      "name": "2-propylphenol",
+      "key": "LCHYEKKJCUJAKN-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 156070,
+      "name": "butyl benzoate",
+      "key": "XSIFPSYPOVKYCO-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 156072,
+      "name": "propyl benzoate",
+      "key": "UDEWPOVQBGFNGE-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 156074,
+      "name": "ethyl benzoate",
+      "key": "MTZQAGJQAFMTAQ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 156144,
+      "name": "3-mercaptopentanol",
+      "key": "PRJACVDGNSZBLE-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 156234,
+      "name": "geranyl benzoate",
+      "key": "YDVXYTIIPGKIJP-NTCAYCPXSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 156236,
+      "name": "octyl benzoate",
+      "key": "VECVSKFWRQYTAL-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 156492,
+      "name": "hexyl hexanoate",
+      "key": "NCDCLPBOMHPFCV-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 165637,
+      "name": "pentyl octanoate",
+      "key": "GJWGZSBNFSBUPX-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 166883,
+      "name": "3-methylvaleric acid",
+      "key": "IGIDLTISMCAULB-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167083,
+      "name": "3-phenylfuran",
+      "key": "BNANPEQZOWHZKY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167091,
+      "name": "2-heptylfuran",
+      "key": "BHTUFJXTYNLISA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167172,
+      "name": "4-isopropylphenol",
+      "key": "YQUQWHNMBPIWGK-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167367,
+      "name": "3-acetyl-2,5-dimethylfuran",
+      "key": "KBSVBCHYXYXDAG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167499,
+      "name": "jasmolactone",
+      "key": "NBCMACYORPIYNY-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 167501,
+      "name": "6-(3-hexenyl)tetrahydro-2H-pyran-2-one",
+      "key": "UJHDFCVFLRPEJQ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 167644,
+      "name": "2-methylvaleric acid",
+      "key": "OVBFMEVBMNZIBR-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 167764,
+      "name": "2-methyl-5-propionylfuran",
+      "key": "BXLPZYAVKVFXEO-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 168238,
+      "name": "1,4,4,7a-tetramethyl-1,4,5,7a-tetrahydro-2H-inden-2-one",
+      "key": "KTDAEZJBJUWAPC-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 168668,
+      "name": "butyl butyryllactate",
+      "key": "NORZZKKLCYMBBF-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 168892,
+      "name": "2-decylfuran",
+      "key": "PIBKIYYQPWSUDP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 168930,
+      "name": "2-[(ethylthio)methyl]furan",
+      "key": "WGQJSONNMGREEA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 171966,
+      "name": "2-hexylfuran",
+      "key": "XBLCAKKYMZVLPU-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 172052,
+      "name": "(2E)-2-hexenyl isovalerate",
+      "key": "SAVRWHQEMHIAEB-VOTSOKGWSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 172109,
+      "name": "bis(2-methyl-3-furyl)disulfide",
+      "key": "OHDFENKFSKIFBJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 172469,
+      "name": "bis(2-methyl-4,5-dihydro-3-furyl) disulfide",
+      "key": "KMPMFKJGGUSVMW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 172781,
+      "name": "hexyl heptanoate",
+      "key": "IFOGOHVJHKKYCT-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 173382,
+      "name": "di-1-propenyl sulfide",
+      "key": "RJDJXOBGMMKPMH-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 173485,
+      "name": "(cyclohexylmethyl)pyrazine",
+      "key": "DGJZDAIWCSVZBI-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 173589,
+      "name": "2-acetyl-5-methylthiophene",
+      "key": "YOSDTJYMDAEEAZ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 173636,
+      "name": "N-[(2E)-3,7-dimethylocta-2,6-dien-1-yl]cyclopropanecarboxamide",
+      "key": "UKNMSFRSBQONET-FMIVXFBMSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 176529,
+      "name": "2-nonylfuran",
+      "key": "BIRIRZLNKYBSCQ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 176781,
+      "name": "(5Z)-5-octenoic acid",
+      "key": "RRGOKSYVAZDNKR-ARJAWSKDSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 177880,
+      "name": "N-(3,7-dimethylocta-2,6-dien-1-yl)cyclopropanecarboxamide",
+      "key": "UKNMSFRSBQONET-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 177980,
+      "name": "1,4,4,7a-tetramethyl-2,4,5,7a-tetrahydro-1H-inden-2-ol",
+      "key": "MHUYBIUXLMLCJM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 178404,
+      "name": "1,1-dimethoxyethane",
+      "key": "SPEUIVXLLWOEMJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 180202,
+      "name": "3-methylnonane-2,4-dione",
+      "key": "BGVBGAIWXAXBLP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 180294,
+      "name": "ethyl 2-methyl-3-pentenoate",
+      "key": "HOWBPXBYCPKWBL-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 180466,
+      "name": "(5E)-5-nonen-2-one",
+      "key": "RXFZCBZCGBDPDT-AATRIKPKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 188326,
+      "name": "ammonium isovalerate",
+      "key": "RKCHCKMAQPJXBM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 188346,
+      "name": "pentyl dodecanoate",
+      "key": "PQWBDPUBNMEITD-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 188348,
+      "name": "7-methyloctan-1-ol",
+      "key": "QDTDKYHPHANITQ-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 189588,
+      "name": "(E)-ethyl 3-(2-furyl)acrylate",
+      "key": "MWZBTMXISMOMAE-AATRIKPKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 190131,
+      "name": "trimethylpyrazine",
+      "key": "IAEGWXHKWJGQAZ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 190513,
+      "name": "calcium citrate",
+      "key": "FNAQSUUGMSOBHW-UHFFFAOYSA-H",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 191490,
+      "name": "2,4-hexadienyl acetate",
+      "key": "PXVKYPFROMBALG-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 193662,
+      "name": "methyl 3-(methylthio)butanoate",
+      "key": "HJJHJUWCICDDEL-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 193974,
+      "name": "difurfuryl ether",
+      "key": "YEQMNLGBLPBBNI-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 194202,
+      "name": "(2E,4E,6Z)-nonatrienal",
+      "key": "XHDSWFFUGPJMMN-ZRGCPWHVSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 194237,
+      "name": "3-hexenyl isovalerate",
+      "key": "AIQLNKITFBJPFO-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195228,
+      "name": "cis-8-decenal",
+      "key": "DGJAEYIZIUUWSJ-IHWYPQMZSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195229,
+      "name": "2-hexylpyridine",
+      "key": "NZLJDTKLZIMONR-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195230,
+      "name": "4-formyl-2-methoxyphenyl L-menthyl glutarate",
+      "key": "NTQGYDCZGXFSTE-IMFGXOCKSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195232,
+      "name": "4-methylheptan-3-one",
+      "key": "MVLRILUUXLBENA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195233,
+      "name": "diethyl 2-sulfanylbutanedioate",
+      "key": "KLXFSKITMRWDPM-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195390,
+      "name": "2-methylcyclohexanone",
+      "key": "LFSAPCRASZRSKS-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195392,
+      "name": "4-methylcyclohexanone",
+      "key": "VGVHNLRUAMRIEW-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195405,
+      "name": "decan-3-ol",
+      "key": "ICEQLCZWZXUUIJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 195767,
+      "name": "2-methyl-4-phenyl-2-butanol",
+      "key": "YXVSKJDFNJFXAJ-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 231655,
+      "name": "8-methyl-4-methylidenenon-7-en-2-one",
+      "key": "KXTWSEZAPOBUBC-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 231656,
+      "name": "4-sulfanyloctan-1-ol",
+      "key": "JANHCJQUCRCVOO-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 231657,
+      "name": "2,11-tetradecadienal",
+      "key": "ZPIZTHIFRWYWJA-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 231758,
+      "name": "3-methyl-1-(methyldisulfanyl)but-2-ene",
+      "key": "IUWTWUFCWBZDLR-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 232534,
+      "name": "bornyl acetate",
+      "key": "KGEKLUUHTZCSIP-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring",
+        "fragrance"
+      ]
+    },
+    {
+      "id": 233234,
+      "name": "2-ethylfenchol",
+      "key": "KIPCKEJKGCXRGA-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 234283,
+      "name": "methyl (Z)-5-octenoate",
+      "key": "TUHAYWWWVLJJJM-PLNGDYQASA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 234289,
+      "name": "4-hydroxy-4-methyl-7-cis-decenoic acid gamma-lactone",
+      "key": "NIKDJTTZUYNCMM-PLNGDYQASA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 234388,
+      "name": "4,9,12,12-tetramethyl-5-oxatricyclo[8.2.0.04,6]dodecane",
+      "key": "RBQQAPZKUGJMCR-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 421840,
+      "name": "O-methylsalicylic acid",
+      "key": "ILUJQPXNXACGAN-UHFFFAOYSA-N",
+      "roles": [
+        "flavouring"
+      ]
+    },
+    {
+      "id": 425902,
+      "name": "propiophenone",
+      "key": "KRIOVPPHQSLHCZ-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    },
+    {
+      "id": 563586,
+      "name": "6-methylcoumarin",
+      "key": "FXFYOPQLGGEACP-UHFFFAOYSA-N",
+      "roles": [
+        "fragrance"
+      ]
+    }
+  ]
+}

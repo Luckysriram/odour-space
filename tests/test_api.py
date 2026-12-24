@@ -35,6 +35,8 @@ def test_salt_is_stripped_like_training():
 def test_enantiomers_get_identical_predictions():  # documented stereo blind spot
     a = client.post("/predict", json={"smiles": "CC1=CC[C@@H](CC1=O)C(C)=C", "top_k": 138}).json()
     b = client.post("/predict", json={"smiles": "CC1=CC[C@H](CC1=O)C(C)=C", "top_k": 138}).json()
+    # The reference lookup preserves chirality even when the model ignores it.
+    assert a["ingredients"].pop("inchikey") != b["ingredients"].pop("inchikey")
     assert a == b and a["in_dataset"] and "@" not in a["smiles"]
 
 def test_known_molecule_reports_labels():

@@ -140,7 +140,7 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
     <div class="examples" id="examples"><span>Try:</span></div>
     <div class="batch"><label for="csv">Or predict a whole CSV (a <code>smiles</code> column, up to 5,000 rows):</label>
       <input id="csv" type="file" accept=".csv,text/csv"> <span id="csvmsg" class="sub"></span></div>
-    <div class="notice" id="stereo"><b>Stereo is ignored.</b> The model was trained without stereochemistry, so mirror-image molecules such as (R)-carvone (spearmint) and (S)-carvone (caraway) get the same prediction.</div>
+    <div class="notice" id="stereo"><b>Predictions ignore stereochemistry.</b> Mirror-image molecules such as (R)-carvone (spearmint) and (S)-carvone (caraway) get the same prediction. Ingredient references use the stereochemistry you enter.</div>
     <div class="sub" role="status" id="progress"></div>
     <div class="error" id="err" role="alert"></div>
   </section>
@@ -151,9 +151,23 @@ footer { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
       <button data-report="png" disabled>Download PNG</button><button data-report="pdf" disabled>Download PDF</button></div>
     </div>
     <div class="grid2">
-    <div class="mol"><img id="depict" alt="2D structure of the molecule"><div class="svgwrap" id="explsvg" hidden></div><div class="expl" id="expl" hidden></div><code id="canon"></code><div class="known" id="known"></div><div class="conf" id="conf"></div></div>
+    <div class="mol"><img id="depict" alt="2D structure of the molecule"><div class="svgwrap" id="explsvg" hidden></div><div class="expl" id="expl" hidden></div><code id="canon"></code><div class="known" id="known"></div><div class="known" id="ingredients"></div><div class="conf" id="conf"></div></div>
     <div><h2>Predicted odour <span class="sub" id="top-k"></span></h2><div class="fams" id="fams" aria-label="Top odour families"></div><div class="perc" id="perc"></div><div class="bars" id="bars"><p class="empty">Loading…</p></div>
       <p class="legend-note">Bar = predicted probability (<span id="modeldesc">model ensemble</span>). ✓ = descriptor in the molecule's known labels. Chips = top odour families (highest member descriptor). Click a descriptor to see which atoms drive it.<span id="cutnote"></span></p></div></div>
+    <details id="feedback" hidden>
+      <summary>Flag a wrong prediction</summary>
+      <p class="sub">The server saves the structure, descriptor, model version and your selection for manual review. Flags never change predictions automatically.</p>
+      <form id="flagForm">
+        <label>Descriptor<select id="flagLabel" required></select></label>
+        <label>Predicted probability<select id="flagIssue" required>
+          <option value="">Choose a reason</option>
+          <option value="too_high">Too high</option>
+          <option value="too_low">Too low or missing</option>
+        </select></label>
+        <button id="flagSubmit" type="submit">Send for review</button>
+      </form>
+      <div class="sub" role="status" id="flagStatus"></div>
+    </details>
   </section>
 
   <section id="comparison" class="card" hidden>
@@ -291,8 +305,7 @@ function render() {
     + `Rough: typical values ${Math.round(q.intensity.panel_mean)} ± ${Math.round(q.intensity.panel_sd)} and ${Math.round(q.pleasantness.panel_mean)} ± ${Math.round(q.pleasantness.panel_sd)}; `
     + `estimates correlate r ≈ ${q.intensity.cv_r.toFixed(1)} with the panel.` : "";
   const c = p.confidence;
-  $("conf").className = "conf" + (c && c.level === "unlike the training data" ? " warn" : "");
-  $("conf").innerHTML = c ? `<b>${c.level[0].toUpperCase() + c.level.slice(1)}</b> (closest training molecule: similarity ${c.max_train_similarity.toFixed(2)}). ${c.note}` : "";
+  renderConfidence(c);
   const cut = p.likely_labels ? CUT : null;
   const known = new Set(p.known_labels || []);
   $("depict").hidden = false; $("explsvg").hidden = true; $("expl").hidden = true; selected = null;

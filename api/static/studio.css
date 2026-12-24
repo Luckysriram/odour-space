@@ -17,7 +17,17 @@ button[aria-pressed=true] { color:var(--series-1); background:color-mix(in srgb,
 #ring { margin-left:auto; }
 .resultHead { justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:16px; }
 #identity { overflow-wrap:anywhere; font-size:16px; }
-#identity a { color:var(--series-1); font-size:13px; }
+#identity a, #ingredients a { color:var(--series-1); font-size:13px; }
+#ingredients { border-block:1px solid var(--border); padding-block:10px; overflow-wrap:anywhere; }
+#feedback { border-top:1px solid var(--border); margin-top:16px; padding-top:12px; font-size:14px; }
+#feedback summary { cursor:pointer; color:var(--series-1); font-weight:600; }
+#flagForm { align-items:end; margin-top:12px; }
+#flagForm label { display:grid; gap:5px; font-size:13px; min-width:0; flex:1 1 200px; }
+#flagForm select { width:100%; min-width:0; height:37px; }
+#conf summary { cursor:pointer; color:var(--series-1); margin:6px 0; }
+#conf p { margin:8px 0 4px; }
+#conf button { display:block; width:100%; text-align:left; padding:6px 8px; margin-top:4px;
+  white-space:normal; overflow-wrap:anywhere; font:12px/1.5 monospace; }
 #pin:enabled { color:var(--series-1); border-color:var(--series-1); font-weight:600; }
 .scroll { overflow:auto; }
 #matrix { width:100%; table-layout:fixed; font-size:13px; text-align:center; border-spacing:0; font-variant-numeric:tabular-nums; }

@@ -10,6 +10,8 @@ services:
       OMP_NUM_THREADS: "2"
     # no "ports:" on purpose: only cloudflared reaches the app, over the compose network
     mem_limit: 1500m
+    volumes:
+      - feedback:/var/lib/odour-space
 
   tunnel:
     image: cloudflare/cloudflared:latest
@@ -19,3 +21,6 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+volumes:
+  feedback:

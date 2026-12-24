@@ -10,6 +10,8 @@ services:
     environment:
       OMP_NUM_THREADS: "2"
     mem_limit: 1500m
+    volumes:
+      - feedback:/var/lib/odour-space
 
   tunnel:
     image: cloudflare/cloudflared:latest
@@ -18,3 +20,6 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+volumes:
+  feedback:
